@@ -44,10 +44,10 @@ const ranges=[[[40,80],[0,100],[0,100],[0,100]],[[0,1],[0,100],[0,4],[0,1]],[[0,
 const vo=['Sing','Hollow'],notes=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 ranges.push([[0,1],[0,2],[0,8],[0,8]],[[0,12],[-100,100],[0,12],[-100,100]],[[0,50],[0,3],[0,100],[1,4]],[[0,40],[0,6],[0,10],[-100,100]],[[0,8],[0,100],[0,100],[0,100]],[[0,8],[0,8],[0,2],[0,8]],[[0,3],[0,3],[0,9],[-7,7]],[[0,7],[0,7],[0,7],[0,1]]);
 pages.push("Source of Uncertainty","Mod Routing","ARP Feel","LFO 2","Ensemble","Ring Mod","Matrix (RADIGUE)","Matrix LFO (RADIGUE)");labels.push(['Wi-Fi','Shape','Station','Slew'],['Target','Amount','Target 2','Amount 2'],['Swing','Accent','Human','Repeat'],['Rate','Shape','Target','Depth'],['Type','Rate','Depth','Mix'],['Ring','Ratio','Excite','Drift'],['Slot','Source','Target','Amount'],['LFO A','LFO B','Spread','Shape']);
-pages.push('EXT. SIGNAL');labels.push(['Source preview','','','']);ranges.push([[0,1],[0,0],[0,0],[0,0]]);
+pages.push('EXT. SIGNAL');labels.push(['Source','Gain','Path','Gate']);ranges.push([[0,2],[0,100],[0,1],[0,100]]);
 const targets=['Voice timbre','Color','Level','Pitch','Filter','Tape','Plate','Arp rate','Density','FX rate','FX depth','Gate','Scale Note'],lfoRates=[2,2,3,3,4,4,5,6,7,8,10,12,14,16,20,24,28,33,40,48,56,67,80,95,110,130,160,190,220,260,320,380,450,530,630,750,900,1060,1260,1500,2000];
 function lab8(p,k,v){
-  if(p===34)return k?'':v?'USB Mic':'Phone / PC';
+  if(p===34)return k===0?['Off','Phone / PC','USB Mic'][v]:k===2?(v?'Direct':'FX'):k===3&&!v?'Off':String(v);   /* 1.21: USB audio on the FM-1 */
   if(p===4&&k>=2)return k===2?(v>0?'+':'')+v+' st':(v>0?'+':'')+v+' cents';
   if(p===12&&k>=2)return v?'On':'Off';
   if(p===14&&k)return k===1?v+'%':k===2?(v===50?'Centre':(v<50?'L':'R')+Math.abs(v-50)*2):v+' ms';
@@ -172,7 +172,7 @@ $('midiOut').onchange=()=>{releaseOutput();outputPort=midiAccess.outputs.get($('
 $('midiPort').onchange=()=>{releasePort();inputPort=midiAccess.inputs.get($('midiPort').value);
  if(inputPort)inputPort.onmidimessage=({data})=>{const [st,d1=0,d2=0]=data;if(st<240||st>=248)send({type:'midi',st,d1,d2});};};
 function download(data,name){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([bytes(data)]));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);}
-$('download').onclick=()=>download(firmware,'mariotronics-1.21-b1.fwsc');$('source').onclick=()=>download(source,'Mariotronics_1.21-b1_sources.zip');
+$('download').onclick=()=>download(firmware,'mariotronics-1.21-b2.fwsc');$('source').onclick=()=>download(source,'Mariotronics_1.21-b2_sources.zip');
 function logicalImage(raw){const out=new Uint8Array(raw.length-20);for(let i=0;i<20;i++)out.set(raw.subarray(i*48,i*48+47),i*47);out.set(raw.subarray(960),940);return out;}
 const rescueKit='__KIT__';
 __SERVICE__

@@ -1,5 +1,15 @@
 # Mariotronics release notes
 
+## 1.21 beta 2 (FM-1_881, local hardware test)
+
+* **SELECT follows the buttons.** Clockwise from HOME: SAVE, ARP, then the top row FX, SEL, ENV, LFO, EDIT, GLO, and back to HOME. Anticlockwise from HOME you reach GLO's last page first (KEYS), then BLE MIDI, MIDI, EXT. SIGNAL… Within each button the pages come in the order its presses give; pages the engine does not have are skipped.
+* **EXT. SIGNAL is in the GLO cycle** (after OFF-TAPE) and now takes real sound from the USB port, into the instrument path before the tape, so the looper, the effects and the modulations process it:
+  * **K1 Source:** OFF, PHONE (a phone or computer plays into the FM-1: it reconnects as a USB device with an audio output, 44.1 kHz) or USB MIC (the FM-1 becomes a USB host and records a class compliant microphone or recorder such as the Zoom H2n, 44.1 or 48 kHz, 16 or 24 bit, directly or behind one hub). The FM-1 gives no power on its port: use a powered hub for the microphone. While USB MIC is on, the editor and USB MIDI are away; TRS MIDI keeps working. Source always starts OFF.
+  * **K2 Gain** (50 = as it comes, 100 = +12 dB), **K3 Path** (FX: through compressor, fuzz, wah, amp, EQ and filter; DIRECT: straight to the tape send and the monitor), **K4 Gate** (keeps hiss out of the loop; OFF at 0).
+  * The page shows what the port is doing (waiting, the device's name, streaming and its rate, or why a device was refused) and the input level.
+  * The USB code comes from MARIO MIC LAB 0.3.0 and Felucca-BSP (MPL-2.0); see LICENSING.md.
+* To make room: the instrument illustrations use 16 colours with dithering instead of 32, and the MIDI note tracking uses a 64-note table instead of a 4 KB map (a 65th note held at once releases an earlier one).
+
 ## 1.21 beta 1 (FM-1_880, local hardware test)
 
 * Turn the SELECT knob either way through the active engine's pages, including SAVE. Three clicks left from HOME open EXT. SIGNAL, the artwork and source-selection preview for a future USB input. K1 switches the preview between PHONE / PC and USB MIC. Audio input is still under study.

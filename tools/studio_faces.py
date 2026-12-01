@@ -1,4 +1,5 @@
-"""Quantize the approved instrument illustrations for the 240-pixel LCD."""
+"""Quantize the approved instrument illustrations for the 240-pixel LCD.
+1.21: 16 colours per face with Floyd-Steinberg dithering, two pixels per byte (the USB host needed the flash)."""
 from pathlib import Path
 from PIL import Image
 
@@ -6,18 +7,15 @@ root = Path(__file__).resolve().parents[1]
 atlas = Image.open(root / "assets/studio_faces.png")
 with (root / "firmware/gen/mt_faces.h").open("w") as out:
     for index in range(6):
-        tile = atlas.crop((0, 104*index, 240, 104*(index+1))).quantize(32)
-        colors = tile.getpalette()[:96]
+        crop = atlas.crop((0, 104*index, 240, 104*(index+1))).convert("RGB")
+        tile = crop.quantize(palette=crop.quantize(16, method=Image.Quantize.MEDIANCUT), dither=Image.Dither.FLOYDSTEINBERG)
+        colors = tile.getpalette()[:48]
         rgb565 = [(r>>3)<<11 | (g>>2)<<5 | b>>3 for r,g,b in zip(colors[::3],colors[1::3],colors[2::3])]
         print(f"static const uint16_t face_pal_{index}[]={{" + ",".join(map(str,rgb565)) + "};",file=out)
         pixels = list(tile.getdata())
         print(f"static const uint8_t face_{index}[]={{",file=out)
-        # Eight palette indices fit into five bytes. Pad the trailing read.
-        packed=[]
-        for start in range(0,len(pixels),8):
-            group=sum(v<<(5*i) for i,v in enumerate(pixels[start:start+8]))
-            packed.extend(group.to_bytes(5,"little"))
-        packed.append(0)
+        # Two palette indices per byte, the first in the low nibble.
+        packed=[pixels[i] | pixels[i+1]<<4 for i in range(0,len(pixels),2)]
         for start in range(0,len(packed),80):
             print(",".join(map(str,packed[start:start+80]))+",",file=out)
         print("};",file=out)

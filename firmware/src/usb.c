@@ -33,6 +33,12 @@
 #undef FELUCCA_UAC_48K
 #define FELUCCA_UAC_48K 0
 #endif
+#ifndef FELUCCA_UAC_OUT
+#define FELUCCA_UAC_OUT 0        /* Mariotronics 1.21: EXT. SIGNAL (usb_ext.h): audio output + USB host */
+#endif
+#if FELUCCA_UAC_OUT
+static uint8_t usb_out_on;       /* this start's descriptors offer the audio output (EXT. SIGNAL PHONE / PC) */
+#endif
 enum { S_FADDR = 0, S_POWER = 1, S_INTRTX1 = 2, S_INTRTX2 = 3, S_INTRRX1 = 4, S_INTRRX2 = 5, S_INTRUSB = 6,
        S_INTRTX1E = 7, S_INTRTX2E = 8, S_INTRRX1E = 9, S_INTRRX2E = 10, S_INTRUSBE = 11, S_FRAME1 = 12,
        S_FRAME2 = 13, S_INDEX = 14,
@@ -248,6 +254,48 @@ static const uint8_t CFG_DESC[] = {
 #endif
 };
 typedef char cfg_len_ok[sizeof CFG_DESC == CFG_LEN ? 1 : -1];
+#if FELUCCA_UAC_OUT
+#if FELUCCA_CDC || !FELUCCA_UAC || !FELUCCA_UAC_48K
+#error "the output's descriptors are written for the audio input with 48 kHz and no CDC"
+#endif
+/* Mariotronics 1.21, EXT. SIGNAL PHONE / PC: the same device with an audio output too (IF3, terminals 3 -> 4,
+ * EP4 OUT isochronous adaptive, 44.1 kHz 16-bit stereo). Another bcdDevice: hosts cache descriptors per version */
+#define CFG_OUT_LEN (CFG_LEN + 74)
+static const uint8_t DEV_DESC_OUT[18] = {18, 1, 0x10, 0x01, 0, 0, 0, 64, 0x09, 0x12, FELUCCA_USB_PID & 0xFF,
+                                         FELUCCA_USB_PID >> 8, 0x70, 0x03, 1, 2, 0, 1};
+static const uint8_t CFG_DESC_OUT[] = {
+    9, 2, CFG_OUT_LEN & 0xFF, CFG_OUT_LEN >> 8, USB_NIF + 1, 1, 0, 0x80, 50,
+    9, 4, 0, 0, 0, 1, 1, 0, 0,
+    11, 0x24, 1, 0x00, 0x01, 53, 0, 3, 1, 2, 3,        /* AC header: MIDI, audio in, audio out */
+    12, 0x24, 2, 1, 0x03, 0x06, 0, 2, 0x03, 0x00, 0, 0, /* input terminal 1: line, 2 ch (L R) */
+    9, 0x24, 3, 2, 0x01, 0x01, 0, 1, 0,                 /* output terminal 2: USB streaming, from 1 */
+    12, 0x24, 2, 3, 0x01, 0x01, 0, 2, 0x03, 0x00, 0, 0, /* input terminal 3: USB streaming, 2 ch (L R) */
+    9, 0x24, 3, 4, 0x01, 0x03, 0, 3, 0,                 /* output terminal 4: speaker, from 3 */
+    9, 4, 1, 0, 2, 1, 3, 0, 0,
+    7, 0x24, 1, 0x00, 0x01, 0x41, 0x00,
+    6, 0x24, 2, 1, 1, 0,
+    6, 0x24, 2, 2, 2, 0,
+    9, 0x24, 3, 1, 3, 1, 2, 1, 0,
+    9, 0x24, 3, 2, 4, 1, 1, 1, 0,
+    9, 5, 0x01, 2, 64, 0, 0, 0, 0,
+    5, 0x25, 1, 1, 1,
+    9, 5, 0x81, 2, 64, 0, 0, 0, 0,
+    5, 0x25, 1, 1, 3,
+    9, 4, UAC_AS_IF, 0, 0, 1, 2, 0, 0,
+    9, 4, UAC_AS_IF, 1, 1, 1, 2, 0, 0,
+    7, 0x24, 1, 2, 1, 0x01, 0x00,
+    14, 0x24, 2, 1, 2, 2, 16, 2, 0x44, 0xAC, 0x00, 0x80, 0xBB, 0x00,
+    9, 5, 0x84, 0x05, UAC_MAXP & 0xFF, UAC_MAXP >> 8, 1, 0, 0,
+    7, 0x25, 1, 0x01, 0, 0, 0,
+    9, 4, 3, 0, 0, 1, 2, 0, 0,                          /* IF3 audio streaming out, alt 0: no bandwidth */
+    9, 4, 3, 1, 1, 1, 2, 0, 0,                          /* alt 1: the stream */
+    7, 0x24, 1, 3, 1, 0x01, 0x00,                       /* AS general: terminal 3, delay 1, PCM */
+    11, 0x24, 2, 1, 2, 2, 16, 1, 0x44, 0xAC, 0x00,      /* type I: 2 ch, 16 bit, 44100 */
+    9, 5, 0x04, 0x09, 180, 0, 1, 0, 0,                  /* EP4 OUT isochronous adaptive, 1 ms, 45 frames */
+    7, 0x25, 1, 0x00, 0, 0, 0,
+};
+typedef char cfg_out_len_ok[sizeof CFG_DESC_OUT == CFG_OUT_LEN ? 1 : -1];
+#endif
 #if FELUCCA_CDC
 /* SLOOP 2.4, after Felucca 1.0.3 (#67): menu USB SERIAL. ON presents the serial console as before (the
  * descriptors above, byte for byte); OFF, the default, presents the device as a FELUCCA_CDC=0 build does: class 0,
@@ -295,6 +343,10 @@ static int get_desc(uint32_t wvalue, const uint8_t **d, uint16_t *l)
         if (!usb_cdc_on)
             *d = DEV_DESC_PLAIN;
 #endif
+#if FELUCCA_UAC_OUT
+        if (usb_out_on)
+            *d = DEV_DESC_OUT;
+#endif
         return 1;
     case 2:
         *d = CFG_DESC;
@@ -303,6 +355,12 @@ static int get_desc(uint32_t wvalue, const uint8_t **d, uint16_t *l)
         if (!usb_cdc_on) {
             *d = cfg_plain_get();
             *l = CFG_PLAIN_LEN;
+        }
+#endif
+#if FELUCCA_UAC_OUT
+        if (usb_out_on) {
+            *d = CFG_DESC_OUT;
+            *l = sizeof CFG_DESC_OUT;
         }
 #endif
         return 1;
@@ -358,6 +416,11 @@ static uint32_t sie_rd(uint32_t r)
     usb.timeouts = 0;
     return fm1_usb_sie_data();
 }
+
+#if FELUCCA_UAC_OUT
+static void uac_stream(uint32_t alt);
+#include "usb_ext.h"                                    /* Mariotronics 1.21: EXT. SIGNAL (MPL-2.0) */
+#endif
 
 #if FELUCCA_UAC
 static void uac_ep4_reset(void)                         /* drop a queued packet; isochronous mode */
@@ -443,6 +506,10 @@ static void ep1_config(void)
     uac_ep4_reset();
     fm1_usb_ep_enable(1u << 4);
     uac_stream(0);
+#endif
+#if FELUCCA_UAC_OUT
+    if (usb_out_on)
+        uo_config();
 #endif
 }
 
@@ -570,6 +637,10 @@ static void ep0_service(void)
             uac_stream(0);
         uac_rate_set(UAC_RATE);                         /* a new configuration starts at 44.1 */
 #endif
+#if FELUCCA_UAC_OUT
+        if (usb.config != 1u)
+            uo_stream(0);
+#endif
         goto ack;
     case 0x8008:
         e0_send(&usb.config, 1, wlength);
@@ -587,6 +658,13 @@ static void ep0_service(void)
             goto ack;
         }
 #endif
+#if FELUCCA_UAC_OUT
+        if (usb_out_on && s[4] == UAC_ASO_IF && wvalue <= 1u && usb.config) {
+            uo_ep4_reset();
+            uo_stream(wvalue);
+            goto ack;
+        }
+#endif
         if (wvalue == 0)
             goto ack;
         goto stall;
@@ -596,6 +674,14 @@ static void ep0_service(void)
             static uint8_t alt;
             alt = uac.alt;
             e0_send(&alt, 1, wlength);
+            return;
+        }
+#endif
+#if FELUCCA_UAC_OUT
+        if (usb_out_on && s[4] == UAC_ASO_IF) {
+            static uint8_t alt_out;
+            alt_out = uo.alt;
+            e0_send(&alt_out, 1, wlength);
             return;
         }
 #endif
@@ -610,6 +696,10 @@ static void ep0_service(void)
 #if FELUCCA_UAC
         if (wvalue == 0 && s[4] == 0x84u)
             goto ack;                                   /* isochronous: no halt, no toggle */
+#endif
+#if FELUCCA_UAC_OUT
+        if (wvalue == 0 && s[4] == 0x04u && usb_out_on)
+            goto ack;
 #endif
         if (wvalue != 0 || ep > last)
             goto stall;                                 /* not an endpoint we have */
@@ -1161,6 +1251,15 @@ static uint32_t uac_packet(uint32_t *d)
 static void uac_service(void)
 {
     uint32_t csr, n;
+#if FELUCCA_UAC_OUT
+    if (uh.on) {                                        /* USB MIC: the render takes most of each 5.8 ms, and the */
+        if (uh.run)                                     /* host has one IN request out per frame: re-arm it from */
+            uh_poll();                                  /* inside the render too (usb_poll does it otherwise) */
+        return;
+    }
+    if (usb.up && usb.config && uo.alt)
+        uo_service();
+#endif
     if (!usb.up || !usb.config || !uac.alt)
         return;
     sie_wr(S_INDEX, 4);
@@ -1188,6 +1287,13 @@ static void uac_service(void)
 static void usb_poll(void)                              /* TIMER5 ISR, 2 kHz */
 {
     uint32_t iu, it, ir;
+#if FELUCCA_UAC_OUT
+    if (uh.on) {                                        /* EXT. SIGNAL USB MIC: the port is a host */
+        if (uh.run)
+            uh_poll();
+        return;
+    }
+#endif
     if (!usb.up)
         return;
     if (fm1_usb_sof_take()) {                           /* SOF pending: not a reliable "host is there", */
@@ -1251,6 +1357,9 @@ static void usb_poll(void)                              /* TIMER5 ISR, 2 kHz */
         uac_stream(0);
         uac_rate_set(UAC_RATE);
 #endif
+#if FELUCCA_UAC_OUT
+        uo_stream(0);
+#endif
         fm1_usb_ep0_buf(ep0buf);
         sie_wr(S_INTRUSBE, 0x07);
         sie_wr(S_INTRTX1E, 0x01);
@@ -1303,6 +1412,10 @@ static void usb_retry(uint32_t now_ms)
     static uint32_t t;
     if (usb.up || usb.detached || now_ms - t < 1000u)
         return;
+#if FELUCCA_UAC_OUT
+    if (uh.on || uh.want || ext_down)                   /* EXT. SIGNAL owns the port now */
+        return;
+#endif
     t = now_ms;
     usb.retries++;
     usb_start();

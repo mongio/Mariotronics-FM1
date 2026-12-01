@@ -43,3 +43,18 @@ owners. VIRGO is not made or endorsed by them.
 
 
 AIR Lab uses fm1_wifi.h from hugelton/felucca-bsp (fdd709fd0066b878b03c144776404d63811db13e), dual GPL-3.0-only or MPL-2.0, and fm1_wifi_wlc.h from charlesvestal/fm1-base (30397702339c2ecb8fe20aa89e4cda0b4975f0d8), Apache-2.0. See the notices in both headers and APACHE-2.0.txt.
+
+## Mariotronics 1.21: EXT. SIGNAL (USB audio in)
+
+These files stay under the **Mozilla Public License 2.0** (`MPL-2.0`, full text in `MPL-2.0.txt`). MPL-2.0 lets them
+be combined with this GPL-3.0 firmware; they keep their own notices, and their source (with any changes) is in this
+tree and in the sources zip.
+
+| File | From |
+| --- | --- |
+| `firmware/src/usb_ext.h` | the USB audio output (`FELUCCA_UAC_OUT`, plain variant) of `chip/usb.c` and the USB host of `chip/usb_host.c` in [felucca-bsp](https://github.com/hugelton/felucca-bsp) (fdd709fd0066b878b03c144776404d63811db13e): Leo Kuroshita (Hügelton Instruments), Adrien Tibi (Recursive Field Instruments), Kerem Kilic (Ellic Studio); with the MARIO MIC LAB patch; adapted for Mariotronics (one mono ring, the render at the I2S rate, the mode changes) |
+| `firmware/hal/fm1_usb_host.h` | the host additions of felucca-bsp `chip/fm1_usb.h` (Adrien Tibi, Leo Kuroshita), written against the public JieLi AC79 SDK (Apache-2.0) |
+| `firmware/src/miclab/` (`mic.h`, `mic_profile.c`, `mic_host.h`, `mic_hub.h`) | MARIO MIC LAB for M-VAVE FM-1 0.3.0 (Mario Texture), MPL-2.0 |
+| `tests/usb-ext-model.c` | MARIO MIC LAB 0.3.0 `tests/usb_model.c` (the SIE and bus model), extended |
+
+The rest of `usb.c` (the descriptors with the output, the hooks) stays GPL-3.0 as before.

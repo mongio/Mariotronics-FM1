@@ -23,7 +23,7 @@
 #include "mt_art.h"
 #include "platform.c"
 #include "mt_ble.h"
-#define MT_BUILD "1.21 b1"   /* shown at start-up and on the MIDI page */
+#define MT_BUILD "1.21 b2"   /* shown at start-up and on the MIDI page */
 #include "mt_intro.h"
 #include "mt_piano.h"
 #include "mt_eno_bank.h"
@@ -44,13 +44,13 @@ enum { HOME, SOUND, ART, FUZZ, SCALE, WAH, AMP, PLATE, ENV, COMP, LFO, MIDI, BT,
 static const char *const pages[] = {"TAPE", "INSTRUMENT", "PHRASING", "FUZZ", "SCALES", "WAH", "AMP", "PLATE", "ENV","COMP","LFO","MIDI","BLE MIDI","ARP","OFF-TAPE","KEYS","TAPE CHAR","EQ","FILTER","HEAD 2","ARP PICK","ERASE","SPEED","TIMBRE","NOTE FX","MOTION","SOURCE","ROUTING","ARP FEEL","LFO 2","ENSEMBLE","RING MOD","MATRIX","MATRIX LFO","EXT. SIGNAL"};
 static const char *const names[][4] = {{"Delay", "FDBK", "Send", "Return"},
                                        {"Voice", "Drive", "Engine", "Mode"},
-                                       {"Gliss", "MS", "Cent", "HZ"}, {"Drive","Tone","Bias","Mix"}, {"Mode","Root","Transp.","Tune"}, {"Sweep","Res","Tone","Mix"}, {"Gain","Bass","Treble","Vol"}, {"Mix","Decay","Damp","Pre ms"}, {"A ms","D ms","S %","R ms"},{"Thresh","Ratio","Rel ms","Gain"},{"HZ","Cent","Wait ms","Rise ms"},{"RX CH","CC IN","Sync","Beats"},{"Radio","Device","Keys Out","Thru"},{"Play","HZ","Gate %","Accent"},{"Level %","Tone","Pan","Time ms"},{"Light","Hold Key","Velocity","Hold s"},{"HF Loss","Sat","Wow","Flutter"},{"Low","Mid","Mid Hz","High"},{"Type","Cut Hz","Res","Mix %"},{"Head 2","Level %","Length","Reverse"},{"Wait ms","Rise ms","Legato","Semi"},{"Mode","Arm","Depth %","Soft"},{"cm/s","Mode","Glide","Fine"},{"Color","Body"},{"Dir","Tone","Damp","Trem"},{"Rate","Depth","Shape","Delay"},{"Wi-Fi","Shape","Station","Slew"},{"Target","Amount","Target 2","Amount 2"},{"Swing","Accent","Human","Repeat"},{"Rate","Shape","Target","Depth"},{"Type","Rate","Depth","Mix %"},{"Ring","Ratio","Excite","Drift"},{"Slot","Source","Target","Amount"},{"LFO A","LFO B","Spread","Shape"},{"Source","","",""}};
+                                       {"Gliss", "MS", "Cent", "HZ"}, {"Drive","Tone","Bias","Mix"}, {"Mode","Root","Transp.","Tune"}, {"Sweep","Res","Tone","Mix"}, {"Gain","Bass","Treble","Vol"}, {"Mix","Decay","Damp","Pre ms"}, {"A ms","D ms","S %","R ms"},{"Thresh","Ratio","Rel ms","Gain"},{"HZ","Cent","Wait ms","Rise ms"},{"RX CH","CC IN","Sync","Beats"},{"Radio","Device","Keys Out","Thru"},{"Play","HZ","Gate %","Accent"},{"Level %","Tone","Pan","Time ms"},{"Light","Hold Key","Velocity","Hold s"},{"HF Loss","Sat","Wow","Flutter"},{"Low","Mid","Mid Hz","High"},{"Type","Cut Hz","Res","Mix %"},{"Head 2","Level %","Length","Reverse"},{"Wait ms","Rise ms","Legato","Semi"},{"Mode","Arm","Depth %","Soft"},{"cm/s","Mode","Glide","Fine"},{"Color","Body"},{"Dir","Tone","Damp","Trem"},{"Rate","Depth","Shape","Delay"},{"Wi-Fi","Shape","Station","Slew"},{"Target","Amount","Target 2","Amount 2"},{"Swing","Accent","Human","Repeat"},{"Rate","Shape","Target","Depth"},{"Type","Rate","Depth","Mix %"},{"Ring","Ratio","Excite","Drift"},{"Slot","Source","Target","Amount"},{"LFO A","LFO B","Spread","Shape"},{"Source","Gain","Path","Gate"}};
 static volatile int knob[][4] = {
-    {40, 81, 80, 72}, {0, 55, 0, 0}, {1, 24, 22, 5}, {54,45,18,42}, {0,6,0,0}, {40,52,60,0}, {32,48,42,85}, {19,72,52,18}, {38,32,84,36},{46,2,40,12},{5,22,12,20},{0,1,0,8},{0,0,1,0},{0,9,72,38},{25,100,50,180},{2,0,110,10},{32,0,0,0},{12,12,4,12},{0,77,0,100},{0,100,73,0},{12,36,1,7},{0,0,100,0},{2,0,0,0},{4,4,4,4},{0,10,48,0},{1,0,0,0},{0,0,0,3},{0,0,4,0},{0,1,0,1},{12,0,4,0},{0,30,50,50},{0,2,0,0},{0,0,0,0},{3,2,2,0},{0,0,0,0}};
+    {40, 81, 80, 72}, {0, 55, 0, 0}, {1, 24, 22, 5}, {54,45,18,42}, {0,6,0,0}, {40,52,60,0}, {32,48,42,85}, {19,72,52,18}, {38,32,84,36},{46,2,40,12},{5,22,12,20},{0,1,0,8},{0,0,1,0},{0,9,72,38},{25,100,50,180},{2,0,110,10},{32,0,0,0},{12,12,4,12},{0,77,0,100},{0,100,73,0},{12,36,1,7},{0,0,100,0},{2,0,0,0},{4,4,4,4},{0,10,48,0},{1,0,0,0},{0,0,0,3},{0,0,4,0},{0,1,0,1},{12,0,4,0},{0,30,50,50},{0,2,0,0},{0,0,0,0},{3,2,2,0},{0,50,0,0}};
 static const int maximum[][4] = {{80, 100, 100, 100},
                                  {1, 100, 4, 1},
                                  
-                                 {1, 100, 80, 9}, {100, 100, 100, 100}, {2, 11, 12, 50},{100,100,100,100},{100,100,100,100},{100,100,100,80},{100,100,100,100},{100,8,100,100},{9,80,100,100},{16,1,1,16},{1,8,1,1},{1,16,95,100},{100,100,100,180},{2,1,127,20},{100,100,100,100},{24,24,8,24},{5,100,100,100},{1,100,95,1},{100,100,1,24},{1,1,100,100},{96,1,100,50},{8,8,8,8},{1,16,95,100},{2,7,3,8},{1,2,8,8},{12,100,12,100},{50,3,100,4},{40,6,10,100},{8,100,100,100},{8,8,2,8},{3,3,9,7},{7,7,7,1},{1,0,0,0}};
+                                 {1, 100, 80, 9}, {100, 100, 100, 100}, {2, 11, 12, 50},{100,100,100,100},{100,100,100,100},{100,100,100,80},{100,100,100,100},{100,8,100,100},{9,80,100,100},{16,1,1,16},{1,8,1,1},{1,16,95,100},{100,100,100,180},{2,1,127,20},{100,100,100,100},{24,24,8,24},{5,100,100,100},{1,100,95,1},{100,100,1,24},{1,1,100,100},{96,1,100,50},{8,8,8,8},{1,16,95,100},{2,7,3,8},{1,2,8,8},{12,100,12,100},{50,3,100,4},{40,6,10,100},{8,100,100,100},{8,8,2,8},{3,3,9,7},{7,7,7,1},{2,100,1,100}};
 static const int minimum[][4] = {{40}, {0}, {0, 1, 0, 2}, {0}, {0,0,-12,-50},{0},{0},{0},{0},{0,1,0,0},{2,0,0,0},{0,0,0,1},{0},{0,-9,20,0},{0,0,0,20},{0,0,1,5},{0},{0},{0},{0,0,50,0},{0},{0},{0,0,0,-50},{0},{0,3,20,0},{0},{0},{0,-100,0,-100},{0,0,0,1},{0,0,0,-100},{0},{0},{0,0,0,-7},{0},{0}};
 static const char *const riley_voices[]={"ORGAN","REED","REED ORG","HARMON."};
 static const char *const ambient_voices[]={"PIANO","PIANO","GLASS","CHOIR","RHODES","BOW GL.","E.GLASS","D.CHOIR","T.HAZE","ABYSS","NOCTURNE","UMBRA"};
@@ -961,6 +961,7 @@ typedef struct {
   int fx_type, fx_post, tone_post, fx_depth, fx_mix, off_level, off_tone, off_left, off_right, layer_reverse;
   unsigned fx_inc;
   InstrumentControls instrument;
+  const int16_t *ext; int ext_g0, ext_g1, ext_pre;   /* 1.21 EXT. SIGNAL: the USB input, its gain ramp (Q12), before the FX */
 } AudioBlock;
 /* ENSEMBLE page: string ensemble, chorus, phaser and flanger on the instrument,
    before the tape, in stereo. One 23 ms line in external RAM. */
@@ -1022,6 +1023,7 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
   struct { int mix; } tone = { b->mix };
   int shape=voice_kind_now(), drive=knob[SOUND][1];
   int send_level=knob[HOME][2], return_level=knob[HOME][3], resonance=knob[TIMBRE][3];
+  const int16_t *ext=b->ext; int ext_pre=b->ext_pre, ext_g=b->ext_g0<<8, ext_step=n?((b->ext_g1-b->ext_g0)<<8)/(int)n:0;
   for (unsigned i = 0; i < n; i++) {
     if(phrase_enabled)phrase_tick();
     int dry=0, bridge=0;
@@ -1033,12 +1035,14 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
     if(monitor_voice)scope_ring[scope_write++ & 1023]=bound(dry,-32767,32767);
     int amp = shape >= SINGING ? dry : saturate(dry * (shape == 0 ? 1 + drive / 35 : 4 + drive / 9)) * 2;
     amp_lp += (amp - amp_lp) * (shape >= SINGING ? 2 : shape == 3 ? 5 : 3) / 8;
-    int colored=amp_lp;
+    int colored=amp_lp, e=0;
     if(color_mod)colored=bound(amp_lp+(amp-amp_lp)*color_mod/90,-32767,32767);
+    if(ext){ext_g+=ext_step;e=ext[i]*(ext_g>>8)>>12;if(ext_pre)colored=bound(colored+e,-32767,32767);}   /* 1.21: FX path */
     dry=instrument_fx(colored,&b->instrument);if(!tone_post_now)dry=tone_process(dry,tone.mix);
+    if(ext && !ext_pre)dry+=e;                    /* 1.21: DIRECT path, straight to the send and the monitor */
     if(level_mod)dry=dry*bound(100+level_mod,0,200)/100;   /* down to silence: a gate */
     /* IIR stages can retain a small DC residue after the voice has ended. */
-    if(body || strings[0].active || strings[1].active || strings[2].active || strings[3].active)
+    if(ext || body || strings[0].active || strings[1].active || strings[2].active || strings[3].active)
       silent_input=0;
     else if(silent_input<1024) silent_input++;
     else dry=0;
@@ -1154,6 +1158,32 @@ static void load_governor(unsigned load){
     if(load>243u && governor_fx_off<4)governor_fx_off++;
   }else if(load<180u)governor_fx_off=0;
 }
+/* 1.21 EXT. SIGNAL: the USB input of this block (usb_ext.h on the FM-1), its gain and gate */
+#if defined(GRANA_WEB) || defined(DINGHY_HOST)
+static int ext_test_level;                        /* tests: a steady input of this level, 0 = none */
+static int ext_render(int16_t *out,uint32_t n){for(uint32_t i=0;i<n;i++)out[i]=(int16_t)(i&1?ext_test_level:-ext_test_level);return ext_test_level!=0;}
+static void ext_mode(uint32_t mode){(void)mode;}
+static void ext_status(const char **what,const char **detail,uint32_t *hz,int *live){
+  *what=knob[EXT_SIGNAL][0]?"NO USB HERE":"OFF";*detail=knob[EXT_SIGNAL][0]?"try it on the FM-1":"";*hz=0;*live=0;}
+#endif
+static int16_t ext_buf[256];
+static int ext_level, ext_last_g, ext_open_q12, ext_hold;
+static void ext_block(AudioBlock *b,uint32_t n){
+  b->ext=0;
+  if(!knob[EXT_SIGNAL][0] || n>256 || !ext_render(ext_buf,n)){ext_last_g=ext_open_q12=0;ext_level=ext_level*7/8;return;}
+  int peak=0,gain=knob[EXT_SIGNAL][1],gate=knob[EXT_SIGNAL][3];
+  for(unsigned i=0;i<n;i++){int a=absolute(ext_buf[i]);if(a>peak)peak=a;}
+  int g=gain<=50?gain*4096/50:4096+(gain-50)*12288/50;   /* 50 = as it comes, 100 = x4 (+12 dB) */
+  int level=bound(peak*g>>12,0,32767), threshold=gate*gate*8/5;   /* GATE 100: about -6 dBFS */
+  if(!gate || level>=threshold){ext_open_q12=4096;ext_hold=40;}   /* opens at once, holds 0.23 s */
+  else if(ext_hold)ext_hold--;
+  else ext_open_q12=ext_open_q12*3/4;                           /* then closes in about 30 ms */
+  int g1=g*ext_open_q12>>12;
+  b->ext=ext_buf;b->ext_g0=ext_last_g;b->ext_g1=g1;b->ext_pre=!knob[EXT_SIGNAL][2];
+  ext_last_g=g1;
+  int shown=level*ext_open_q12>>12;
+  ext_level=shown>ext_level?shown:ext_level*7/8;
+}
 static void app_audio(int32_t *out, uint32_t n) {
   if (!audio_ready) return;
 #if !defined(GRANA_WEB) && !defined(DINGHY_HOST)
@@ -1236,6 +1266,7 @@ static void app_audio(int32_t *out, uint32_t n) {
     if(++clock>=344){clock=0;target=(control_rnd()*2458)>>15;}
     air_drift+=(target-air_drift)/64; }
   b.peak_in=b.peak_out=0; b.sums[0]=b.sums[1]=b.peaks[0]=b.peaks[1]=0;
+  ext_block(&b,n);
   audio_loop_p(out,n,&b);
   int peak_in=b.peak_in, peak_out=b.peak_out, monitor_mix=b.monitor_mix;
   unsigned *sums=b.sums, *peaks=b.peaks;
@@ -1293,6 +1324,9 @@ static void tenths_text(char *s,int v,const char *unit){   /* v in hundredths */
 }
 static const char *value_text(int k, char *s) {
   int v = knob[page][k];
+  if(page==EXT_SIGNAL && k==0)return ((const char *const[]){"OFF","PHONE","USB MIC"})[bound(v,0,2)];
+  if(page==EXT_SIGNAL && k==2)return v?"DIRECT":"FX";
+  if(page==EXT_SIGNAL && k==3 && !v)return "OFF";
   if(page==SCALE && k>=2){signed_text(s,v,k==3?'c':0);return s;}
   if(page==BT && k>=2)return v?"ON":"OFF";
   if(page==OFF_TAPE && k==2){if(v==50)return "C";s[0]=v<50?'L':'R';number(s+1,absolute(v-50)*2);return s;}
@@ -1960,12 +1994,6 @@ static void draw(void) {
     }
     cv_blit(0,146);return;
   }
-  if(page==EXT_SIGNAL){
-    panel_text(-12,9,"K1  SOURCE PREVIEW",gold,220,0);
-    panel_text(-12,35,knob[EXT_SIGNAL][0]?"USB MIC":"PHONE / PC",silver,215,95);
-    panel_text(-12,62,knob[EXT_SIGNAL][0]?"H2n  /  powered hub":"USB-C  /  direct",metal,215,0);
-    cv_blit(0,146);return;
-  }
   header_row(page==ART && !knob[SOUND][2]?"SEL TOUCH":page==ARP && !knob[SOUND][2]?"ARP RATE":pages[page],engines[knob[SOUND][2]],slot_id,(reverse && t==HOLD)?"REV":modes[t],latch_armed);
   int start=6,end=234;
   int width=length?position*(unsigned)(end-start)/length:0;
@@ -1993,7 +2021,6 @@ static void keyboard_out(unsigned status,unsigned note,unsigned velocity) {
   if(knob[BT][2])bt_send(status,note,velocity);   /* BLE MIDI Keys Out */
 #endif
 }
-static unsigned char midi_notes[2][16][128];
 enum {
   EV_NOTE,
   EV_OFF,
@@ -2187,6 +2214,7 @@ static void set_control(int k,int v) {
     else if(k==1)m->src=(signed char)v;else if(k==2)m->dst=(signed char)v;else m->amount=(signed char)v;
     return;
   }
+  if(page==EXT_SIGNAL && k==0){v=bound(v,0,2);knob[EXT_SIGNAL][0]=v;ext_mode((uint32_t)v);return;}   /* 1.21: OFF, PHONE / PC, USB MIC */
   if(page==BT && k==0) {
 #if !defined(GRANA_WEB) && !defined(DINGHY_HOST)
     v=radio_power(v!=0);
@@ -2227,6 +2255,22 @@ static void set_control(int k,int v) {
 
 }
 static unsigned last_tick,beat_start,ticks;
+/* 1.21: the notes held from MIDI (source, channel, key) and the quantized note each one sounds, in a short table
+   instead of a 4 KB [2][16][128] map: the freed RAM holds the USB audio input. Full, the oldest entry is released. */
+enum { MIDI_HELD=64 };
+static uint16_t held_key[MIDI_HELD];
+static unsigned char held_out[MIDI_HELD], held_next;
+static unsigned char *midi_held(unsigned key,int make){
+  int free=-1;
+  for(int i=0;i<MIDI_HELD;i++){
+    if(held_out[i]&&held_key[i]==key)return &held_out[i];
+    if(!held_out[i]&&free<0)free=i;
+  }
+  if(!make)return 0;
+  if(free<0){free=held_next++&(MIDI_HELD-1);midi_lit[held_out[free]-1]--;post(EV_OFF,held_out[free]-1,0);held_out[free]=0;}
+  held_key[free]=(uint16_t)key;
+  return &held_out[free];
+}
 static void midi_input(unsigned src,unsigned st,unsigned a,unsigned b) {
   unsigned ch=st&15, cmd=st&240;
   if(st<248)midi_seen=fm1_ms;
@@ -2242,14 +2286,15 @@ static void midi_input(unsigned src,unsigned st,unsigned a,unsigned b) {
     return;
   }
   if(a>=128 || b>=128)return;
-  unsigned char *tracked=&midi_notes[src][ch][a];
-  if(cmd==128 || (cmd==144 && !b)){if(*tracked){midi_lit[*tracked-1]--;post(EV_OFF,*tracked-1,0);*tracked=0;}return;}
+  unsigned key=src<<11|ch<<7|a;
+  unsigned char *tracked;
+  if(cmd==128 || (cmd==144 && !b)){tracked=midi_held(key,0);if(tracked){midi_lit[*tracked-1]--;post(EV_OFF,*tracked-1,0);*tracked=0;}return;}
   if(knob[MIDI][0] && knob[MIDI][0]!=(int)ch+1)return;
-  if(cmd==144){intro=0;if(*tracked){midi_lit[*tracked-1]--;post(EV_OFF,*tracked-1,0);}
+  if(cmd==144){intro=0;tracked=midi_held(key,1);if(*tracked){midi_lit[*tracked-1]--;post(EV_OFF,*tracked-1,0);}
     *tracked=1+scale_note(a);midi_lit[*tracked-1]++;post(EV_NOTE,*tracked-1,b);}
   if(cmd==192 && a<PROGRAM_COUNT){intro=0;recall_program(a);}
   if(cmd!=176)return;
-  if(a==120||a==123){pedal=0;for(int i=0;i<128;i++){unsigned char *n=&midi_notes[src][ch][i];if(*n){midi_lit[*n-1]--;post(EV_OFF,*n-1,0);*n=0;}}return;}
+  if(a==120||a==123){pedal=0;for(int i=0;i<MIDI_HELD;i++){unsigned char *n=&held_out[i];if(*n && held_key[i]>>7==(src<<4|ch)){midi_lit[*n-1]--;post(EV_OFF,*n-1,0);*n=0;}}return;}
   if(!knob[MIDI][1])return;
   int v=(b*100+63)/127;
   switch(a){
@@ -2351,6 +2396,7 @@ static void turn_select(int delta){
   else{naming=0;page=next;}
 }
 static void app_step(void) {
+  ext_mode((uint32_t)knob[EXT_SIGNAL][0]);         /* 1.21: the USB port follows EXT. SIGNAL Source, however it was set */
 #if !defined(GRANA_WEB) && !defined(DINGHY_HOST)
   fm1_app_ctx=(unsigned)page|(unsigned)knob[SOUND][2]<<8|(unsigned)knob[SOUND][0]<<12|(unsigned)(knob[UNCERT][0]!=0)<<20|(unsigned)transport<<24|(unsigned)(eno_version&15)<<28;
 #endif

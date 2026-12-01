@@ -289,7 +289,7 @@ def main():
     name = "virgo.fwsc"
     if a.release:                   # one digit each: the identity has room for two (X.Y; a .Z only in the text)
         m = re.fullmatch(r"(\d)\.(\d|18|19|20|21)(\.\d)?(-[A-Za-z0-9]+)?", a.release)
-        if not m or (len(m[2])>1 and a.release not in ("1.18","1.18-air2","1.18-eno","1.18-eno2","1.18-eno3","1.18-eno4","1.18-eno5","1.18-eno6","1.18-eno7","1.19","1.20","1.21-b1")):
+        if not m or (len(m[2])>1 and a.release not in ("1.18","1.18-air2","1.18-eno","1.18-eno2","1.18-eno3","1.18-eno4","1.18-eno5","1.18-eno6","1.18-eno7","1.19","1.20","1.21-b1","1.21-b2")):
             raise SystemExit(f"--release {a.release}: use 1.18, X.Y, X.Y.Z or X.Y-suffix, one digit each")
         PRODUCT = "FM-1_" + str(840 + 10*int(m[1]) + int(m[2]))
         if a.release=="1.18-air2": PRODUCT="FM-1_870"
@@ -312,6 +312,7 @@ def main():
         if a.release=="1.18-eno6": VERSION="1.18-eno6"
         if a.release=="1.18-eno7": VERSION="1.18-eno7"
         if a.release=="1.21-b1": PRODUCT,VERSION="FM-1_880","1.21-b1"
+        if a.release=="1.21-b2": PRODUCT,VERSION="FM-1_881","1.21-b2"
         name = f"mariotronics-{a.release}{'-bluetooth' if a.bt else ''}.fwsc"
     global BT
     BT = a.bt

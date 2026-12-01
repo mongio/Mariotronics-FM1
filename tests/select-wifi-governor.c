@@ -112,8 +112,36 @@ static void test_wifi(void){
     assert(knob[ROUTE][1]==-95 && knob[ROUTE][3]==100);
   }
 }
+static int out_peak(void){
+  static int32_t audio[512];int peak=0;
+  for(int b=0;b<4;b++)app_audio(audio,256);
+  for(int b=0;b<8;b++){app_audio(audio,256);for(int i=0;i<512;i++)if(absolute(audio[i])>peak)peak=absolute(audio[i]);}
+  return peak;
+}
+static void test_ext_signal(void){
+  for(int i=0;i<4;i++)strings[i].active=strings[i].gate=0;
+  page=EXT_SIGNAL;knob[UNCERT][0]=0;knob[PLATE][0]=0;knob[MODFX][0]=0;   /* no tails between the measures */
+  for(int i=0;i<200;i++)out_peak();
+  set_control(0,1);assert(knob[EXT_SIGNAL][0]==1);
+  set_control(0,9);assert(knob[EXT_SIGNAL][0]==2);           /* OFF, PHONE, USB MIC */
+  char s[8];assert(!strcmp(value_text(0,s),"USB MIC"));
+  ext_test_level=6000;
+  set_control(0,0);int off=out_peak();assert(off<50 && ext_level==0);
+  set_control(0,1);knob[EXT_SIGNAL][3]=0;
+  for(int path=0;path<2;path++){
+    knob[EXT_SIGNAL][2]=path;knob[EXT_SIGNAL][1]=50;
+    int unity=out_peak();assert(unity>1000);
+    knob[EXT_SIGNAL][1]=100;int loud=out_peak();assert(loud>unity);
+    knob[EXT_SIGNAL][1]=0;assert(out_peak()<50);
+  }
+  knob[EXT_SIGNAL][1]=50;knob[EXT_SIGNAL][3]=100;            /* the gate above the input: it closes */
+  for(int i=0;i<12;i++)out_peak();
+  assert(out_peak()<50);
+  knob[EXT_SIGNAL][3]=20;assert(out_peak()>1000);            /* below it: open */
+  ext_test_level=0;set_control(0,0);knob[EXT_SIGNAL][3]=0;
+}
 int main(void){
-  web_init();test_navigation();test_safety();test_wifi();
-  puts("Encoder cycles, Wi-Fi gates, quantized pitches, ownership, presets and 90/95% load thresholds passed.");
+  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();
+  puts("EXT. SIGNAL source, gain, paths and gate; encoder cycles, Wi-Fi gates, quantized pitches, ownership, presets and 90/95% load thresholds passed.");
   return 0;
 }

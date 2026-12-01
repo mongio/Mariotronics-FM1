@@ -10,7 +10,17 @@ static void ext_signal_view(void){
       for(unsigned j=0;j<len;j++)dst[col++]=color;
     }
   }
-  panel_text(120,123,"USB INPUT  /  DESIGN PREVIEW",metal,230,0);
+  /* 1.21: what the USB port does, the device or the stream, and the input's level after GAIN and GATE */
+  const char *what,*detail;uint32_t hz;int live;
+  ext_status(&what,&detail,&hz,&live);
+  panel_text(120,106,what,live?gold:silver,230,95);
+  char line[40];int n=0;
+  for(const char *c=detail;*c && n<26;)line[n++]=*c++;
+  if(live){const char *r=hz==48000?"  48 kHz":"  44.1 kHz";while(*r && n<38)line[n++]=*r++;}
+  line[n]=0;
+  panel_text(120,121,n?line:knob[EXT_SIGNAL][0]==2?"powered hub: the FM-1 gives no power":"",metal,230,0);
+  int bar=bound(ext_level*200/32767,0,200);
+  cv_rect(20,138,200,4,ink);cv_rect(20,138,bar,4,ext_level>29000?RGB(230,80,60):gold);
 }
 /* All drawing coordinates are in the upper 240 x 146 instrument window. */
 static void dot_at(int x,int y,int radius,uint16_t color){
@@ -24,8 +34,7 @@ static void dot_at(int x,int y,int radius,uint16_t color){
 static void photo_region(int face,int x,int y,int width,int height){
   for(int row=0;row<height;row++)for(int col=0;col<width;col++){
     int src=(row*104/height)*240+col*240/width;
-    unsigned bit=(unsigned)src*5, offset=bit>>3;
-    unsigned pair=faces[face][offset] | faces[face][offset+1]<<8,index=(pair>>(bit&7))&31;
+    unsigned index=(faces[face][src>>1]>>((src&1)*4))&15;    /* 1.21: 16 colours, dithered */
     cv_px[(y+row)*240+x+col]=swap16(face_palettes[face][index]);
   }
 }

@@ -68,6 +68,7 @@ static volatile uint32_t fm1_ms;                /* milliseconds since power-on (
 #define FELUCCA_CDC 0
 #define FELUCCA_UAC 1
 #define FELUCCA_UART 1                          /* GRANA 1.2: MIDI IN on the TRS jack */
+#define FELUCCA_UAC_OUT 1                       /* Mariotronics 1.21: EXT. SIGNAL, USB audio in (usb_ext.h) */
 #include "usb.c"
 #include "midi_uart.c"
 
@@ -363,6 +364,7 @@ static void platform_poll(void)
     int32_t a;
     fm1_wdt_feed();
     usb_retry(fm1_ms);
+    ext_task(fm1_ms);                           /* 1.21: EXT. SIGNAL's USB modes */
     {   /* the app's own SysEx (F0 7D 47 52 ...: GRANA's presets), before the updater looks at the frame */
         const uint8_t *p;
         uint32_t n;
