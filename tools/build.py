@@ -223,6 +223,11 @@ def check(img, syms, dis, rt):
                 errors.append(f"reference to ROM address {val:#010x}")
     if len(img) > APP_SLOT:
         errors.append(f"image {len(img)} B exceeds the app slot")
+    svc = SRC / "web/mt_service.js"                     # 1.21: the editor must expect this package's identity
+    if VERSION and svc.exists():
+        mm = re.search(r"targetIdentity='([^']+)'", svc.read_text())
+        if mm and mm.group(1) != PRODUCT:
+            errors.append(f"web/mt_service.js targetIdentity {mm.group(1)} is not {PRODUCT}: the editor would refuse it")
 
     def sym(name):
         mm = re.search(r"^([0-9a-f]+) .*\s" + name + r"$", syms, re.M)
