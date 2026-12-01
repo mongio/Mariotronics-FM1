@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
+function goPage(w,tick,p){for(let i=0;i<80&&w.page()!==p;i++){w.enc(0,1);tick();}if(w.page()!==p)throw new Error('page '+p+' not reachable');}  // 1.21: SELECT walks the button order
 const html = fs.readFileSync(process.argv[2], 'utf8');
 const moduleBytes = Buffer.from(html.match(/wasm='([^']+)'/)[1], 'base64');
 
@@ -16,9 +17,7 @@ async function instrument() {
     w.button(id, 1); block(); w.button(id, 0); block();
   }
   function controls(page, values) {
-    const current = w.page() === 20 ? 19 : w.page();
-    w.enc(0, (page === 20 ? 19 : page) - current);
-    block();
+    goPage(w, block, page);
     assert.equal(w.page(), page);
     values.forEach((v, k) => w.set_param(k, v));
   }

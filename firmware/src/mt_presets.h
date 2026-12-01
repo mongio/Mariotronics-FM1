@@ -90,7 +90,7 @@ static const unsigned char tone_bits[]={5,5,4,5,2,7,7,7};
 static void capture_tone(TonePatch *t) {
   int amount=knob[ROUTE][1];
   unsigned packed=(absolute(amount)*2-(amount<0));
-  packed=(packed<<2)|knob[ROUTE][0];
+  packed=(packed<<2)|(knob[ROUTE][0]&3); /* full target lives in ExtraPatch */
   packed=(packed<<4)|knob[UNCERT][3];
   packed=(packed<<4)|knob[UNCERT][2];
   packed=(packed<<2)|knob[UNCERT][1];
@@ -115,7 +115,7 @@ static void apply_tone(const TonePatch *t) {
   knob[ROUTE][0]=(packed>>11)&3;
   knob[FILTER][0]=bound(knob[FILTER][0],0,2)+3*((packed>>21)&1);
   int z=bound((packed>>13)&255,0,200);knob[ROUTE][1]=(z&1)?-(z+1)/2:z/2;
-  rf_amount=rf_amount2=rf_source=0;
+  wifi_reset=1;air_signal_live=0;rf_amount=rf_amount2=rf_source=0;
 }
 /* Lab 8 controls stored in ExtraPatch.more (zero = default). */
 /* more[]: each control stored as its distance from the default, so zeros recall the defaults. */
@@ -188,7 +188,7 @@ static void apply_extra(const ExtraPatch *src) {
   clean.more[20]=clean.more[21]=clean.more[22]=0;
   if(e->tag!=EXTRA_TAG){knob[FEEL][0]=0;knob[FEEL][1]=1;knob[FEEL][2]=0;knob[FEEL][3]=1;knob[ROUTE][2]=4;knob[ROUTE][3]=0;apply_more(0);return;}
   knob[FEEL][0]=bound(e->swing,0,50);knob[FEEL][1]=bound(e->accent,0,3);knob[FEEL][2]=bound(e->human,0,100);knob[FEEL][3]=bound(e->repeats,1,4);
-  knob[ROUTE][0]=bound(e->target_a,0,10);knob[ROUTE][2]=bound(e->target_b,0,10);knob[ROUTE][3]=bound(e->amount_b,-100,100);
+  knob[ROUTE][0]=bound(e->target_a,0,RF_SCALE_NOTE);knob[ROUTE][2]=bound(e->target_b,0,RF_SCALE_NOTE);knob[ROUTE][3]=bound(e->amount_b,-100,100);
   if(e->arp_slow && knob[ARP][1]==3)knob[ARP][1]=3-bound(e->arp_slow,1,12);
   apply_more(e->more);
 }
@@ -283,9 +283,10 @@ static void switch_engine(int next) {
       if(fx_post_was || fx_post_now)knob[MODFX][i]=keep_fx[i];
       if(tone_post_was || tone_post_now){knob[EQ][i]=keep_eq[i];knob[FILTER][i]=keep_filter[i];}} }
   global_offtape();
+  if((page==ARP || page==MOTION || page==FEEL) && next==4)page=TIMBRE;
   if(page==RING && next!=4)page=TIMBRE;
   if((page==MATRIX || page==MLFO) && next!=3)page=LFO2;
-  if(page==PICK_ART && next!=0)page=ARP;
+  if(page==PICK_ART && next!=0)page=next==4?TIMBRE:ARP;
   if(page==FEEL && (next==0 || next==4))page=ARP;
   if((page==NOTE_FX || page==HEAD2) && next!=1)page=SOUND;
   if((page==TIMBRE || page==MOTION) && !next)page=SOUND;
@@ -328,7 +329,11 @@ static void recall_program(int slot) {
 #if !defined(GRANA_WEB) && !defined(DINGHY_HOST)
   irq_restore(flags);
 #endif
-  if(page==PICK_ART && knob[SOUND][2]!=0)page=ARP;
+  int engine=knob[SOUND][2];
+  if(page==RING && engine!=4)page=SOUND;
+  if(page==FEEL && !engine)page=ARP;
+  if((page==PICK_ART || page==ARP || page==MOTION || page==FEEL) && engine==4)page=TIMBRE;
+  if(page==PICK_ART && engine!=0)page=ARP;
   if((page==MATRIX || page==MLFO) && knob[SOUND][2]!=3)page=LFO2;
   if((page==NOTE_FX || page==HEAD2) && knob[SOUND][2]!=1)page=SOUND;
   if((page==TIMBRE || page==MOTION) && !knob[SOUND][2])page=SOUND;

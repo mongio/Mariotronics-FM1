@@ -1,0 +1,119 @@
+/* Host regression test. cc -O2 -fno-builtin -Wno-attributes -Ifirmware/gen
+   -Ifirmware/src tests/select-wifi-governor.c -o /tmp/mt-test && /tmp/mt-test */
+#include <assert.h>
+#include <stdio.h>
+#define GRANA_WEB
+#include "../firmware/src/mariotronics.c"
+
+static void turn(int d){
+  web_enc(ENC_SELECT,d);
+  app_step();
+}
+static int screen(void){return naming?PAGE_COUNT:page;}
+static void test_navigation(void){
+  for(int e=0;e<5;e++){
+    switch_engine(e);page=HOME;naming=0;
+    int seen[PAGE_COUNT+1]={0},cycle[PAGE_COUNT+1],n=0;
+    do{
+      int id=screen();assert(id>=0 && id<=PAGE_COUNT && !seen[id]);
+      seen[id]=1;cycle[n++]=id;turn(1);
+    }while(screen()!=HOME);
+    for(int p=0;p<=PAGE_COUNT;p++){
+      int expected=1;
+      switch(p){
+        case RING:expected=e==4;break;
+        case TIMBRE:expected=e!=0;break;
+        case MOTION:case FEEL:expected=e>=1 && e<=3;break;
+        case NOTE_FX:case HEAD2:expected=e==1;break;
+        case MATRIX:case MLFO:expected=e==3;break;
+        case PICK_ART:expected=e==0;break;
+        case ARP:expected=e!=4;break;
+        case SOUND:expected=e!=4;break;               /* STOCKHAUSEN: EDIT opens TIMBRE and RING */
+      }
+      assert(seen[p]==expected);
+    }
+    for(int i=n-1;i>=0;i--){turn(-1);assert(screen()==cycle[i]);}
+    turn(12*n-1);assert(screen()==LIGHTS);           /* anticlockwise from HOME: GLO's last page */
+    turn(1);assert(screen()==HOME);
+    /* clockwise follows the buttons: bottom row HOME SAVE ARP, then top row FX SEL ENV LFO EDIT GLO */
+    assert(cycle[0]==HOME && cycle[1]==PAGE_COUNT && cycle[2]==(e==4?COMP:ARP));
+    static const int firsts[]={COMP,ART,ENV,LFO,SOUND,CHARACTER};
+    int last=0;
+    for(unsigned f=0;f<sizeof firsts/sizeof*firsts;f++){
+      int at=-1;
+      for(int i=0;i<n;i++)if(cycle[i]==firsts[f])at=i;
+      if(firsts[f]==SOUND && e==4)continue;
+      assert(at>last);last=at;
+    }
+  }
+}
+static void test_safety(void){
+  for(int i=0;i<4;i++){
+    strings[i].active=strings[i].gate=1;strings[i].level=100;strings[i].age=i;
+  }
+  strings[2].gate=0;strings[2].level=7;
+  strings[3].gate=0;strings[3].level=2;
+  load_governor(219);load_governor(230);assert(governor_hits==0);
+  load_governor(231);assert(governor_hits==1 && !strings[0].active);
+  load_governor(244);assert(!strings[1].active);
+  load_governor(244);assert(!strings[2].active);
+  load_governor(244);load_governor(244);
+  assert(governor_hits==3 && strings[3].active && governor_fx_off==4);
+  load_governor(180);assert(governor_fx_off==4);
+  load_governor(179);assert(governor_fx_off==0);
+  for(int i=0;i<4;i++)strings[i].active=strings[i].gate=0;
+}
+static void test_wifi(void){
+  static int32_t audio[512];
+  switch_engine(2);knob[ART][0]=0;knob[ARP][0]=0;knob[LFO][1]=0;
+  knob[UNCERT][0]=1;knob[UNCERT][3]=0;knob[UNCERT][2]=1;
+  knob[ROUTE][0]=RF_GATE;knob[ROUTE][1]=100;
+  knob[ROUTE][2]=RF_SCALE_NOTE;knob[ROUTE][3]=100;
+  knob[SCALE][0]=2;knob[SCALE][1]=2;
+  int gates=0,offs=0,prev=-1;
+  for(unsigned ms=6;ms<1600;ms+=6){
+    air_step(1,ms);app_audio(audio,256);
+    if(wifi_note>=0 && prev<0)gates++;
+    if(wifi_note<0 && prev>=0)offs++;
+    prev=wifi_note;
+  }
+  assert(gates>1 && offs>1);
+  air_signal_live=1;air_noise=30;rf_source=34;app_audio(audio,256);
+  assert(wifi_note==62);
+  for(int mode=0;mode<3;mode++)for(int root=0;root<12;root++){
+    static const unsigned masks[]={0xfff,0x6ad,0xab5};
+    knob[SCALE][0]=mode;knob[SCALE][1]=root;
+    for(int src=-100;src<=100;src+=7){
+      rf_source=src;app_audio(audio,256);
+      int target=scale_note(62+src*12/100);
+      assert(masks[mode]&(1u<<((target+12-root)%12)));
+      int found=0;
+      for(int i=0;i<4;i++)if(strings[i].active && strings[i].gate && strings[i].note==62){
+        assert(strings[i].delay==(int)period256[target]);found=1;
+      }
+      assert(found);
+    }
+  }
+  /* A manual key takes over the same pitch; Wi-Fi off must leave it held. */
+  post(EV_NOTE,62,100);app_audio(audio,256);assert(wifi_note==-1 && phrase_count[62]==1);
+  knob[UNCERT][0]=0;app_audio(audio,256);assert(phrase_count[62]==1);
+  post(EV_OFF,62,0);app_audio(audio,256);assert(!phrase_count[62]);
+  knob[UNCERT][0]=1;knob[ROUTE][1]=-100;air_noise=0;air_signal_live=0;
+  app_audio(audio,256);assert(wifi_note==-1);
+  air_signal_live=1;app_audio(audio,256);assert(wifi_note>=0);
+  air_signal_live=0;app_audio(audio,256);assert(wifi_note==-1);
+  TonePatch t;ExtraPatch x;
+  knob[ROUTE][1]=-95;
+  for(int i=0;i<2;i++){
+    knob[ROUTE][0]=i?RF_GATE:RF_SCALE_NOTE;knob[ROUTE][2]=i?RF_SCALE_NOTE:RF_GATE;
+    capture_tone(&t);capture_extra(&x);apply_tone(&t);apply_extra(&x);
+    assert(knob[ROUTE][0]==(i?RF_GATE:RF_SCALE_NOTE));
+    assert(knob[ROUTE][2]==(i?RF_SCALE_NOTE:RF_GATE));
+    assert(knob[ROUTE][1]==-95 && knob[ROUTE][3]==100);
+  }
+}
+int main(void){
+  web_init();test_navigation();test_safety();test_wifi();
+  puts("Encoder cycles, Wi-Fi gates, quantized pitches, ownership, presets and 90/95% load thresholds passed.");
+  return 0;
+}

@@ -95,7 +95,7 @@ static AUDIO_FAST int air_modal_tick(String *s) {
         }
         --body->next_hit;
         /* Friction: 0.0005 + traffic*(32+level)*9e-8 per unit of noise, faded as the body fills. */
-        int friction = (int)(((modal_i64)noise * (8389 + air_noise * (32 + air_level) * 3 / 2)) >> 24);
+        int friction = (int)(((modal_i64)noise * block_air_friction) >> 24);
         force += friction * body->room / MODE_LIMIT * (excite == 1 ? 14 : 1);
     } else if (s->gate && body->next_hit) --body->next_hit;
     int out = 0;

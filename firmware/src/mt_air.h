@@ -115,7 +115,7 @@ static void air_freeze(void){
 static void air_step(int on,unsigned now){
     if(!on){
         if(air_started==1)air_stop();
-        rf_source=rf_amount=rf_amount2=0;air_started=0;air_frozen=0;air_level=air_noise=0;return;
+        air_signal_live=0;rf_source=rf_amount=rf_amount2=0;air_started=0;air_frozen=0;air_level=air_noise=0;return;
     }
     if(!air_started){
         air_started=air_hw_start()?1:-1;
@@ -155,6 +155,7 @@ static void air_step(int on,unsigned now){
         air_history[air_tail][0]=target;air_history[air_tail][1]=noise;
         air_tail=(air_tail+1)%160;if(air_used<160)air_used++;
     }
+    air_signal_live=target!=0;
     air_filtered+=(target*256-air_filtered)/(1+4*(knob[UNCERT][0]?knob[UNCERT][3]:knob[TIMBRE][1]));
     air_level=air_filtered/256;air_noise=noise;
     static int previous;

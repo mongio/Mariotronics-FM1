@@ -1,12 +1,13 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync(process.argv[2],'utf8');
+function goPage(w,tick,p){for(let i=0;i<80&&w.page()!==p;i++){w.enc(0,1);tick();}if(w.page()!==p)throw new Error('page '+p+' not reachable');}  // 1.21: SELECT walks the button order
 const binary=Buffer.from(html.match(/wasm='([^']+)'/)[1],'base64');
 async function deck(){
  const w=(await WebAssembly.instantiate(binary)).instance.exports;w.init();let frames=0;
  function tick(){w.step(Math.floor(frames*1000/44100));frames+=256;return Int16Array.from(new Int32Array(w.memory.buffer,w.audio(),512).filter((_,i)=>i%2===0))}
  function run(n){let buf=[];for(let i=0;i<n;i++)buf.push(...tick());return buf;}
  function button(k){w.button(k,1);tick();w.button(k,0);tick()}
- w.enc(1,2);tick();w.enc(0,7);tick();w.set_param(0,0);button(8);
+ w.enc(1,2);tick();goPage(w,tick,7);w.set_param(0,0);button(8);
  w.set_param(1,100);w.set_param(2,90);w.set_param(3,100);
  button(13);w.midi(144,60,110);run(700);button(13);w.midi(128,60,0);run(140);
  return {w,tick,run,button};
@@ -17,7 +18,7 @@ function pitch(a){let best=0,score=-1;for(let p=150;p<195;p++){let xx=0,xy=0,yy=
  for(const rev of [false,true]){
   const {w,run,tick,button}=await deck();
   if(rev)button(11);
-  w.enc(0,-1);tick();assert.equal(w.page(),21);
+  goPage(w,tick,21);assert.equal(w.page(),21);
   w.set_param(0,1);w.set_param(1,1);w.button(13,1);
   const monitored=rms(run(60));w.button(13,0);tick();
   assert.equal(w.param(1),0);assert.equal(w.state()>>4&3,3);

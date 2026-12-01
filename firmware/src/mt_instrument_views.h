@@ -1,3 +1,17 @@
+#include "mt_ext_signal.h"
+static void ext_signal_view(void){
+  panel_text(120,4,"EXT. SIGNAL",gold,190,95);
+  unsigned run=0;
+  for(int row=0;row<EXT_ART_H;row++){
+    uint16_t *dst=&cv_px[(32+row)*240+(240-EXT_ART_W)/2];
+    for(int col=0;col<EXT_ART_W;){
+      unsigned r=ext_art_rle[run++],len=(r&31u)+1u;
+      uint16_t color=swap16(ext_ink[r>>5]);
+      for(unsigned j=0;j<len;j++)dst[col++]=color;
+    }
+  }
+  panel_text(120,123,"USB INPUT  /  DESIGN PREVIEW",metal,230,0);
+}
 /* All drawing coordinates are in the upper 240 x 146 instrument window. */
 static void dot_at(int x,int y,int radius,uint16_t color){
   for(int dy=-radius;dy<=radius;dy++){
@@ -120,14 +134,28 @@ static void route_bar(int y,int target,int amount,int live){
   lettering(-18,y,name,silver,0);
   s[0]=amount<0?'-':'+';number(s+1,absolute(amount));lettering(-196,y,s,amount?gold:metal,0);
   cv_rect(18,y+24,204,2,metal);cv_rect(119,y+20,2,10,silver);
-  int a=bound(live,-100,100);
+  int a=target==RF_GATE ? (wifi_gate_previous?100:0) : bound(live,-100,100);
   if(a>0)cv_rect(120,y+21,a,8,gold);else if(a<0)cv_rect(120+a,y+21,-a,8,gold);
 }
 static void route_view(void){
   lettering(120,4,"WI-FI MODULATION",gold,0);
   route_bar(32,knob[ROUTE][0],knob[ROUTE][1],rf_amount);
   route_bar(78,knob[ROUTE][2],knob[ROUTE][3],rf_amount2);
-  lettering(120,124,!knob[UNCERT][0]?"SOURCE OFF":"TWO ROUTES",silver,0);
+  const char *status=!knob[UNCERT][0]?"SOURCE OFF":"TWO ROUTES";
+  char note_label[20]="GATE ON  ";
+  if(knob[UNCERT][0] && wifi_depth(RF_GATE)){
+    status=air_signal_live?"GATE OFF":"WAITING FOR RF";
+    int base=wifi_note;
+    if(base>=0){
+      int note=block_note_quantize?scale_note(bound(base+block_note_offset,0,127)):base;
+      note=bound(note+knob[SCALE][2],0,127);
+      const char *name=tonic_names[note%12];unsigned at=9;
+      while(*name)note_label[at++]=*name++;
+      number(note_label+at,note/12-1);
+      status=note_label;
+    }
+  }
+  lettering(120,124,status,silver,0);
 }
 /* LFO 2: one cycle of the chosen shape, the moving point, and where it goes. */
 static int lfo2_shape_at(int shape,unsigned ph){

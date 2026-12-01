@@ -46,11 +46,18 @@ static AUDIO_FAST int board_tick(int excitation,int resonance){
     /* Unstruck open courses respond selectively to matching harmonics. */
     static int16_t open_strings[4][512] POOLMEM;
     static const unsigned open_period[]={401,301,200,134};
-    for(int i=0;i<4;i++){
+    /* With pedal up these lines only decay. After 40 full turns even the
+       maximum +/-14000 sample has rounded to zero. Preserve their entire tail. */
+    static unsigned open_tail;
+    if(pedal)open_tail=40u*512u;
+    if(open_tail){
+      if(!pedal)open_tail--;
+      for(int i=0;i<4;i++){
         unsigned tap=(index-open_period[i])&511;
         int ring=(3*open_strings[i][tap]+open_strings[i][(tap-1)&511])/4;
         open_strings[i][index&511]=pedal?bound(excitation/30+ring*253/256,-14000,14000):ring*3/4;
         wet+=ring/2;
+      }
     }
     index++;
     return wet*(resonance+1)/24;

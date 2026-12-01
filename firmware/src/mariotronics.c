@@ -23,7 +23,7 @@
 #include "mt_art.h"
 #include "platform.c"
 #include "mt_ble.h"
-#define MT_BUILD "1.20"   /* shown at start-up and on the MIDI page */
+#define MT_BUILD "1.21 b1"   /* shown at start-up and on the MIDI page */
 #include "mt_intro.h"
 #include "mt_piano.h"
 #include "mt_eno_bank.h"
@@ -40,18 +40,18 @@
 static int16_t tape[CAPACITY] POOLMEM;
 enum { STOP, RECORD, DUB, HOLD };
 enum { SINGING = 4, HOLLOW = 5, PIANO = 6, BRIGHT, GLASS_BELL, TAPE_CHOIR, RHODES, BOWED, ORGAN, REED, REED_ORGAN, HARMONIUM, BEATING, SUB_DRONE, VEIL, FIFTH, EVENING, DUSK, TIDAL, ABYSS, NOCTURNE, UMBRA, AIR };
-enum { HOME, SOUND, ART, FUZZ, SCALE, WAH, AMP, PLATE, ENV, COMP, LFO, MIDI, BT, ARP, OFF_TAPE, LIGHTS, CHARACTER, EQ, FILTER, HEAD2, PICK_ART, ERASE, SPEED, TIMBRE, NOTE_FX, MOTION, UNCERT, ROUTE, FEEL, LFO2, MODFX, RING, MATRIX, MLFO, PAGE_COUNT };
-static const char *const pages[] = {"TAPE", "INSTRUMENT", "PHRASING", "FUZZ", "SCALES", "WAH", "AMP", "PLATE", "ENV","COMP","LFO","MIDI","BLE MIDI","ARP","OFF-TAPE","KEYS","TAPE CHAR","EQ","FILTER","HEAD 2","ARP PICK","ERASE","SPEED","TIMBRE","NOTE FX","MOTION","SOURCE","ROUTING","ARP FEEL","LFO 2","ENSEMBLE","RING MOD","MATRIX","MATRIX LFO"};
+enum { HOME, SOUND, ART, FUZZ, SCALE, WAH, AMP, PLATE, ENV, COMP, LFO, MIDI, BT, ARP, OFF_TAPE, LIGHTS, CHARACTER, EQ, FILTER, HEAD2, PICK_ART, ERASE, SPEED, TIMBRE, NOTE_FX, MOTION, UNCERT, ROUTE, FEEL, LFO2, MODFX, RING, MATRIX, MLFO, EXT_SIGNAL, PAGE_COUNT };
+static const char *const pages[] = {"TAPE", "INSTRUMENT", "PHRASING", "FUZZ", "SCALES", "WAH", "AMP", "PLATE", "ENV","COMP","LFO","MIDI","BLE MIDI","ARP","OFF-TAPE","KEYS","TAPE CHAR","EQ","FILTER","HEAD 2","ARP PICK","ERASE","SPEED","TIMBRE","NOTE FX","MOTION","SOURCE","ROUTING","ARP FEEL","LFO 2","ENSEMBLE","RING MOD","MATRIX","MATRIX LFO","EXT. SIGNAL"};
 static const char *const names[][4] = {{"Delay", "FDBK", "Send", "Return"},
                                        {"Voice", "Drive", "Engine", "Mode"},
-                                       {"Gliss", "MS", "Cent", "HZ"}, {"Drive","Tone","Bias","Mix"}, {"Mode","Root","Transp.","Tune"}, {"Sweep","Res","Tone","Mix"}, {"Gain","Bass","Treble","Vol"}, {"Mix","Decay","Damp","Pre ms"}, {"A ms","D ms","S %","R ms"},{"Thresh","Ratio","Rel ms","Gain"},{"HZ","Cent","Wait ms","Rise ms"},{"RX CH","CC IN","Sync","Beats"},{"Radio","Device","Keys Out","Thru"},{"Play","HZ","Gate %","Accent"},{"Level %","Tone","Pan","Time ms"},{"Light","Hold Key","Velocity","Hold s"},{"HF Loss","Sat","Wow","Flutter"},{"Low","Mid","Mid Hz","High"},{"Type","Cut Hz","Res","Mix %"},{"Head 2","Level %","Length","Reverse"},{"Wait ms","Rise ms","Legato","Semi"},{"Mode","Arm","Depth %","Soft"},{"cm/s","Mode","Glide","Fine"},{"Color","Body"},{"Dir","Tone","Damp","Trem"},{"Rate","Depth","Shape","Delay"},{"Wi-Fi","Shape","Station","Slew"},{"Target","Amount","Target 2","Amount 2"},{"Swing","Accent","Human","Repeat"},{"Rate","Shape","Target","Depth"},{"Type","Rate","Depth","Mix %"},{"Ring","Ratio","Excite","Drift"},{"Slot","Source","Target","Amount"},{"LFO A","LFO B","Spread","Shape"}};
+                                       {"Gliss", "MS", "Cent", "HZ"}, {"Drive","Tone","Bias","Mix"}, {"Mode","Root","Transp.","Tune"}, {"Sweep","Res","Tone","Mix"}, {"Gain","Bass","Treble","Vol"}, {"Mix","Decay","Damp","Pre ms"}, {"A ms","D ms","S %","R ms"},{"Thresh","Ratio","Rel ms","Gain"},{"HZ","Cent","Wait ms","Rise ms"},{"RX CH","CC IN","Sync","Beats"},{"Radio","Device","Keys Out","Thru"},{"Play","HZ","Gate %","Accent"},{"Level %","Tone","Pan","Time ms"},{"Light","Hold Key","Velocity","Hold s"},{"HF Loss","Sat","Wow","Flutter"},{"Low","Mid","Mid Hz","High"},{"Type","Cut Hz","Res","Mix %"},{"Head 2","Level %","Length","Reverse"},{"Wait ms","Rise ms","Legato","Semi"},{"Mode","Arm","Depth %","Soft"},{"cm/s","Mode","Glide","Fine"},{"Color","Body"},{"Dir","Tone","Damp","Trem"},{"Rate","Depth","Shape","Delay"},{"Wi-Fi","Shape","Station","Slew"},{"Target","Amount","Target 2","Amount 2"},{"Swing","Accent","Human","Repeat"},{"Rate","Shape","Target","Depth"},{"Type","Rate","Depth","Mix %"},{"Ring","Ratio","Excite","Drift"},{"Slot","Source","Target","Amount"},{"LFO A","LFO B","Spread","Shape"},{"Source","","",""}};
 static volatile int knob[][4] = {
-    {40, 81, 80, 72}, {0, 55, 0, 0}, {1, 24, 22, 5}, {54,45,18,42}, {0,6,0,0}, {40,52,60,0}, {32,48,42,85}, {19,72,52,18}, {38,32,84,36},{46,2,40,12},{5,22,12,20},{0,1,0,8},{0,0,1,0},{0,9,72,38},{25,100,50,180},{2,0,110,10},{32,0,0,0},{12,12,4,12},{0,77,0,100},{0,100,73,0},{12,36,1,7},{0,0,100,0},{2,0,0,0},{4,4,4,4},{0,10,48,0},{1,0,0,0},{0,0,0,3},{0,0,4,0},{0,1,0,1},{12,0,4,0},{0,30,50,50},{0,2,0,0},{0,0,0,0},{3,2,2,0}};
+    {40, 81, 80, 72}, {0, 55, 0, 0}, {1, 24, 22, 5}, {54,45,18,42}, {0,6,0,0}, {40,52,60,0}, {32,48,42,85}, {19,72,52,18}, {38,32,84,36},{46,2,40,12},{5,22,12,20},{0,1,0,8},{0,0,1,0},{0,9,72,38},{25,100,50,180},{2,0,110,10},{32,0,0,0},{12,12,4,12},{0,77,0,100},{0,100,73,0},{12,36,1,7},{0,0,100,0},{2,0,0,0},{4,4,4,4},{0,10,48,0},{1,0,0,0},{0,0,0,3},{0,0,4,0},{0,1,0,1},{12,0,4,0},{0,30,50,50},{0,2,0,0},{0,0,0,0},{3,2,2,0},{0,0,0,0}};
 static const int maximum[][4] = {{80, 100, 100, 100},
                                  {1, 100, 4, 1},
                                  
-                                 {1, 100, 80, 9}, {100, 100, 100, 100}, {2, 11, 12, 50},{100,100,100,100},{100,100,100,100},{100,100,100,80},{100,100,100,100},{100,8,100,100},{9,80,100,100},{16,1,1,16},{1,8,1,1},{1,16,95,100},{100,100,100,180},{2,1,127,20},{100,100,100,100},{24,24,8,24},{5,100,100,100},{1,100,95,1},{100,100,1,24},{1,1,100,100},{96,1,100,50},{8,8,8,8},{1,16,95,100},{2,7,3,8},{1,2,8,8},{10,100,10,100},{50,3,100,4},{40,6,10,100},{8,100,100,100},{8,8,2,8},{3,3,9,7},{7,7,7,1}};
-static const int minimum[][4] = {{40}, {0}, {0, 1, 0, 2}, {0}, {0,0,-12,-50},{0},{0},{0},{0},{0,1,0,0},{2,0,0,0},{0,0,0,1},{0},{0,-9,20,0},{0,0,0,20},{0,0,1,5},{0},{0},{0},{0,0,50,0},{0},{0},{0,0,0,-50},{0},{0,3,20,0},{0},{0},{0,-100,0,-100},{0,0,0,1},{0,0,0,-100},{0},{0},{0,0,0,-7},{0}};
+                                 {1, 100, 80, 9}, {100, 100, 100, 100}, {2, 11, 12, 50},{100,100,100,100},{100,100,100,100},{100,100,100,80},{100,100,100,100},{100,8,100,100},{9,80,100,100},{16,1,1,16},{1,8,1,1},{1,16,95,100},{100,100,100,180},{2,1,127,20},{100,100,100,100},{24,24,8,24},{5,100,100,100},{1,100,95,1},{100,100,1,24},{1,1,100,100},{96,1,100,50},{8,8,8,8},{1,16,95,100},{2,7,3,8},{1,2,8,8},{12,100,12,100},{50,3,100,4},{40,6,10,100},{8,100,100,100},{8,8,2,8},{3,3,9,7},{7,7,7,1},{1,0,0,0}};
+static const int minimum[][4] = {{40}, {0}, {0, 1, 0, 2}, {0}, {0,0,-12,-50},{0},{0},{0},{0},{0,1,0,0},{2,0,0,0},{0,0,0,1},{0},{0,-9,20,0},{0,0,0,20},{0,0,1,5},{0},{0},{0},{0,0,50,0},{0},{0},{0,0,0,-50},{0},{0,3,20,0},{0},{0},{0,-100,0,-100},{0,0,0,1},{0,0,0,-100},{0},{0},{0,0,0,-7},{0},{0}};
 static const char *const riley_voices[]={"ORGAN","REED","REED ORG","HARMON."};
 static const char *const ambient_voices[]={"PIANO","PIANO","GLASS","CHOIR","RHODES","BOW GL.","E.GLASS","D.CHOIR","T.HAZE","ABYSS","NOCTURNE","UMBRA"};
 /* 1.20: the ENO voice menu. Stored numbers stay as they were (presets keep their voice); 1 was
@@ -124,9 +124,17 @@ static String strings[4];
 static int sinus(unsigned phase);
 static void update_pitch(String *s);
 /* Signed RF modulation, applied to the instrument before the tape send. */
-enum { RF_TIMBRE, RF_COLOR, RF_LEVEL, RF_PITCH, RF_FILTER, RF_TAPE, RF_PLATE, RF_RATE, RF_DENSITY, RF_FXRATE, RF_FXDEPTH };
+enum { RF_TIMBRE, RF_COLOR, RF_LEVEL, RF_PITCH, RF_FILTER, RF_TAPE, RF_PLATE, RF_RATE, RF_DENSITY, RF_FXRATE, RF_FXDEPTH, RF_GATE, RF_SCALE_NOTE };
 static volatile int rf_amount,rf_amount2,rf_source,lfo2_amount,lfo2_wave;
 static volatile unsigned lfo2_phase;
+static volatile int air_signal_live, wifi_reset;
+static int block_timbre_offset, block_note_offset, block_note_quantize;
+static volatile int wifi_note=-1,wifi_gate_previous;
+static int block_air_friction, block_pitch_offset;
+static int wifi_depth(int dest){
+  return bound((knob[ROUTE][0]==dest ? knob[ROUTE][1] : 0)
+             + (knob[ROUTE][2]==dest ? knob[ROUTE][3] : 0),-100,100);
+}
 /* Each target sums the two Wi-Fi routes and LFO 2 (the vibrato stays separate). */
 static inline __attribute__((always_inline)) int rf_mod(int dest){
   int sum=knob[LFO2][2]==dest?lfo2_amount:0;
@@ -136,7 +144,7 @@ static inline __attribute__((always_inline)) int rf_mod(int dest){
 /* LFO 2 rate: 41 steps from 0.02 to 20 Hz (hundredths of a hertz). */
 static const unsigned short lfo2_rates[41]={2,2,3,3,4,4,5,6,7,8,10,12,14,16,20,24,28,33,40,48,56,67,80,95,110,130,160,190,220,260,320,380,450,530,630,750,900,1060,1260,1500,2000};
 static int lfo2_hz100(int v){return lfo2_rates[bound(v,0,40)];}
-static AUDIO_FAST int rf_timbre(int base){return bound(base+rf_mod(RF_TIMBRE)*8/100,0,8);}
+static AUDIO_FAST int rf_timbre(int base){return bound(base+block_timbre_offset,0,8);}
 #include "mt_acoustic.h"
 #include "mt_air.h"
 #include "mt_modal.h"
@@ -312,15 +320,21 @@ static AUDIO_FAST void update_pitch(String *s) {
   unsigned elapsed=s->lfo_age>wait?s->lfo_age-wait:0;
   int depth=!elapsed?0:rise && elapsed<rise?(int)(knob[LFO][1]*elapsed/rise):knob[LFO][1];
   int offset = vib_on ? sinus(s->vibrato) * depth * 4096 / 12700 : 0;
-  offset+=rf_mod(RF_PITCH)*4096*7/100;            /* up to a fifth either way */
-  offset+=knob[SCALE][2]*4096+knob[SCALE][3]*4096/100;   /* SCALES Transpose and Tune */
+  offset+=block_pitch_offset;
   if(s->kind==AIR && knob[RING][3])offset+=air_drift*knob[RING][3]/8;
-  int pitch = bound(s->pitch + offset, 0, 127 * 4096);
+  int base = s->pitch;
+  if(block_note_quantize){
+    int note=bound(((base+2048)>>12)+block_note_offset,0,127);
+    base=scale_note_now(note)*4096;
+  }
+  int pitch = bound(base + offset, 0, 127 * 4096);
   int note = pitch >> 12, fraction = pitch & 4095;
   int delay = period256[note];
   if (fraction) delay += ((int)period256[note+1] - delay) * fraction / 4096;
-  s->delay = delay;
-  s->increment = (0xffffffffu / ((unsigned)delay + 64u)) * 256u;
+  if(delay!=s->delay){
+    s->delay=delay;
+    s->increment=(0xffffffffu/((unsigned)delay+64u))*256u;
+  }
 }
 static AUDIO_FAST const uint8_t *piano_packet(unsigned zone,unsigned block){
   unsigned base_blocks=PIANO_FRAMES/64;
@@ -362,14 +376,13 @@ static inline __attribute__((always_inline)) int rhodes_exp(int x){
   int f=x&255,i=f>>3,a=rhodes_exp_tab[i],b=rhodes_exp_tab[i+1];
   return (a+((b-a)*(f&7)>>3))>>(x>>8);
 }
-static unsigned piano_rate(unsigned long long scaled,unsigned delay){return (unsigned)(scaled/delay);}
-static unsigned (*volatile piano_rate_p)(unsigned long long,unsigned) = piano_rate;
 static AUDIO_FAST int piano_tick(String *s) {
   if (!(s->pitch_clock++ & 15)) {
     update_pitch(s);
     unsigned read_delay=s->delay+64;
-    s->sample_step=(timeline_step(s->kind,s->note)/32)*(period256[s->note]+64u)/read_delay*32;
-    if(s->kind<=BRIGHT) s->sample_step=piano_rate_p(11889ull*(period256[36+9*s->sample_root]+64u),read_delay);
+    /* The lowest sample root is MIDI 36; its numerator is below 2^31. */
+    if(s->kind<=BRIGHT) s->sample_step=11889u*(period256[36+9*s->sample_root]+64u)/read_delay;
+    else s->sample_step=(timeline_step(s->kind,s->note)/32)*(period256[s->note]+64u)/read_delay*32;
     if(knob[SOUND][2]==1) {
       s->piano_tone=bound(16+knob[NOTE_FX][1]*7+(knob[TIMBRE][0]-4)*12+s->strength/2+(s->kind==BRIGHT?45:0),16,245);
       s->damper=knob[NOTE_FX][2];
@@ -487,8 +500,8 @@ static void matrix_block(unsigned n){
   int on=knob[SOUND][2]==3;
   mtx.active=0;
   for(int i=0;i<4;i++)if(mtx.slot[i].dst && mtx.slot[i].amount)mtx.active=on;
-  __builtin_memset(mtx.voice,0,sizeof mtx.voice);__builtin_memset(mtx.global,0,sizeof mtx.global);
   if(!mtx.active)return;
+  __builtin_memset(mtx.voice,0,sizeof mtx.voice);
   int spread=knob[MLFO][2], tri=knob[MLFO][3];
   mtx.phase_a+=(unsigned)((unsigned long long)mtx_rate_q8[knob[MLFO][0]]*n*4294967296ull/(44100ull*256ull));
   unsigned before=mtx.phase_b;
@@ -784,7 +797,18 @@ static int wah_low,wah_band,wah_tone,fuzz_tone,amp_bass,amp_cab;
 static int comp_envelope,comp_gain=4096;
 static unsigned comp_clock;
 #include "mt_tone_fx.h"
-static AUDIO_FAST int instrument_fx(int sample) {
+typedef struct {
+  int fuzz_gain, bias, bias_clip, fuzz_filter, fuzz_mix;
+  int wah_freq, wah_damping, wah_filter, wah_mix;
+  int amp_gain, amp_drive, amp_bass, amp_treble, amp_volume;
+} InstrumentControls;
+static InstrumentControls instrument_controls(void){
+  int bias=knob[FUZZ][2]*32, pos=knob[WAH][0], drive=knob[AMP][0];
+  return (InstrumentControls){2+knob[FUZZ][0]/4,bias,saturate(bias),9+knob[FUZZ][1],knob[FUZZ][3],
+    700+41*pos*pos/100,125-knob[WAH][1],25+knob[WAH][2],knob[WAH][3],
+    2+drive/12,drive,knob[AMP][1]-50,16+knob[AMP][2],knob[AMP][3]};
+}
+static AUDIO_FAST int instrument_fx(int sample,const InstrumentControls *ctl) {
   int peak=absolute(sample);
   if(peak>=comp_envelope) comp_envelope=peak;
   else if(!(comp_clock&15u)) comp_envelope-=1+(comp_envelope-peak)/(14+knob[COMP][2]*3);
@@ -795,23 +819,22 @@ static AUDIO_FAST int instrument_fx(int sample) {
       (threshold+(comp_envelope-threshold)/ratio)*4096/comp_envelope : 4096;
   }
   sample=((sample*comp_gain)/4096)*(100+knob[COMP][3])/100;
-  int gain=2+knob[FUZZ][0]/4;
-  int bias=knob[FUZZ][2]*32;
-  int clipped=(saturate(sample*gain+bias)-saturate(bias))*2;
-  fuzz_tone+=(clipped-fuzz_tone)*(9+knob[FUZZ][1])/128;
-  sample+=(fuzz_tone-sample)*knob[FUZZ][3]/100;
-  int pos=knob[WAH][0],freq=700+41*pos*pos/100;
-  wah_low=bound(wah_low+freq*wah_band/16384,-48000,48000);
-  int high=sample-wah_low-wah_band*(125-knob[WAH][1])/128;
-  wah_band=bound(wah_band+freq*high/16384,-48000,48000);
-  wah_tone+=(wah_band-wah_tone)*(25+knob[WAH][2])/128;
-  sample+=(wah_tone-sample)*knob[WAH][3]/100;
+  int clipped=(saturate(sample*ctl->fuzz_gain+ctl->bias)-ctl->bias_clip)*2;
+  fuzz_tone+=(clipped-fuzz_tone)*ctl->fuzz_filter/128;
+  sample+=(fuzz_tone-sample)*ctl->fuzz_mix/100;
+  wah_low=bound(wah_low+ctl->wah_freq*wah_band/16384,-48000,48000);
+  int high=sample-wah_low-wah_band*ctl->wah_damping/128;
+  wah_band=bound(wah_band+ctl->wah_freq*high/16384,-48000,48000);
+  wah_tone+=(wah_band-wah_tone)*ctl->wah_filter/128;
+  sample+=(wah_tone-sample)*ctl->wah_mix/100;
   amp_bass+=(sample-amp_bass)/36;
-  sample+=amp_bass*(knob[AMP][1]-50)/70;
-  int driven=2*saturate(sample*(2+knob[AMP][0]/12));
-  sample+=(driven-sample)*knob[AMP][0]/100;
-  amp_cab+=(sample-amp_cab)*(16+knob[AMP][2])/128;
-  return amp_cab*knob[AMP][3]/100;
+  sample+=amp_bass*ctl->amp_bass/70;
+  if(ctl->amp_drive){
+    int driven=2*saturate(sample*ctl->amp_gain);
+    sample+=(driven-sample)*ctl->amp_drive/100;
+  }
+  amp_cab+=(sample-amp_cab)*ctl->amp_treble/128;
+  return amp_cab*ctl->amp_volume/100;
 }
 /* Keep the played notes separate from the voice currently picked by the phrase. */
 static unsigned char phrase_keys[128], phrase_count[128], phrase_velocity[128];
@@ -924,6 +947,7 @@ static AUDIO_FAST void phrase_tick(void) {
 }
 
 static void apply_events(void);
+static void wifi_gate_step(void);
 static volatile int16_t scope_ring[1024] POOLMEM;
 static volatile unsigned scope_head;
 static volatile int meter_level[2];
@@ -936,6 +960,7 @@ typedef struct {
   int monitor_voice, monitor_mix, color_mod, level_mod, tape_rate, peak_in, peak_out;
   int fx_type, fx_post, tone_post, fx_depth, fx_mix, off_level, off_tone, off_left, off_right, layer_reverse;
   unsigned fx_inc;
+  InstrumentControls instrument;
 } AudioBlock;
 /* ENSEMBLE page: string ensemble, chorus, phaser and flanger on the instrument,
    before the tape, in stereo. One 23 ms line in external RAM. */
@@ -995,6 +1020,8 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
   unsigned sums0=0, sums1=0, peaks0=0, peaks1=0;
   unsigned scope_write=scope_head;
   struct { int mix; } tone = { b->mix };
+  int shape=voice_kind_now(), drive=knob[SOUND][1];
+  int send_level=knob[HOME][2], return_level=knob[HOME][3], resonance=knob[TIMBRE][3];
   for (unsigned i = 0; i < n; i++) {
     if(phrase_enabled)phrase_tick();
     int dry=0, bridge=0;
@@ -1002,14 +1029,13 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
       int voice=string_tick(&strings[j]);dry+=voice;
       if(strings[j].kind==PIANO || strings[j].kind==BRIGHT)bridge+=voice;
     }
-    int body=board_tick(bridge,knob[TIMBRE][3]);dry+=body;
+    int body=board_tick(bridge,resonance);dry+=body;
     if(monitor_voice)scope_ring[scope_write++ & 1023]=bound(dry,-32767,32767);
-    int shape = voice_kind_now(), drive = knob[SOUND][1];
     int amp = shape >= SINGING ? dry : saturate(dry * (shape == 0 ? 1 + drive / 35 : 4 + drive / 9)) * 2;
     amp_lp += (amp - amp_lp) * (shape >= SINGING ? 2 : shape == 3 ? 5 : 3) / 8;
     int colored=amp_lp;
     if(color_mod)colored=bound(amp_lp+(amp-amp_lp)*color_mod/90,-32767,32767);
-    dry=instrument_fx(colored);if(!tone_post_now)dry=tone_process(dry,tone.mix);
+    dry=instrument_fx(colored,&b->instrument);if(!tone_post_now)dry=tone_process(dry,tone.mix);
     if(level_mod)dry=dry*bound(100+level_mod,0,200)/100;   /* down to silence: a gate */
     /* IIR stages can retain a small DC residue after the voice has ended. */
     if(body || strings[0].active || strings[1].active || strings[2].active || strings[3].active)
@@ -1020,7 +1046,7 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
     else if(phrase_enabled && phrase_gain<1048576) dry=dry*(phrase_gain>>10)/1024;
     int dl=dry, dr=dry;
     if(fx_type && !fx_post)mod_fx(dry,&dl,&dr,fx_type,fx_inc,fx_depth,fx_mix);
-    int send = (fx_type && !fx_post?(dl+dr)/2:dry) * knob[HOME][2] / 100, ret = 0;
+    int send = (fx_type && !fx_post?(dl+dr)/2:dry) * send_level / 100, ret = 0;
     if (transport != STOP) {
       ret = prev_return + (next_return - prev_return) * dec_n / 768;
       dec_sum += send;
@@ -1080,7 +1106,7 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
       peak_out = absolute(ret);
     int head = head_previous + (head_filtered - head_previous) * dec_n / 768;
     if(off_tone<256){modfx.head_lp+=(head-modfx.head_lp)*off_tone/256;head=modfx.head_lp;}
-    int common = ret * knob[HOME][3] / 100, off = head * off_level / 100;
+    int common = ret * return_level / 100, off = head * off_level / 100;
     int mix_l = dl + common + off*off_left/100, mix_r = dr + common + off*off_right/100;
     if(tone_post_now){                            /* 1.20 EQ and FILTER POST: on the middle of the monitor, after the tape */
       int centre=(mix_l+mix_r)/2,t=tone_process(centre,tone.mix);mix_l+=t-centre;mix_r+=t-centre;
@@ -1114,24 +1140,31 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
 }
 static void (*volatile audio_loop_p)(int32_t *, uint32_t, AudioBlock *) = audio_loop;
 static volatile unsigned audio_ready;
-/* 1.20 load governor: above 85 % of the time a block allows, the oldest voice goes; four blocks over 95 %
-   turn off the ensemble until the load is back under 70 %. A click is better than a frozen, restarting FM-1. */
+/* Beta: first Q8 reading above 90% sheds the oldest voice immediately.
+   The 1.20 ensemble protection and recovery thresholds are unchanged. */
 static unsigned governor_hits, governor_fx_off;
-static void load_governor(void){
-#if !defined(GRANA_WEB) && !defined(DINGHY_HOST)
-  unsigned load=audio_load_q8;
-  if(load>218u){
+static void load_governor(unsigned load){
+  if(load>230u){
     int oldest=-1,live=0;
-    for(int i=0;i<4;i++)if(strings[i].active){live++;if(oldest<0 || strings[i].age<strings[oldest].age)oldest=i;}
+    for(int i=0;i<4;i++)if(strings[i].active){
+      live++;
+      if(oldest<0 || strings[i].age<strings[oldest].age)oldest=i;
+    }
     if(live>1){strings[oldest].active=0;governor_hits++;}
     if(load>243u && governor_fx_off<4)governor_fx_off++;
-  }else if(load<180u && governor_fx_off)governor_fx_off=0;
-#endif
+  }else if(load<180u)governor_fx_off=0;
 }
 static void app_audio(int32_t *out, uint32_t n) {
-  load_governor();
-  if (!audio_ready) return; /* Platform supplies a cleared buffer during startup. */
+  if (!audio_ready) return;
+#if !defined(GRANA_WEB) && !defined(DINGHY_HOST)
+  load_governor(audio_load_q8);
+#endif
+  int depth=knob[UNCERT][0] && air_signal_live ? wifi_depth(RF_SCALE_NOTE) : 0;
+  block_note_quantize=depth!=0;
+  block_note_offset=rf_source*depth*12/10000;
   apply_events();
+  wifi_gate_step();
+  block_air_friction=8389+air_noise*(32+air_level)*3/2;
   if(transport==STOP){slip_offset=slip_target=slip_mix=0;range_down=0;}
   if(!range_down && erased_count)finish_range();
   if (!loop_mode) {
@@ -1155,6 +1188,7 @@ static void app_audio(int32_t *out, uint32_t n) {
     if(f){if(!tone.mode){tone.mode=1;tone.mix=100;}tone.cutoff=bound(tone.cutoff+f*70/100,0,100);} }
   tone_prepare(tone);
   AudioBlock b;
+  b.instrument=instrument_controls();
   b.layer_length=layer_length; b.layer_target=layer_target; b.mix=tone.mix;
   b.decay=100+knob[PLATE][1]*148/100;
   b.damping=235-knob[PLATE][2]*215/100;
@@ -1185,6 +1219,8 @@ static void app_audio(int32_t *out, uint32_t n) {
       default:w=sinus(phase);
     }
     lfo2_amount=bound(w,-127,127)*knob[LFO2][3]/127;lfo2_phase=phase;lfo2_wave=bound(w,-127,127); }
+  block_timbre_offset=rf_mod(RF_TIMBRE)*8/100;
+  block_pitch_offset=rf_mod(RF_PITCH)*4096*7/100+knob[SCALE][2]*4096+knob[SCALE][3]*4096/100;
   b.fx_type=governor_fx_off>=4?0:knob[MODFX][0]>4?knob[MODFX][0]-4:knob[MODFX][0]; b.fx_post=knob[MODFX][0]>4; b.tone_post=knob[FILTER][0]>2;   /* 1.20: 5-8 run after the tape */
   { int rate=bound(knob[MODFX][1]+rf_mod(RF_FXRATE),0,100);
     unsigned hz100=5u<<(rate/10);hz100+=hz100*(unsigned)(rate%10)/10;           /* 0.05 Hz .. about 50 Hz, doubling every 10 */
@@ -1242,7 +1278,7 @@ static const char *rf_target(void){
   return rf_target_name(knob[ROUTE][0]);
 }
 static const char *rf_target_name(int t){
-  if(t)return ((const char *const[]){"","Color","Level","Pitch","Filter","Tape","Plate","Arp Rate","Density","FX Rate","FX Depth"})[t];
+  if(t)return ((const char *const[]){"","Color","Level","Pitch","Filter","Tape","Plate","Arp Rate","Density","FX Rate","FX Depth","Gate","Scale Note"})[t];
   int kind=voice_kind();
   if(kind==AIR)return "Material";
   if(kind>=EVENING)return timbre_labels[kind-PIANO][0];
@@ -1760,7 +1796,8 @@ static void draw(void) {
   static const char *const modes[] = {"STOP", "REC", "DUB", "PLAY"};
   unsigned t = transport;
   cv_begin(240, 146, 0);
-  if(page==FEEL)feel_view();
+  if(page==EXT_SIGNAL)ext_signal_view();
+  else if(page==FEEL)feel_view();
   else if(page==LFO2)lfo2_view();
   else if(page==MODFX)modfx_view();
   else if(page==RING)ring_view();
@@ -1923,6 +1960,12 @@ static void draw(void) {
     }
     cv_blit(0,146);return;
   }
+  if(page==EXT_SIGNAL){
+    panel_text(-12,9,"K1  SOURCE PREVIEW",gold,220,0);
+    panel_text(-12,35,knob[EXT_SIGNAL][0]?"USB MIC":"PHONE / PC",silver,215,95);
+    panel_text(-12,62,knob[EXT_SIGNAL][0]?"H2n  /  powered hub":"USB-C  /  direct",metal,215,0);
+    cv_blit(0,146);return;
+  }
   header_row(page==ART && !knob[SOUND][2]?"SEL TOUCH":page==ARP && !knob[SOUND][2]?"ARP RATE":pages[page],engines[knob[SOUND][2]],slot_id,(reverse && t==HOLD)?"REV":modes[t],latch_armed);
   int start=6,end=234;
   int width=length?position*(unsigned)(end-start)/length:0;
@@ -1974,6 +2017,25 @@ static void post(int type, int a, int b) {
   RING_PUBLISH();
   writer = w + 1;
 }
+static void wifi_note_off(void){
+  if(wifi_note>=0){phrase_event(wifi_note,0);wifi_note=-1;}
+}
+static void wifi_gate_step(void){
+  if(wifi_reset){wifi_note_off();wifi_gate_previous=0;wifi_reset=0;}
+  int depth=knob[UNCERT][0] && air_signal_live ? wifi_depth(RF_GATE) : 0;
+  int threshold=1+(100-absolute(depth))*2;
+  int busy=air_noise>=threshold;
+  int high=depth && (depth>0 ? busy : !busy);
+  if(!high)wifi_note_off();
+  if(high && !wifi_gate_previous){
+    int note=bound(60+knob[SCALE][1]+12*octave,0,127);
+    if(!phrase_count[note]){
+      wifi_note=note;
+      phrase_event(note,knob[LIGHTS][2]);
+    }
+  }
+  wifi_gate_previous=high;
+}
 static void apply_events(void) {
   static int last_glide = 1;
   int manual_glide = (knob[ARP][0]!=0) ? 0 : knob[ART][0];
@@ -1983,7 +2045,7 @@ static void apply_events(void) {
     for (int j = 0; j < 128; j++) held_counts[j] = 0;
     for (int j = 0; j < 4; j++)
       strings[j].gate = 0;
-    if (panic) {pedal=0;reader=writer;phrase_size=0;for(int i=0;i<128;i++)phrase_count[i]=0;}
+    if (panic) {wifi_note=-1;wifi_gate_previous=0;pedal=0;reader=writer;phrase_size=0;for(int i=0;i<128;i++)phrase_count[i]=0;}
     panic = 0;
   }
   int picking=knob[SOUND][2]!=4 && knob[ARP][0]!=0;
@@ -1998,10 +2060,11 @@ static void apply_events(void) {
     reader++;
     switch (e.type) {
     case EV_NOTE:
+      if(e.a==wifi_note)wifi_note_off(); /* hand this pitch to the player */
       phrase_event(e.a,e.b);
       break;
     case EV_OFF:
-      phrase_event(e.a,0);
+      if(e.a!=wifi_note)phrase_event(e.a,0);
       break;
     case EV_REC:
       rec_command();
@@ -2024,6 +2087,7 @@ static void apply_events(void) {
       }
       break;
     case EV_PANIC:
+      wifi_note_off();
       held_size = 0;
       for (int j = 0; j < 128; j++) held_counts[j] = 0;
       for (int j = 0; j < 4; j++)
@@ -2052,7 +2116,7 @@ static uint16_t midi_lit[128];
 static void update_leds(unsigned keys) {
   static const unsigned char page_button[PAGE_COUNT] = {
     BTN_HOME, BTN_EDIT, BTN_SEL, BTN_FX, BTN_SEL, BTN_FX, BTN_FX, BTN_FX,
-    BTN_ENV, BTN_FX, BTN_LFO, BTN_GLO, BTN_GLO, BTN_ARP, BTN_GLO, BTN_GLO, BTN_GLO, BTN_FX, BTN_FX, BTN_EDIT, BTN_ARP, BTN_GLO, BTN_GLO, BTN_EDIT, BTN_EDIT, BTN_EDIT, BTN_LFO, BTN_LFO, BTN_ARP, BTN_LFO, BTN_FX, BTN_EDIT, BTN_LFO, BTN_LFO
+    BTN_ENV, BTN_FX, BTN_LFO, BTN_GLO, BTN_GLO, BTN_ARP, BTN_GLO, BTN_GLO, BTN_GLO, BTN_FX, BTN_FX, BTN_EDIT, BTN_ARP, BTN_GLO, BTN_GLO, BTN_EDIT, BTN_EDIT, BTN_EDIT, BTN_LFO, BTN_LFO, BTN_ARP, BTN_LFO, BTN_FX, BTN_EDIT, BTN_LFO, BTN_LFO, BTN_GLO
   };
   static unsigned previous_keys, previous_buttons;
   unsigned buttons = 1u << page_button[page];
@@ -2245,6 +2309,47 @@ static unsigned latched_keys(void){       /* keys whose current pitch is held, f
   }
   return bits;
 }
+static int page_available(int p,int engine){
+  switch(p){
+    case TIMBRE:return engine!=0;
+    case MOTION:case FEEL:return engine>0 && engine<4;
+    case NOTE_FX:case HEAD2:return engine==1;
+    case PICK_ART:return engine==0;
+    case MATRIX:case MLFO:return engine==3;
+    case RING:return engine==4;
+    case ARP:return engine!=4;
+    default:return 1;
+  }
+}
+/* 1.21: SELECT walks the pages in the order of the buttons that open them, bottom row then top row, left to
+   right: HOME, SAVE, ARP, then FX, SEL, ENV, LFO, EDIT, GLO, and round again. Within a button its pages come in
+   the order its presses give. Clockwise goes forward, anticlockwise back; only the active engine's pages count. */
+static void turn_select(int delta){
+  enum { SAVE_SCREEN=PAGE_COUNT };
+  static const unsigned char order[]={
+    HOME,                                                     /* HOME */
+    SAVE_SCREEN,                                              /* SAVE */
+    ARP,PICK_ART,FEEL,                                        /* ARP */
+    COMP,FUZZ,WAH,AMP,EQ,FILTER,MODFX,PLATE,                  /* FX */
+    ART,SCALE,                                                /* SEL */
+    ENV,                                                      /* ENV */
+    LFO,LFO2,MATRIX,MLFO,UNCERT,ROUTE,                        /* LFO */
+    SOUND,TIMBRE,RING,MOTION,NOTE_FX,HEAD2,                   /* EDIT */
+    CHARACTER,SPEED,ERASE,OFF_TAPE,EXT_SIGNAL,MIDI,BT,LIGHTS  /* GLO */
+  };
+  unsigned char available[sizeof order];
+  int count=0,current=0,engine=knob[SOUND][2],here=naming?SAVE_SCREEN:page;
+  for(unsigned i=0;i<sizeof order;i++){
+    int p=order[i];
+    if(p!=SAVE_SCREEN && !page_available(p,engine))continue;
+    if(engine==4 && p==SOUND)continue;               /* STOCKHAUSEN's EDIT opens TIMBRE and RING MOD */
+    if(p==here)current=count;
+    available[count++]=(unsigned char)p;
+  }
+  int next=available[((current+delta)%count+count)%count];
+  if(next==SAVE_SCREEN){if(!naming)start_name(program);}
+  else{naming=0;page=next;}
+}
 static void app_step(void) {
 #if !defined(GRANA_WEB) && !defined(DINGHY_HOST)
   fm1_app_ctx=(unsigned)page|(unsigned)knob[SOUND][2]<<8|(unsigned)knob[SOUND][0]<<12|(unsigned)(knob[UNCERT][0]!=0)<<20|(unsigned)transport<<24|(unsigned)(eno_version&15)<<28;
@@ -2287,7 +2392,7 @@ static void app_step(void) {
            knob[SOUND][2]==1 && page==MOTION ? NOTE_FX :
            knob[SOUND][2]==1 && page==NOTE_FX ? HEAD2 : SOUND;
   if (edge & (1u << BTN_SEL)){if(page==LFO)vib_on=!vib_on;else page=page==ART?SCALE:ART;}
-  if (edge & (1u << BTN_GLO)) page = page==CHARACTER ? SPEED : page==SPEED ? ERASE : page==ERASE ? OFF_TAPE : page==OFF_TAPE ? MIDI : page==MIDI ? BT : page==BT ? LIGHTS : CHARACTER;
+  if (edge & (1u << BTN_GLO)) page = page==CHARACTER ? SPEED : page==SPEED ? ERASE : page==ERASE ? OFF_TAPE : page==OFF_TAPE ? EXT_SIGNAL : page==EXT_SIGNAL ? MIDI : page==MIDI ? BT : page==BT ? LIGHTS : CHARACTER;
   if(edge & (1u<<BTN_ARP)) {
     if(voice_kind()==AIR){air_freeze();page=TIMBRE;}
     else if(knob[SOUND][2]==0 && page==ARP){page=PICK_ART;}
@@ -2319,16 +2424,7 @@ static void app_step(void) {
     page = page==COMP ? FUZZ : page==FUZZ ? WAH : page==WAH ? AMP : page==AMP ? EQ : page==EQ ? FILTER : page==FILTER ? MODFX : page==MODFX ? PLATE : COMP;
   if (edge & (1u << BTN_ENV)) page = ENV;
   int d = fm1_enc_take(ENC_SELECT);
-  if(d)intro=0;
-  if (d) naming=0;
-  if (d)
-    {
-      int last=knob[SOUND][2]>=2 ? HEAD2 : HEAD2+1;
-      int count=last+2;
-      int index=page==TIMBRE || page==MOTION || page==NOTE_FX?SOUND:page==SPEED?last:page==ERASE?last+1:page==PICK_ART?HEAD2:page;
-      index=((index+d)%count+count)%count;
-      page=index==last+1?ERASE:index==last?SPEED:index==HEAD2 && knob[SOUND][2]==0 ? PICK_ART : index;
-    }
+  if(d){intro=0;turn_select(d);}
   d = fm1_enc_take(ENC_ALGORITHM);
   if(d)intro=0;
   if (d && !naming) switch_engine(bound(knob[SOUND][2]+d,0,4));

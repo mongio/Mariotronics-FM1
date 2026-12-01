@@ -1,5 +1,11 @@
 # Mariotronics release notes
 
+## 1.21 beta 1 (FM-1_880, local hardware test)
+
+* Turn the SELECT knob either way through the active engine's pages, including SAVE. Three clicks left from HOME open EXT. SIGNAL, the artwork and source-selection preview for a future USB input. K1 switches the preview between PHONE / PC and USB MIC. Audio input is still under study.
+* Wi-Fi ROUTING adds Gate (radio traffic) and Scale Note (up to an octave of modulation quantized to the current scale). Combine the two for autonomous notes. Amount +100 on Gate admits a single frame; negative values invert the activity gate while the station is present. Wi-Fi modulation and its configuration remain per preset.
+* Audio rendering moves constant parameter calculations outside the sample loop, avoids redundant pitch divisions, skips known-zero piano resonances after their decay and addresses the oldest sample directly in full-length plate delay lines. The load governor sheds the oldest voice on the first reading above 90%; ensemble protection retains its 1.20 behavior.
+
 ## 1.20 (FM-1_879)
 
 Seven test builds (1.20 beta 1–7) lead to this release. FRIPP sounds as before.

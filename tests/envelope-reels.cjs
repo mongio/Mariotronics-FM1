@@ -1,11 +1,12 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync(process.argv[2],'utf8');
+function goPage(w,tick,p){for(let i=0;i<80&&w.page()!==p;i++){w.enc(0,1);tick();}if(w.page()!==p)throw new Error('page '+p+' not reachable');}  // 1.21: SELECT walks the button order
 const bytes=Buffer.from(html.match(/wasm='([^']+)'/)[1],'base64');
 async function boot() {
  const w=(await WebAssembly.instantiate(bytes)).instance.exports;w.init();let ms=0;
  function tick(){w.step(ms+=6);return Int16Array.from(new Int32Array(w.memory.buffer,w.audio(),512).filter((v,i)=>!(i%2)))}
  function press(id){w.button(id,1);tick();w.button(id,0);tick()}
- function page(p){w.enc(0,p-w.page());tick()}
+ function page(p){for(let i=0;i<80&&w.page()!==p;i++){w.enc(0,1);w.step(ms)}tick()}  // turn without moving the clock
  function render(n){return Buffer.concat(Array.from({length:n},()=>Buffer.from(tick().buffer)))}
  return {w,tick,press,page,render}
 }

@@ -1,5 +1,6 @@
 // Compare aligned tape playbacks across live engine switches.
 const assert = require('node:assert/strict');
+function goPage(w,tick,p){for(let i=0;i<80&&w.page()!==p;i++){w.enc(0,1);tick();}if(w.page()!==p)throw new Error('page '+p+' not reachable');}  // 1.21: SELECT walks the button order
 const fs = require('node:fs');
 const html = fs.readFileSync(process.argv[2], 'utf8');
 const bytes = Buffer.from(html.match(/wasm='([^']+)'/)[1], 'base64');
@@ -15,7 +16,7 @@ async function session(mode) {
   }
   function run(blocks) { for (let i=0;i<blocks;i++) tick(); }
   function rec() { w.button(13,1); tick(); w.button(13,0); tick(); }
-  function page(p) { w.enc(0,p-w.page()); tick(); }
+  function page(p) { goPage(w,tick,p); }
   function engine(d) { w.enc(1,d); tick(); }
   const initial = new Uint8Array(w.memory.buffer,w.store(),w.store_len()).slice();
   w.set_param(1,91);
