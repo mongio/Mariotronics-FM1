@@ -35,6 +35,7 @@ static uint32_t fm1_input_note_edges(void) { return 0; }   /* (the script sets f
 static int32_t host_enc[7];
 static int32_t fm1_enc_take(uint32_t e) { int32_t d = host_enc[e % 7u]; host_enc[e % 7u] = 0; return d; }
 static void fm1_led_key(uint32_t id, int on) { (void)id; (void)on; }
+static void fm1_led_play_green(int on) { (void)on; }
 static void fm1_led_back(uint32_t id, int on) { (void)id; (void)on; }
 static volatile uint16_t fm1_led_bg_ns;
 

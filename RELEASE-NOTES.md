@@ -1,5 +1,10 @@
 # Mariotronics release notes
 
+## 1.22 beta 1 (FM-1_884, local hardware test)
+
+* **Rhodes in FM, after the DX7's classic electric piano:** three two-operator stacks. A 14:1 pair gives the metallic strike, its index falling within tenths of a second; two 1:1 pairs a few cents apart give the round, chorused body, one with a bark that grows with velocity, one with self-feedback for warmth. Tine sets the strike, Pickup the bark; up the keyboard the notes decay faster and the bark thins out.
+* **PLAY's green LED** (the second LED under PLAY, as other FM-1 firmwares use it): green while the tape moves, yellow (green and red) when stopped. REC stays red.
+
 ## 1.21 (FM-1_883)
 
 Three test builds (1.21 beta 1–3) lead to this release. FRIPP sounds as before.

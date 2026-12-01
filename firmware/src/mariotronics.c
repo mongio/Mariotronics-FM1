@@ -23,7 +23,7 @@
 #include "mt_art.h"
 #include "platform.c"
 #include "mt_ble.h"
-#define MT_BUILD "1.21"   /* shown at start-up and on the MIDI page */
+#define MT_BUILD "1.22 b1"   /* shown at start-up and on the MIDI page */
 #include "mt_intro.h"
 #include "mt_piano.h"
 #include "mt_eno_bank.h"
@@ -431,34 +431,34 @@ static AUDIO_FAST int piano_tick(String *s) {
     s->sample_wave+=s->sample_reverse ? -s->increment : s->increment;
     int tail=(int)(frames-1-elapsed)*256/(int)frames;
     if(s->kind==RHODES) {
-      /* 1.20 Rhodes: a struck tine and its tonebar ring with a pitch-dependent exponential
-         decay; the tine's inharmonic bending mode (x5.9) and a short metallic tick give the
-         attack; the magnetic pickup adds the asymmetric "bark" that grows with velocity
-         (Pickup knob). Every envelope is a function of the note's elapsed time, so reverse
-         notes still play backwards. */
-      int dir=s->sample_reverse?-1:1, note=bound(s->note,24,108), vel=bound(s->strength,1,127);   /* 1.21: (1.20 read the plucked voices' scale: always 1) */
-      s->bell_phase+=dir*(int)(s->increment*5u+s->increment*9u/10u);
-      unsigned tick_ph=ph*16u+(ph>>2);
-      int t=(int)elapsed;
-      int e_tine=rhodes_exp(t*(24+(note-24)*73/84)>>10);            /* T60 ~10 s low, ~2.5 s high */
-      int e_bell=rhodes_exp(t*(600+(note-24)*3)>>10);                /* ~0.35 s */
-      int e_tick=rhodes_exp(t*9700>>10);                            /* ~25 ms */
-      int attack=bound(t,0,24)*256/24;                             /* 2 ms hammer contact */
-      /* 1.21: the fundamental leads (1.20 scaled the octave partial x7: it sounded an octave up, like an organ).
-         Tine (K1): the tine's bell partial and the hammer tick. Pickup (K2): how close the tine swings to the
-         pickup, the asymmetric bark (even harmonics, a touch of odd growl) that grows with velocity, fades
-         faster than the tone and thins out up the keyboard, as on the instrument. */
-      int tine=knob[TIMBRE][0], pickup=knob[TIMBRE][1];
-      int a=(int)((long long)e_tine*(96+vel/4)>>15);                /* 0..127 */
-      int s1=sinus(ph), fund=s1*a/127;
-      int e_bark=rhodes_exp(t*(60+(note-24)*3)>>10);                /* ~4 s low, ~1.2 s high */
-      int reach=bound(116-note,8,92);                               /* less bark up high */
-      int ba=bound((a*(e_bark>>7)>>8)*vel*(1+pickup*2)/(127*11)*reach/92,0,127);
-      int even=s1*s1/127-64, odd=s1*s1/127*s1/127-s1*3/4;           /* cos 2 wt, a bit of 3 wt */
-      int bark=(even*ba/64)+(odd*ba*pickup/(64*16));
-      int bell=sinus(s->bell_phase)*(e_bell>>8)/127*vel*(1+tine*3)/(127*25);
-      int tick=sinus(tick_ph)*e_tick/32767*vel*(1+tine)/(300*5);
-      sample=(fund*70+bark*44+bell*30+tick*20)*attack/256;
+      /* 1.21 Rhodes, FM as on the DX7's classic electric piano: three two-operator stacks (algorithm 5).
+         TINE   a carrier at the note modulated at 14x: the metallic strike, its index falling in tens of ms.
+         BODY   two carriers a few cents apart (the chorus of the DX patch), each modulated at 1x: the round
+                tone; one with a 1x modulator whose index (the bark) grows with velocity and fades over a second
+                or two, one with self-feedback for warmth.
+         Tine (K1): the strike's level and brightness. Pickup (K2): the bark. Up the keyboard everything decays
+         faster and the bark thins out. Every envelope follows the note's elapsed time: reverse notes play backwards. */
+      VoiceX *x=(VoiceX *)(void *)s->line;
+      int dir=s->sample_reverse?-1:1, note=bound(s->note,24,108), vel=bound(s->strength,1,127);
+      int tine=knob[TIMBRE][0], pickup=knob[TIMBRE][1], t=(int)elapsed;
+      unsigned inc=s->increment;
+      s->bell_phase+=dir*(int)(inc+(inc>>9));                       /* +3 cents */
+      x->sub_phase+=dir*(int)(inc-(inc>>9));                        /* -3 cents */
+      int e_tone=rhodes_exp(t*(18+(note-24)*60/84)>>10);            /* T60 ~13 s low, ~3.5 s high */
+      int e_strike=rhodes_exp(t*(1400+(note-24)*14)>>10);           /* the 14x index: ~0.15 s */
+      int e_ping=rhodes_exp(t*(300+(note-24)*5)>>10);               /* the tine carrier: ~0.7 s */
+      int e_bark=rhodes_exp(t*(110+(note-24)*3)>>10);               /* the bark: ~2 s low, ~0.8 s high */
+      int attack=bound(t,0,24)*256/24;                              /* 2 ms hammer contact */
+      int reach=bound(118-note,10,94);                              /* the bark thins out up high */
+      /* phase offset for a modulator m (+-127) at index q (radians x 256): m*q*2^32/(2*pi*127*256) */
+      int ia=(e_strike>>7)*vel/127*(64+tine*40)/64;                 /* up to ~3.5 rad at Tine 4 */
+      int ib=(e_bark>>7)*vel/127*(40+pickup*30)/64*reach/94;        /* up to ~2.5 rad at Pickup 4 */
+      int strike=sinus(ph+(unsigned)(sinus(ph*14u)*ia)*21030u)*((e_ping>>8)*(24+tine*6)/96)/127;
+      int body1=sinus(s->bell_phase+(unsigned)(sinus(s->bell_phase)*ib)*21030u);
+      int body2=sinus(x->sub_phase+(unsigned)(x->perc*180)*21030u);   /* self-feedback, ~0.7 rad */
+      x->perc=body2;
+      int a=(int)((long long)e_tone*(96+vel/4)>>15);                /* 0..127 */
+      sample=((body1*40+body2*24)*a/127+strike*30)*attack/256;   /* unequal pair: it beats, never cancels */
       sample=sample*bound(frames-1-elapsed,0,700)/700;
     } else if(s->kind==BOWED){
       s->bell_phase+=s->sample_reverse?-s->increment-(s->increment>>10):s->increment+(s->increment>>10);
@@ -2184,7 +2184,9 @@ static void update_leds(unsigned keys) {
   if (octave < 0) buttons |= 1u << BTN_OCT_DOWN;
   if (octave > 0) buttons |= 1u << BTN_OCT_UP;
   if (naming) buttons |= 1u << BTN_SAVE;
-  if (t != STOP) buttons |= 1u << BTN_PLAY;
+  /* 1.21: PLAY green while the tape moves, yellow (red + green) when stopped; REC red as before */
+  buttons |= 1u << 14;
+  if (t == STOP) buttons |= 1u << BTN_PLAY;
   static unsigned blink_start;
   static int was_recording;
   int recording = t == RECORD || t == DUB;
@@ -2195,6 +2197,7 @@ static void update_leds(unsigned keys) {
   was_recording = recording;
   for (unsigned id=0; id<14; id++)
     if ((previous_buttons ^ buttons) & (1u << id)) fm1_led_key(id, buttons & (1u << id));
+  if ((previous_buttons ^ buttons) & (1u << 14)) fm1_led_play_green(buttons & (1u << 14));
   previous_buttons = buttons;
   for (unsigned k=0; k<27; k++) {
     if (midi_lit[53 + octave*12 + (int)k]) keys |= 1u << k;

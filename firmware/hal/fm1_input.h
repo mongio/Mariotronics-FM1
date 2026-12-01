@@ -373,6 +373,16 @@ static void fm1_led_back(uint32_t id, int on)
             }
 }
 
+/* PLAY's second, green LED: the keyless matrix position column 8, row 1 (as fm1-base, "found on the device").
+ * With the PLAY LED (red) lit too it reads yellow. Mariotronics 1.21 */
+static void fm1_led_play_green(int on)
+{
+    if (on)
+        fm1_led[8] |= 1u << 1;
+    else
+        fm1_led[8] &= (uint8_t)~(1u << 1);
+}
+
 /* LED of key id (button 0..13 or note key 14..40) */
 static void fm1_led_key(uint32_t id, int on)
 {
