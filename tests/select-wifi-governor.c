@@ -2,6 +2,7 @@
    -Ifirmware/src tests/select-wifi-governor.c -o /tmp/mt-test && /tmp/mt-test */
 #include <assert.h>
 #include <stdio.h>
+#include <string.h>
 #define GRANA_WEB
 #include "../firmware/src/mariotronics.c"
 
