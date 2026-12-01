@@ -9,7 +9,7 @@ async function check() {
   let ms = 10;
   function step(delta = 10) { ms += delta; w.step(ms); w.audio(); }
   function press(id) { w.button(id,1); step(); w.button(id,0); step(); }
-  const leds = new Uint8Array(w.memory.buffer,w.leds(),41);
+  const leds = new Uint8Array(w.memory.buffer,w.leds(),64);
   step();
   assert.equal(leds[8],3);
   for (const [button,page] of [[4,8],[3,2],[5,10],[6,1],[2,9],[7,16],[7,22],[7,21],[7,14],[7,34],[7,11],[7,12],[7,15]]) {
@@ -18,7 +18,7 @@ async function check() {
   }
   for (const level of [0,1,2]) {
     w.set_param(0,level); step();
-    assert(leds.slice(14).every(v=>v===level));
+    assert(leds.slice(14,41).every(v=>v===level));
     for (let k=0;k<27;k++) {
       w.keys(1<<k); step(); assert.equal(leds[14+k],3);
       w.keys(0); step(); assert.equal(leds[14+k],level);
