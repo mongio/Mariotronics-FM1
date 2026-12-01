@@ -1,5 +1,15 @@
 # Mariotronics release notes
 
+## 1.21 beta 3 (FM-1_882, local hardware test)
+
+* **Rhodes rebuilt.** 1.20 made the octave partial seven times louder than the fundamental, so the Rhodes sounded an octave up, like an organ, and its velocity terms were stuck at the softest touch. Now the fundamental leads; Pickup sets the bark, which grows with velocity, fades faster than the tone and thins out up the keyboard; Tine sets the bell partial and the hammer tick.
+* **Choir rebuilt:** Wave moves through five vowels (oo, oh, ah, eh, ee), a second voice a few cents flat gives the chorus, Air adds breath that follows the pitch.
+* **Edit controls that matter:** Glass Strike adds the mallet's ping and Alloy reaches further; Bowed Glass Bow adds rosin and pressure; on every ENO voice the first TIMBRE control moves the tone twice as far.
+* **MATRIX in every engine but FRIPP** (LFO, after LFO 2), with five more targets: Timbre, Ensemble depth and rate, Off-Tape level, Arp rate. Pitch, Level and Color act on ENO, RILEY and STOCKHAUSEN voices too; Beat, Sub and Drift stay RADIGUE's.
+* **EXT. SIGNAL Path** has four positions: FX and DIRECT (recorded, as before), FX ONLY (through the POST effects and the plate, not recorded), THRU (clean, not recorded).
+* **Display colours:** the transport reads PLAY in green, STOP in yellow, REC and DUB in red, on the header and under the decks. (The FM-1's key LEDs have one colour each.)
+* **Editor:** POWER ON sits inside the display (a small ⏻ in its corner switches off); texts follow the current firmware. The startup animation is a second shorter.
+
 ## 1.21 beta 2 (FM-1_881, local hardware test)
 
 * **SELECT follows the buttons.** Clockwise from HOME: SAVE, ARP, then the top row FX, SEL, ENV, LFO, EDIT, GLO, and back to HOME. Anticlockwise from HOME you reach GLO's last page first (KEYS), then BLE MIDI, MIDI, EXT. SIGNAL… Within each button the pages come in the order its presses give; pages the engine does not have are skipped.

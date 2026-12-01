@@ -242,7 +242,7 @@ static void matrix_view(void){
     if(on){int w=live*16/127;cv_rect(w<0?214+w:214,y+4,w<0?-w:w+1,8,sel?gold:RGB(150,128,90));}
     if(sel)aa_line(30*16,(y+16)*16,96*16,(y+16)*16,12,gold);
   }
-  lettering(120,128,knob[SOUND][2]==3?"RADIGUE  /  K1 SLOT":"RADIGUE ONLY",silver,0);
+  lettering(120,128,knob[SOUND][2]==3?"RADIGUE  /  K1 SLOT":"K1 SLOT  /  BEAT SUB DRIFT: RADIGUE",silver,0);
 }
 /* MATRIX LFO: LFO A and LFO B as traces, and the four voices placed by Spread. */
 static void mlfo_view(void){

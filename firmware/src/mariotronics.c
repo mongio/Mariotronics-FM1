@@ -23,7 +23,7 @@
 #include "mt_art.h"
 #include "platform.c"
 #include "mt_ble.h"
-#define MT_BUILD "1.21 b2"   /* shown at start-up and on the MIDI page */
+#define MT_BUILD "1.21 b3"   /* shown at start-up and on the MIDI page */
 #include "mt_intro.h"
 #include "mt_piano.h"
 #include "mt_eno_bank.h"
@@ -50,7 +50,7 @@ static volatile int knob[][4] = {
 static const int maximum[][4] = {{80, 100, 100, 100},
                                  {1, 100, 4, 1},
                                  
-                                 {1, 100, 80, 9}, {100, 100, 100, 100}, {2, 11, 12, 50},{100,100,100,100},{100,100,100,100},{100,100,100,80},{100,100,100,100},{100,8,100,100},{9,80,100,100},{16,1,1,16},{1,8,1,1},{1,16,95,100},{100,100,100,180},{2,1,127,20},{100,100,100,100},{24,24,8,24},{5,100,100,100},{1,100,95,1},{100,100,1,24},{1,1,100,100},{96,1,100,50},{8,8,8,8},{1,16,95,100},{2,7,3,8},{1,2,8,8},{12,100,12,100},{50,3,100,4},{40,6,10,100},{8,100,100,100},{8,8,2,8},{3,3,9,7},{7,7,7,1},{2,100,1,100}};
+                                 {1, 100, 80, 9}, {100, 100, 100, 100}, {2, 11, 12, 50},{100,100,100,100},{100,100,100,100},{100,100,100,80},{100,100,100,100},{100,8,100,100},{9,80,100,100},{16,1,1,16},{1,8,1,1},{1,16,95,100},{100,100,100,180},{2,1,127,20},{100,100,100,100},{24,24,8,24},{5,100,100,100},{1,100,95,1},{100,100,1,24},{1,1,100,100},{96,1,100,50},{8,8,8,8},{1,16,95,100},{2,7,3,8},{1,2,8,8},{12,100,12,100},{50,3,100,4},{40,6,10,100},{8,100,100,100},{8,8,2,8},{3,3,14,7},{7,7,7,1},{2,100,3,100}};
 static const int minimum[][4] = {{40}, {0}, {0, 1, 0, 2}, {0}, {0,0,-12,-50},{0},{0},{0},{0},{0,1,0,0},{2,0,0,0},{0,0,0,1},{0},{0,-9,20,0},{0,0,0,20},{0,0,1,5},{0},{0},{0},{0,0,50,0},{0},{0},{0,0,0,-50},{0},{0,3,20,0},{0},{0},{0,-100,0,-100},{0,0,0,1},{0,0,0,-100},{0},{0},{0,0,0,-7},{0},{0}};
 static const char *const riley_voices[]={"ORGAN","REED","REED ORG","HARMON."};
 static const char *const ambient_voices[]={"PIANO","PIANO","GLASS","CHOIR","RHODES","BOW GL.","E.GLASS","D.CHOIR","T.HAZE","ABYSS","NOCTURNE","UMBRA"};
@@ -303,6 +303,25 @@ static AUDIO_FAST int singing_pickup(String *s, int pluck, int drive) {
 static volatile int air_drift;
 /* Block-rate randomness has its own generator, so the voices' noise is unchanged. */
 static int control_rnd(void){static unsigned x=0x9e3779b9u;x^=x<<13;x^=x>>17;x^=x<<5;return (int)(x>>16)-32768;}   /* RING MOD Drift: a slow random walk, +/- 60 cents */
+enum { MT_OFF, MT_BEAT, MT_COLOR, MT_SUB, MT_DRIFT, MT_PITCH, MT_LEVEL, MT_FILTER, MT_PLATE, MT_TAPE,
+       MT_TIMBRE, MT_FXDEPTH, MT_FXRATE, MT_OFFTAPE, MT_ARP, MT_COUNT };   /* 1.21: five more (4 bits in programs: 15 at most) */
+typedef struct { signed char src, dst, amount, spare; } MatrixSlot;
+typedef struct {
+  MatrixSlot slot[4];
+  unsigned phase_a, phase_b, serial[4], age[4];
+  int walk[4], walk_to[4];
+  short voice[4][MT_COUNT];                       /* -127..127 per voice and target, updated each block */
+  short global[MT_COUNT];
+  unsigned char active;
+} Matrix;
+static Matrix mtx POOLMEM;
+static inline __attribute__((always_inline)) int matrix_at(const String *s,int dst){
+  return mtx.active?mtx.voice[s-strings][dst]:0;
+}
+/* 1.21: RADIGUE's voices read Beat, Color, Sub, Drift, Pitch and Level themselves; the other engines' voices take
+   Pitch (+-50 cents), Level and Color here */
+static inline __attribute__((always_inline)) int matrix_own(const String *s){return s->kind>=BEATING && s->kind<=FIFTH;}
+static inline __attribute__((always_inline)) int matrix_pitch(const String *s){return mtx.active && !matrix_own(s)?matrix_at(s,MT_PITCH)*2048/127:0;}
 static AUDIO_FAST void update_pitch(String *s) {
   if (s->glide_at < s->glide_ticks) {
     s->glide_at++;
@@ -320,7 +339,7 @@ static AUDIO_FAST void update_pitch(String *s) {
   unsigned elapsed=s->lfo_age>wait?s->lfo_age-wait:0;
   int depth=!elapsed?0:rise && elapsed<rise?(int)(knob[LFO][1]*elapsed/rise):knob[LFO][1];
   int offset = vib_on ? sinus(s->vibrato) * depth * 4096 / 12700 : 0;
-  offset+=block_pitch_offset;
+  offset+=block_pitch_offset+matrix_pitch(s);
   if(s->kind==AIR && knob[RING][3])offset+=air_drift*knob[RING][3]/8;
   int base = s->pitch;
   if(block_note_quantize){
@@ -369,6 +388,8 @@ static AUDIO_FAST void piano_block(String *s,unsigned block){
   s->at=(int)block;
 }
 /* 2^(-x/256) in Q15, x >= 0: one octave of 33 points, linear in between. */
+static AUDIO_TABLE const unsigned char choir_vowel[5][5]={   /* 1.21: harmonics 1-5 of oo, oh, ah, eh, ee */
+  {64,20,6,2,1},{64,40,18,6,3},{60,50,40,22,10},{60,30,20,30,18},{64,10,6,20,26}};
 static AUDIO_TABLE const unsigned short rhodes_exp_tab[33]={32767,32066,31379,30708,30048,29405,28774,28158,27554,26964,26386,25821,25268,24726,24196,23678,23170,22674,22188,21712,21247,20792,20346,19910,19484,19066,18658,18258,17867,17484,17109,16743,16384};
 static inline __attribute__((always_inline)) int rhodes_exp(int x){
   if(x<0)x=0;
@@ -384,7 +405,7 @@ static AUDIO_FAST int piano_tick(String *s) {
     if(s->kind<=BRIGHT) s->sample_step=11889u*(period256[36+9*s->sample_root]+64u)/read_delay;
     else s->sample_step=(timeline_step(s->kind,s->note)/32)*(period256[s->note]+64u)/read_delay*32;
     if(knob[SOUND][2]==1) {
-      s->piano_tone=bound(16+knob[NOTE_FX][1]*7+(knob[TIMBRE][0]-4)*12+s->strength/2+(s->kind==BRIGHT?45:0),16,245);
+      s->piano_tone=bound(16+knob[NOTE_FX][1]*7+(knob[TIMBRE][0]-4)*22+s->strength/2+(s->kind==BRIGHT?45:0),16,245);   /* 1.21: K1 reaches further */
       s->damper=knob[NOTE_FX][2];
       s->tremolo=knob[NOTE_FX][3];
     }
@@ -415,7 +436,7 @@ static AUDIO_FAST int piano_tick(String *s) {
          attack; the magnetic pickup adds the asymmetric "bark" that grows with velocity
          (Pickup knob). Every envelope is a function of the note's elapsed time, so reverse
          notes still play backwards. */
-      int dir=s->sample_reverse?-1:1, note=bound(s->note,24,108), vel=bound((s->strength-2800)/36,1,127);
+      int dir=s->sample_reverse?-1:1, note=bound(s->note,24,108), vel=bound(s->strength,1,127);   /* 1.21: (1.20 read the plucked voices' scale: always 1) */
       s->bell_phase+=dir*(int)(s->increment*5u+s->increment*9u/10u);
       unsigned tick_ph=ph*16u+(ph>>2);
       int t=(int)elapsed;
@@ -423,35 +444,53 @@ static AUDIO_FAST int piano_tick(String *s) {
       int e_bell=rhodes_exp(t*(600+(note-24)*3)>>10);                /* ~0.35 s */
       int e_tick=rhodes_exp(t*9700>>10);                            /* ~25 ms */
       int attack=bound(t,0,24)*256/24;                             /* 2 ms hammer contact */
-      int drive=72+vel*(4+knob[TIMBRE][1])/8;                       /* how close the tine swings to the pickup */
-      int amp=(int)((long long)127*e_tine*drive>>22);              /* +-127 at full */
-      int x=sinus(ph)*amp/127+sinus(ph*2u)*amp/(18+knob[TIMBRE][1]*2);
-      int bark=(x*x)/127-(amp*amp)/254;                            /* the pickup's even harmonics, DC removed */
-      x+=bark*(knob[TIMBRE][1]+1)*vel/(127*10);
-      int bell=sinus(s->bell_phase)*e_bell/32767*vel*(knob[TIMBRE][0]+2)/(127*6);
-      int tick=sinus(tick_ph)*e_tick/32767*vel/300;
-      sample=(x*66+bell*32+tick*20)*attack/256;
+      /* 1.21: the fundamental leads (1.20 scaled the octave partial x7: it sounded an octave up, like an organ).
+         Tine (K1): the tine's bell partial and the hammer tick. Pickup (K2): how close the tine swings to the
+         pickup, the asymmetric bark (even harmonics, a touch of odd growl) that grows with velocity, fades
+         faster than the tone and thins out up the keyboard, as on the instrument. */
+      int tine=knob[TIMBRE][0], pickup=knob[TIMBRE][1];
+      int a=(int)((long long)e_tine*(96+vel/4)>>15);                /* 0..127 */
+      int s1=sinus(ph), fund=s1*a/127;
+      int e_bark=rhodes_exp(t*(60+(note-24)*3)>>10);                /* ~4 s low, ~1.2 s high */
+      int reach=bound(116-note,8,92);                               /* less bark up high */
+      int ba=bound((a*(e_bark>>7)>>8)*vel*(1+pickup*2)/(127*11)*reach/92,0,127);
+      int even=s1*s1/127-64, odd=s1*s1/127*s1/127-s1*3/4;           /* cos 2 wt, a bit of 3 wt */
+      int bark=(even*ba/64)+(odd*ba*pickup/(64*16));
+      int bell=sinus(s->bell_phase)*(e_bell>>8)/127*vel*(1+tine*3)/(127*25);
+      int tick=sinus(tick_ph)*e_tick/32767*vel*(1+tine)/(300*5);
+      sample=(fund*70+bark*44+bell*30+tick*20)*attack/256;
       sample=sample*bound(frames-1-elapsed,0,700)/700;
     } else if(s->kind==BOWED){
       s->bell_phase+=s->sample_reverse?-s->increment-(s->increment>>10):s->increment+(s->increment>>10);
       int bow=bound(elapsed,0,3400);
-      sample=(sinus(ph)*42+sinus(s->bell_phase)*(12+4*knob[TIMBRE][1])+sinus(ph*3u)*bow/240)*bow/3400;
+      int grit=(rnd()>>9)*knob[TIMBRE][0]*bound(4200-bow,600,4200)/4200;   /* 1.21 Bow: rosin and pressure */
+      sample=(sinus(ph)*42+sinus(s->bell_phase)*(6+6*knob[TIMBRE][1])+sinus(ph*3u)*bow*(1+knob[TIMBRE][0])/720+grit)*bow/3400;
       sample=sample*bound(frames-1-elapsed,0,4200)/4200;
     } else if(s->kind==GLASS_BELL) {
       s->bell_phase+=s->sample_reverse ? -s->increment*3u-(s->increment>>1) :
                                          s->increment*3u+(s->increment>>1);
-      sample=(sinus(ph)*64+sinus(s->bell_phase)*tail*(knob[TIMBRE][1]+1)/40)*tail/256;
+      int strike=sinus(ph*7u+(ph>>3))*knob[TIMBRE][0]*bound(500-(int)elapsed,0,500)/60;   /* 1.21 Strike: the mallet's ping */
+      sample=(sinus(ph)*64+sinus(s->bell_phase)*tail*(knob[TIMBRE][1]*3+1)/60+strike)*tail/256;
       sample=sample*bound(elapsed,0,32)/32;
     } else {
       s->bell_phase+=s->sample_reverse ? -s->increment+(s->increment>>8) :
                                          s->increment-(s->increment>>8);
-      int choir=sinus(ph)*32+sinus(s->bell_phase)*28+
-                sinus(ph*3u)*(3+3*knob[TIMBRE][0])+sinus(s->bell_phase*5u)*(2*knob[TIMBRE][1]);
-      sample=choir*bound(elapsed,0,2600)/2600*bound(frames-1-elapsed,0,7500)/7500;
+      /* 1.21 Choir: five harmonics shaped as a vowel (Wave, K1: oo, oh, ah, eh, ee), a second voice a few
+         cents flat for the chorus, and breath (Air, K2) riding the pitch. */
+      int w=knob[TIMBRE][0]*4, vi=w>>3, vf=w&7, vn=vi<4?vi+1:4, choir=0;
+      for(int h=0;h<5;h++){
+        int amp=(choir_vowel[vi][h]*(8-vf)+choir_vowel[vn][h]*vf)>>3;
+        choir+=sinus(ph*(unsigned)(h+1))*amp;
+      }
+      int a1=(choir_vowel[vi][0]*(8-vf)+choir_vowel[vn][0]*vf)>>3, a2=(choir_vowel[vi][1]*(8-vf)+choir_vowel[vn][1]*vf)>>3;
+      choir=(choir+(sinus(s->bell_phase)*a1+sinus(s->bell_phase*2u)*a2)*5/8)*3/4;
+      int air=(rnd()>>4)*(64+sinus(ph)/2)/64*knob[TIMBRE][1]/16;   /* up to about a sixth of the voice */
+      sample=(choir+air)*bound(elapsed,0,2600)/2600*bound(frames-1-elapsed,0,7500)/7500;
     }
   }
   /* The felt damper darkens released notes; ENV sets their amplitude. */
   int tone=(s->gate || (pedal && s->kind<=BRIGHT))?s->piano_tone:s->piano_tone*(112-s->damper)/112;
+  if(mtx.active)tone=bound(tone+matrix_at(s,MT_COLOR)*96/127,8,250);   /* 1.21 MATRIX Color (ENO): brighter / darker */
   s->hammer_filter+=(sample-s->hammer_filter)*tone/256;
   s->phase+=486957u; /* 5 Hz tremolo */
   int amp=256-(127+sinus(s->phase))*s->tremolo/200;
@@ -481,23 +520,12 @@ static AUDIO_FAST int envelope_tick(String *s) {
    (0 to full over about 20 s). Targets: Beat, Color, Sub, Drift, Pitch and Level per voice;
    Filter, Plate and Tape for the whole instrument. Spread sets each of the four voices
    apart: LFO A a quarter-turn per step, LFO B its own walk per voice. */
-enum { MT_OFF, MT_BEAT, MT_COLOR, MT_SUB, MT_DRIFT, MT_PITCH, MT_LEVEL, MT_FILTER, MT_PLATE, MT_TAPE, MT_COUNT };
-typedef struct { signed char src, dst, amount, spare; } MatrixSlot;
-typedef struct {
-  MatrixSlot slot[4];
-  unsigned phase_a, phase_b, serial[4], age[4];
-  int walk[4], walk_to[4];
-  short voice[4][MT_COUNT];                       /* -127..127 per voice and target, updated each block */
-  short global[MT_COUNT];
-  unsigned char active;
-} Matrix;
-static Matrix mtx POOLMEM;
 static const unsigned short mtx_rate_q8[8]={1,3,5,13,26,64,128,512};   /* Hz x 256: 0.005 .. 2 Hz */
 static const char *const mtx_rate_name[8]={"0.005","0.01","0.02","0.05","0.1","0.25","0.5","2 Hz"};
 static const char *const mtx_src_name[4]={"LFO A","LFO B","WI-FI","AGE"};
-static const char *const mtx_dst_name[MT_COUNT]={"OFF","BEAT","COLOR","SUB","DRIFT","PITCH","LEVEL","FILTER","PLATE","TAPE"};
+static const char *const mtx_dst_name[MT_COUNT]={"OFF","BEAT","COLOR","SUB","DRIFT","PITCH","LEVEL","FILTER","PLATE","TAPE","TIMBRE","FX DPTH","FX RATE","OFFTAPE","ARP"};
 static void matrix_block(unsigned n){
-  int on=knob[SOUND][2]==3;
+  int on=knob[SOUND][2]!=0;                       /* 1.21: every engine but FRIPP */
   mtx.active=0;
   for(int i=0;i<4;i++)if(mtx.slot[i].dst && mtx.slot[i].amount)mtx.active=on;
   if(!mtx.active)return;
@@ -524,9 +552,6 @@ static void matrix_block(unsigned n){
     }
   }
   for(int d=MT_FILTER;d<MT_COUNT;d++)mtx.global[d]=mtx.voice[0][d];
-}
-static inline __attribute__((always_inline)) int matrix_at(const String *s,int dst){
-  return mtx.active?mtx.voice[s-strings][dst]:0;
 }
 static const char *const motion_titles[]={"SOUNDBOARD","SOUNDBOARD","SHIMMER","CHORUS","TREMOLO","SHIMMER","ROTARY","AIR PULSE","ROTARY","BELLOWS","SLOW FADE","SLOW FADE","SLOW FADE","SLOW FADE","SHIMMER","CHORUS","AIR PULSE","SLOW FADE","CHORUS","AIR PULSE","AIR FLOW"};
 static AUDIO_FAST int motion_sample(String *s,int sample){
@@ -558,6 +583,7 @@ static AUDIO_FAST int string_tick(String *s) {
     return 0;
   int level=envelope_tick(s);
   if(!s->active) return 0;
+  if(mtx.active && !matrix_own(s))level=level*bound(128+matrix_at(s,MT_LEVEL),0,256)>>7;   /* 1.21 MATRIX Level */
   if(s->kind==AIR) return air_modal_tick(s)*level/32768;
   if(s->kind>=EVENING)return motion_sample(s,pad_tick(s))*level/32768;
   if(s->kind>=ORGAN) {
@@ -565,6 +591,7 @@ static AUDIO_FAST int string_tick(String *s) {
     unsigned p=s->phase;
     s->phase+=s->increment;
     int color=rf_timbre(knob[TIMBRE][0]), body=knob[TIMBRE][1];
+    if(mtx.active && s->kind<BEATING)color=bound(color+matrix_at(s,MT_COLOR)*8/127,0,8);   /* 1.21 MATRIX Color (RILEY) */
     if(s->kind>=BEATING){
       VoiceX *x=(VoiceX *)(void *)s->line;
       int drift=bound(knob[TIMBRE][3]+matrix_at(s,MT_DRIFT)*8/127,0,8);
@@ -909,7 +936,7 @@ static AUDIO_FAST void phrase_tick(void) {
     else{
       /* ARP FEEL: swing lengthens the first of each pair, Human loosens time and touch,
          Wi-Fi can push the rate up to four times either way. */
-      int rate=rf_mod(RF_RATE), hz100=arp_hz100(knob[ARP][1]);
+      int rate=bound(rf_mod(RF_RATE)+(mtx.active?mtx.global[MT_ARP]*60/127:0),-100,100), hz100=arp_hz100(knob[ARP][1]);
       hz100=rate>0?hz100*(100+3*rate)/100:hz100*100/(100-3*rate);
       phrase_left=4410000/bound(hz100,5,6400);
       phrase_left+=phrase_left*knob[FEEL][0]/100*((phrase_step&1)?-1:1);
@@ -961,7 +988,7 @@ typedef struct {
   int fx_type, fx_post, tone_post, fx_depth, fx_mix, off_level, off_tone, off_left, off_right, layer_reverse;
   unsigned fx_inc;
   InstrumentControls instrument;
-  const int16_t *ext; int ext_g0, ext_g1, ext_pre;   /* 1.21 EXT. SIGNAL: the USB input, its gain ramp (Q12), before the FX */
+  const int16_t *ext; int ext_g0, ext_g1, ext_route;   /* 1.21 EXT. SIGNAL: the USB input, its gain ramp (Q12), Path */
 } AudioBlock;
 /* ENSEMBLE page: string ensemble, chorus, phaser and flanger on the instrument,
    before the tape, in stereo. One 23 ms line in external RAM. */
@@ -1023,7 +1050,7 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
   struct { int mix; } tone = { b->mix };
   int shape=voice_kind_now(), drive=knob[SOUND][1];
   int send_level=knob[HOME][2], return_level=knob[HOME][3], resonance=knob[TIMBRE][3];
-  const int16_t *ext=b->ext; int ext_pre=b->ext_pre, ext_g=b->ext_g0<<8, ext_step=n?((b->ext_g1-b->ext_g0)<<8)/(int)n:0;
+  const int16_t *ext=b->ext; int ext_route=b->ext_route, ext_tape=ext && ext_route<2, ext_g=b->ext_g0<<8, ext_step=n?((b->ext_g1-b->ext_g0)<<8)/(int)n:0;
   for (unsigned i = 0; i < n; i++) {
     if(phrase_enabled)phrase_tick();
     int dry=0, bridge=0;
@@ -1037,12 +1064,12 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
     amp_lp += (amp - amp_lp) * (shape >= SINGING ? 2 : shape == 3 ? 5 : 3) / 8;
     int colored=amp_lp, e=0;
     if(color_mod)colored=bound(amp_lp+(amp-amp_lp)*color_mod/90,-32767,32767);
-    if(ext){ext_g+=ext_step;e=ext[i]*(ext_g>>8)>>12;if(ext_pre)colored=bound(colored+e,-32767,32767);}   /* 1.21: FX path */
+    if(ext){ext_g+=ext_step;e=ext[i]*(ext_g>>8)>>12;if(!ext_route)colored=bound(colored+e,-32767,32767);}   /* 1.21: FX path */
     dry=instrument_fx(colored,&b->instrument);if(!tone_post_now)dry=tone_process(dry,tone.mix);
-    if(ext && !ext_pre)dry+=e;                    /* 1.21: DIRECT path, straight to the send and the monitor */
+    if(ext && ext_route==1)dry+=e;                /* 1.21: DIRECT path, straight to the send and the monitor */
     if(level_mod)dry=dry*bound(100+level_mod,0,200)/100;   /* down to silence: a gate */
     /* IIR stages can retain a small DC residue after the voice has ended. */
-    if(ext || body || strings[0].active || strings[1].active || strings[2].active || strings[3].active)
+    if(ext_tape || body || strings[0].active || strings[1].active || strings[2].active || strings[3].active)
       silent_input=0;
     else if(silent_input<1024) silent_input++;
     else dry=0;
@@ -1112,6 +1139,7 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
     if(off_tone<256){modfx.head_lp+=(head-modfx.head_lp)*off_tone/256;head=modfx.head_lp;}
     int common = ret * return_level / 100, off = head * off_level / 100;
     int mix_l = dl + common + off*off_left/100, mix_r = dr + common + off*off_right/100;
+    if(ext && ext_route==2){mix_l+=e;mix_r+=e;}     /* 1.21 FX NO LOOP: heard through the POST effects and the plate, not recorded */
     if(tone_post_now){                            /* 1.20 EQ and FILTER POST: on the middle of the monitor, after the tape */
       int centre=(mix_l+mix_r)/2,t=tone_process(centre,tone.mix);mix_l+=t-centre;mix_r+=t-centre;
     }
@@ -1126,8 +1154,9 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
     int l=plate_half?(wet_l+prev_l)/2:wet_l;
     int r=plate_half?(wet_r+prev_r)/2:wet_r;
     plate_half^=1;
-    out[2*i]=bound(mix_l+l*wet/65,-31500,31500);
-    out[2*i+1]=bound(mix_r+r*wet/65,-31500,31500);
+    int thru=ext && ext_route==3?e:0;            /* 1.21 THRU: heard clean, not recorded */
+    out[2*i]=bound(mix_l+l*wet/65+thru,-31500,31500);
+    out[2*i+1]=bound(mix_r+r*wet/65+thru,-31500,31500);
     if(monitor_mix)for(int ch=0;ch<2;ch++){
       unsigned v=absolute(out[2*i+ch]);
 #if defined(GRANA_WEB)
@@ -1179,7 +1208,7 @@ static void ext_block(AudioBlock *b,uint32_t n){
   else if(ext_hold)ext_hold--;
   else ext_open_q12=ext_open_q12*3/4;                           /* then closes in about 30 ms */
   int g1=g*ext_open_q12>>12;
-  b->ext=ext_buf;b->ext_g0=ext_last_g;b->ext_g1=g1;b->ext_pre=!knob[EXT_SIGNAL][2];
+  b->ext=ext_buf;b->ext_g0=ext_last_g;b->ext_g1=g1;b->ext_route=knob[EXT_SIGNAL][2];
   ext_last_g=g1;
   int shown=level*ext_open_q12>>12;
   ext_level=shown>ext_level?shown:ext_level*7/8;
@@ -1249,15 +1278,15 @@ static void app_audio(int32_t *out, uint32_t n) {
       default:w=sinus(phase);
     }
     lfo2_amount=bound(w,-127,127)*knob[LFO2][3]/127;lfo2_phase=phase;lfo2_wave=bound(w,-127,127); }
-  block_timbre_offset=rf_mod(RF_TIMBRE)*8/100;
+  block_timbre_offset=rf_mod(RF_TIMBRE)*8/100+(mtx.active?mtx.global[MT_TIMBRE]*8/127:0);   /* 1.21 MATRIX Timbre */
   block_pitch_offset=rf_mod(RF_PITCH)*4096*7/100+knob[SCALE][2]*4096+knob[SCALE][3]*4096/100;
   b.fx_type=governor_fx_off>=4?0:knob[MODFX][0]>4?knob[MODFX][0]-4:knob[MODFX][0]; b.fx_post=knob[MODFX][0]>4; b.tone_post=knob[FILTER][0]>2;   /* 1.20: 5-8 run after the tape */
-  { int rate=bound(knob[MODFX][1]+rf_mod(RF_FXRATE),0,100);
+  { int rate=bound(knob[MODFX][1]+rf_mod(RF_FXRATE)+(mtx.active?mtx.global[MT_FXRATE]*60/127:0),0,100);
     unsigned hz100=5u<<(rate/10);hz100+=hz100*(unsigned)(rate%10)/10;           /* 0.05 Hz .. about 50 Hz, doubling every 10 */
     if(hz100>1000)hz100=1000;
     b.fx_inc=(unsigned)((unsigned long long)hz100*4294967296ull/4410000ull);
-    b.fx_depth=bound(knob[MODFX][2]+rf_mod(RF_FXDEPTH),0,100);b.fx_mix=knob[MODFX][3]; }
-  b.off_level=knob[OFF_TAPE][0];b.off_tone=knob[OFF_TAPE][1]>=100?256:32+knob[OFF_TAPE][1]*224/100;
+    b.fx_depth=bound(knob[MODFX][2]+rf_mod(RF_FXDEPTH)+(mtx.active?mtx.global[MT_FXDEPTH]*60/127:0),0,100);b.fx_mix=knob[MODFX][3]; }
+  b.off_level=bound(knob[OFF_TAPE][0]+(mtx.active?mtx.global[MT_OFFTAPE]*60/127:0),0,100);b.off_tone=knob[OFF_TAPE][1]>=100?256:32+knob[OFF_TAPE][1]*224/100;
   b.off_left=knob[OFF_TAPE][2]<=50?100:(100-knob[OFF_TAPE][2])*2;b.off_right=knob[OFF_TAPE][2]>=50?100:knob[OFF_TAPE][2]*2;
   head_delay=bound(knob[OFF_TAPE][3],20,180)*TAPE_RATE/1000u;if(knob[OFF_TAPE][3]>=180)head_delay=HEAD_SAMPLES;
   b.layer_reverse=knob[HEAD2][3];
@@ -1325,7 +1354,7 @@ static void tenths_text(char *s,int v,const char *unit){   /* v in hundredths */
 static const char *value_text(int k, char *s) {
   int v = knob[page][k];
   if(page==EXT_SIGNAL && k==0)return ((const char *const[]){"OFF","PHONE","USB MIC"})[bound(v,0,2)];
-  if(page==EXT_SIGNAL && k==2)return v?"DIRECT":"FX";
+  if(page==EXT_SIGNAL && k==2)return ((const char *const[]){"FX","DIRECT","FX ONLY","THRU"})[bound(v,0,3)];
   if(page==EXT_SIGNAL && k==3 && !v)return "OFF";
   if(page==SCALE && k>=2){signed_text(s,v,k==3?'c':0);return s;}
   if(page==BT && k>=2)return v?"ON":"OFF";
@@ -1494,7 +1523,7 @@ static void release_hold(unsigned keys);
 #include "mt_presets.h"
 static unsigned intro_start;
 static int intro;
-enum { INTRO_END_MS = 5600 };
+enum { INTRO_END_MS = 4600 };   /* 1.21: a second shorter */
 static unsigned intro_ease(unsigned elapsed,unsigned duration) {
   if(elapsed>=duration)return 255;
   unsigned x=elapsed*255/duration;
@@ -1510,8 +1539,8 @@ static void unpack_intro(const unsigned char *src,const uint16_t *palette,unsign
   }
 }
 static void boot_draw(unsigned ms) {
-  unsigned brightness=intro_ease(ms,650)*(255-intro_ease(ms>5000?ms-5000:0,550))/255;
-  unsigned title=brightness*intro_ease(ms>3500?ms-3500:0,550)/255;
+  unsigned brightness=intro_ease(ms,650)*(255-intro_ease(ms>4050?ms-4050:0,550))/255;
+  unsigned title=brightness*intro_ease(ms>2800?ms-2800:0,550)/255;
   uint16_t colors[128],letters[128];
   for(unsigned i=0;i<128;i++){
     const unsigned char *c=intro_palette+3*i;
@@ -1524,7 +1553,7 @@ static void boot_draw(unsigned ms) {
   /* Closed return path in local LCD coordinates, clockwise from the record head. */
   const int route[][2]={{75,79},{170,79},{172,77},{172,10},{170,8},{78,8},{75,11},{75,79}};
   enum { PATH_LENGTH=95+4+67+4+92+6+68 };
-  unsigned clock=ms<4500?ms:4500;
+  unsigned clock=ms<3600?ms:3600;
   int head=(clock%2250)*PATH_LENGTH/2250;
   for(int trail=5;trail>=0;trail--){
     int pos=(head+PATH_LENGTH-trail)%PATH_LENGTH;
@@ -1791,7 +1820,8 @@ static void batt_h(int x,int y){                 /* horizontal: 18 x 9 with the 
 /* One row, nothing squeezed: page on the left, status on the right, engine in between. */
 static void header_row(const char *pg,const char *eng,const char *slot,const char *mode,int hold){
   int right=234;
-  unsigned fm=0;int wm=ptext_w(mode,fm);panel_text(-(right-wm),fm?0:2,mode,silver,240,fm);right-=wm+8;
+  uint16_t mc=mode[0]=='S'?RGB(236,196,64):mode[0]=='P' || mode[1]=='E' && mode[0]=='R' && mode[2]=='V'?RGB(80,178,96):mode[0]=='R' || mode[0]=='D'?RGB(222,75,66):silver;   /* 1.21: STOP yellow, PLAY green, REC / DUB red */
+  unsigned fm=0;int wm=ptext_w(mode,fm);panel_text(-(right-wm),fm?0:2,mode,mc,240,fm);right-=wm+8;
   unsigned fs=0;int ws=ptext_w(slot,fs);panel_text(-(right-ws),fs?0:2,slot,silver,240,fs);right-=ws+8;
   if(hold){int wh=ptext_w("HOLD",0);panel_text(-(right-wh),2,"HOLD",gold,240,0);right-=wh+8;}
   unsigned fp=95,fe=95;int wp=ptext_w(pg,fp),we=ptext_w(eng,fe),room=right-6-8;
@@ -1958,7 +1988,7 @@ static void draw(void) {
         cv_px[(y+5)*240+start[i]+x]=deck[index];
       }
     }
-    lettering(start[i]+50,122,i?"PLAY":"REC",i?RGB(80,178,96):RGB(222,75,66),0);
+    lettering(start[i]+50,122,i?(transport==STOP?"STOP":"PLAY"):"REC",i?(transport==STOP?RGB(236,196,64):RGB(80,178,96)):RGB(222,75,66),0);   /* 1.21: PLAY green, STOP yellow, REC red */
   }
   cv_rect(start[0]+100,74,start[1]-start[0]-99,1,RGB(157,113,69));
   }
@@ -2360,7 +2390,7 @@ static int page_available(int p,int engine){
     case MOTION:case FEEL:return engine>0 && engine<4;
     case NOTE_FX:case HEAD2:return engine==1;
     case PICK_ART:return engine==0;
-    case MATRIX:case MLFO:return engine==3;
+    case MATRIX:case MLFO:return engine!=0;   /* 1.21: every engine but FRIPP */
     case RING:return engine==4;
     case ARP:return engine!=4;
     default:return 1;
@@ -2430,7 +2460,7 @@ static void app_step(void) {
     else arm_hold(key_prev);
   }
   if(rel&(1u<<BTN_HOME)){if(home_pending)page=HOME;home_pending=0;}
-  if (edge & (1u << BTN_LFO)) { int rad=knob[SOUND][2]==3;   /* RADIGUE: the matrix follows LFO 2 */
+  if (edge & (1u << BTN_LFO)) { int rad=knob[SOUND][2]!=0;   /* 1.21: the matrix follows LFO 2 (not in FRIPP) */
     page=page==LFO?LFO2:page==LFO2?(rad?MATRIX:UNCERT):page==MATRIX?MLFO:page==MLFO?UNCERT:page==UNCERT?ROUTE:LFO; }
   if (edge & (1u << BTN_EDIT))
     page = knob[SOUND][2]==4 ? (page==TIMBRE ? RING : TIMBRE) : knob[SOUND][2] && page==SOUND ? TIMBRE :

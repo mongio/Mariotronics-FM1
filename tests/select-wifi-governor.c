@@ -25,7 +25,7 @@ static void test_navigation(void){
         case TIMBRE:expected=e!=0;break;
         case MOTION:case FEEL:expected=e>=1 && e<=3;break;
         case NOTE_FX:case HEAD2:expected=e==1;break;
-        case MATRIX:case MLFO:expected=e==3;break;
+        case MATRIX:case MLFO:expected=e!=0;break;      /* 1.21: every engine but FRIPP */
         case PICK_ART:expected=e==0;break;
         case ARP:expected=e!=4;break;
         case SOUND:expected=e!=4;break;               /* STOCKHAUSEN: EDIT opens TIMBRE and RING */
@@ -120,7 +120,7 @@ static int out_peak(void){
 }
 static void test_ext_signal(void){
   for(int i=0;i<4;i++)strings[i].active=strings[i].gate=0;
-  page=EXT_SIGNAL;knob[UNCERT][0]=0;knob[PLATE][0]=0;knob[MODFX][0]=0;   /* no tails between the measures */
+  page=EXT_SIGNAL;knob[UNCERT][0]=0;knob[PLATE][0]=0;knob[MODFX][0]=0;knob[OFF_TAPE][0]=0;   /* no tails between the measures */
   for(int i=0;i<200;i++)out_peak();
   set_control(0,1);assert(knob[EXT_SIGNAL][0]==1);
   set_control(0,9);assert(knob[EXT_SIGNAL][0]==2);           /* OFF, PHONE, USB MIC */
@@ -128,20 +128,45 @@ static void test_ext_signal(void){
   ext_test_level=6000;
   set_control(0,0);int off=out_peak();assert(off<50 && ext_level==0);
   set_control(0,1);knob[EXT_SIGNAL][3]=0;
-  for(int path=0;path<2;path++){
+  for(int path=0;path<4;path++){
     knob[EXT_SIGNAL][2]=path;knob[EXT_SIGNAL][1]=50;
     int unity=out_peak();assert(unity>1000);
     knob[EXT_SIGNAL][1]=100;int loud=out_peak();assert(loud>unity);
     knob[EXT_SIGNAL][1]=0;assert(out_peak()<50);
   }
+  for(int path=0;path<4;path++){                             /* FX and DIRECT are recorded, FX ONLY and THRU are not */
+    knob[EXT_SIGNAL][2]=path;knob[EXT_SIGNAL][1]=50;
+    for(unsigned i=0;i<CAPACITY;i++)tape[i]=0;
+    transport=RECORD;position=0;out_peak();
+    int most=0;for(unsigned i=0;i<4000;i++)if(absolute(tape[i])>most)most=absolute(tape[i]);
+    transport=STOP;
+    assert(path<2?most>100:most==0);            /* (the test input sits at Nyquist: the tape averages it down) */
+  }
+  knob[EXT_SIGNAL][2]=0;for(unsigned i=0;i<CAPACITY;i++)tape[i]=0;valid_samples=0;for(int i=0;i<100;i++)out_peak();
   knob[EXT_SIGNAL][1]=50;knob[EXT_SIGNAL][3]=100;            /* the gate above the input: it closes */
   for(int i=0;i<12;i++)out_peak();
   assert(out_peak()<50);
   knob[EXT_SIGNAL][3]=20;assert(out_peak()>1000);            /* below it: open */
   ext_test_level=0;set_control(0,0);knob[EXT_SIGNAL][3]=0;
 }
+/* 1.21: the matrix works in ENO, RILEY and STOCKHAUSEN too (Level from LFO A at 2 Hz), never in FRIPP */
+static void test_matrix(void){
+  static int32_t audio[512];
+  for(int e=0;e<5;e++){
+    switch_engine(e);knob[ARP][0]=0;knob[PLATE][0]=0;knob[MLFO][0]=7;knob[MLFO][3]=0;
+    mtx.slot[0]=(MatrixSlot){0,MT_LEVEL,7,0};
+    post(EV_NOTE,60,110);
+    int lo=1<<30,hi=0;
+    for(int b=0;b<120;b++){app_audio(audio,256);int pk=0;for(int i=0;i<512;i++)if(absolute(audio[i])>pk)pk=absolute(audio[i]);
+      if(b>20){if(pk<lo)lo=pk;if(pk>hi)hi=pk;}}
+    post(EV_OFF,60,0);for(int b=0;b<200;b++)app_audio(audio,256);
+    assert(e==0?!mtx.active:mtx.active && lo<hi/2);
+    mtx.slot[0]=(MatrixSlot){0,0,0,0};
+  }
+  switch_engine(0);
+}
 int main(void){
-  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();
+  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();
   puts("EXT. SIGNAL source, gain, paths and gate; encoder cycles, Wi-Fi gates, quantized pitches, ownership, presets and 90/95% load thresholds passed.");
   return 0;
 }
