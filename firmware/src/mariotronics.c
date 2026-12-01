@@ -23,7 +23,7 @@
 #include "mt_art.h"
 #include "platform.c"
 #include "mt_ble.h"
-#define MT_BUILD "1.22 b2"   /* shown at start-up and on the MIDI page */
+#define MT_BUILD "1.22 b3"   /* shown at start-up and on the MIDI page */
 #include "mt_intro.h"
 #include "mt_piano.h"
 #include "mt_eno_bank.h"
@@ -460,8 +460,8 @@ static AUDIO_FAST int piano_tick(String *s) {
       }
       /* phase offset for a modulator m (+-127) at index q (radians x 256): m*q*2^32/(2*pi*127*256) */
       int ia=x->click, ib=x->drift;
-      int strike=sinus(ph+(unsigned)(sinus(ph*14u)*ia)*21030u)*(int)x->rotor/127;
-      int body1=sinus(s->bell_phase+(unsigned)(sinus(s->bell_phase)*ib)*21030u);
+      int strike=!x->rotor?0:ia?sinus(ph+(unsigned)(sinus(ph*14u)*ia)*21030u)*(int)x->rotor/127:sinus(ph)*(int)x->rotor/127;   /* 1.22: skipped once it has died away */
+      int body1=ib?sinus(s->bell_phase+(unsigned)(sinus(s->bell_phase)*ib)*21030u):sinus(s->bell_phase);
       int body2=sinus(x->sub_phase+(unsigned)(x->perc*180)*21030u);   /* self-feedback, ~0.7 rad */
       x->perc=body2;
       sample=((body1*40+body2*24)*x->drift_target/127+strike*30)*attack/256;   /* unequal pair: it beats, never cancels */
@@ -499,7 +499,7 @@ static AUDIO_FAST int piano_tick(String *s) {
   if(mtx.active)tone=bound(tone+matrix_at(s,MT_COLOR)*96/127,8,250);   /* 1.21 MATRIX Color (ENO): brighter / darker */
   s->hammer_filter+=(sample-s->hammer_filter)*tone/256;
   s->phase+=486957u; /* 5 Hz tremolo */
-  int amp=256-(127+sinus(s->phase))*s->tremolo/200;
+  int amp=s->tremolo?256-(127+sinus(s->phase))*s->tremolo/200:256;   /* 1.22: no sine when the tremolo is off */
   if(!s->sample_reverse && s->kind<=BRIGHT && s->sample_step>=((frames-1)<<shift)-s->sample_pos)s->sample_pos=(frames-1)<<shift;
   else if(s->sample_reverse ? s->sample_pos<s->sample_step :
       s->sample_step>=((frames-1)<<shift)-s->sample_pos) s->active=0;

@@ -1,5 +1,9 @@
 # Mariotronics release notes
 
+## 1.22 beta 3 (FM-1_886, local hardware test)
+
+* **Less CPU per note:** the Rhodes skips its strike operators once they have died away (most of each note) and the bark operator when its index is zero; every ENO voice skips the tremolo sine when Tremolo is off.
+
 ## 1.22 beta 2 (FM-1_885, local hardware test)
 
 * **No more crackle from the fourth note** in ENO, RILEY, RADIGUE and STOCKHAUSEN: when the CPU passes 90 % the load governor now fades the oldest voice out in about 3 ms instead of stopping it dead, and a stolen voice fades over about 1.5 ms under the new note. FRIPP behaves as before.
