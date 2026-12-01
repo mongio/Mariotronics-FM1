@@ -1,30 +1,18 @@
 # Mariotronics release notes
 
-## 1.21 beta 3 (FM-1_882, local hardware test)
+## 1.21 (FM-1_883)
 
-* **Rhodes rebuilt.** 1.20 made the octave partial seven times louder than the fundamental, so the Rhodes sounded an octave up, like an organ, and its velocity terms were stuck at the softest touch. Now the fundamental leads; Pickup sets the bark, which grows with velocity, fades faster than the tone and thins out up the keyboard; Tine sets the bell partial and the hammer tick.
-* **Choir rebuilt:** Wave moves through five vowels (oo, oh, ah, eh, ee), a second voice a few cents flat gives the chorus, Air adds breath that follows the pitch.
-* **Edit controls that matter:** Glass Strike adds the mallet's ping and Alloy reaches further; Bowed Glass Bow adds rosin and pressure; on every ENO voice the first TIMBRE control moves the tone twice as far.
-* **MATRIX in every engine but FRIPP** (LFO, after LFO 2), with five more targets: Timbre, Ensemble depth and rate, Off-Tape level, Arp rate. Pitch, Level and Color act on ENO, RILEY and STOCKHAUSEN voices too; Beat, Sub and Drift stay RADIGUE's.
-* **EXT. SIGNAL Path** has four positions: FX and DIRECT (recorded, as before), FX ONLY (through the POST effects and the plate, not recorded), THRU (clean, not recorded).
-* **Display colours:** the transport reads PLAY in green, STOP in yellow, REC and DUB in red, on the header and under the decks. (The FM-1's key LEDs have one colour each.)
-* **Editor:** POWER ON sits inside the display (a small ⏻ in its corner switches off); texts follow the current firmware. The startup animation is a second shorter.
+Three test builds (1.21 beta 1–3) lead to this release. FRIPP sounds as before.
 
-## 1.21 beta 2 (FM-1_881, local hardware test)
-
-* **SELECT follows the buttons.** Clockwise from HOME: SAVE, ARP, then the top row FX, SEL, ENV, LFO, EDIT, GLO, and back to HOME. Anticlockwise from HOME you reach GLO's last page first (KEYS), then BLE MIDI, MIDI, EXT. SIGNAL… Within each button the pages come in the order its presses give; pages the engine does not have are skipped.
-* **EXT. SIGNAL is in the GLO cycle** (after OFF-TAPE) and now takes real sound from the USB port, into the instrument path before the tape, so the looper, the effects and the modulations process it:
-  * **K1 Source:** OFF, PHONE (a phone or computer plays into the FM-1: it reconnects as a USB device with an audio output, 44.1 kHz) or USB MIC (the FM-1 becomes a USB host and records a class compliant microphone or recorder such as the Zoom H2n, 44.1 or 48 kHz, 16 or 24 bit, directly or behind one hub). The FM-1 gives no power on its port: use a powered hub for the microphone. While USB MIC is on, the editor and USB MIDI are away; TRS MIDI keeps working. Source always starts OFF.
-  * **K2 Gain** (50 = as it comes, 100 = +12 dB), **K3 Path** (FX: through compressor, fuzz, wah, amp, EQ and filter; DIRECT: straight to the tape send and the monitor), **K4 Gate** (keeps hiss out of the loop; OFF at 0).
-  * The page shows what the port is doing (waiting, the device's name, streaming and its rate, or why a device was refused) and the input level.
-  * The USB code comes from MARIO MIC LAB 0.3.0 and Felucca-BSP (MPL-2.0); see LICENSING.md.
-* To make room: the instrument illustrations use 16 colours with dithering instead of 32, and the MIDI note tracking uses a 64-note table instead of a 4 KB map (a 65th note held at once releases an earlier one).
-
-## 1.21 beta 1 (FM-1_880, local hardware test)
-
-* Turn the SELECT knob either way through the active engine's pages, including SAVE. Three clicks left from HOME open EXT. SIGNAL, the artwork and source-selection preview for a future USB input. K1 switches the preview between PHONE / PC and USB MIC. Audio input is still under study.
-* Wi-Fi ROUTING adds Gate (radio traffic) and Scale Note (up to an octave of modulation quantized to the current scale). Combine the two for autonomous notes. Amount +100 on Gate admits a single frame; negative values invert the activity gate while the station is present. Wi-Fi modulation and its configuration remain per preset.
-* Audio rendering moves constant parameter calculations outside the sample loop, avoids redundant pitch divisions, skips known-zero piano resonances after their decay and addresses the oldest sample directly in full-length plate delay lines. The load governor sheds the oldest voice on the first reading above 90%; ensemble protection retains its 1.20 behavior.
+* **EXT. SIGNAL: sound from the USB port** (GLO, after OFF-TAPE), into the instrument before the tape, so the looper, the effects and the modulations work on it. K1 Source: OFF, PHONE (the FM-1 reconnects as a USB audio output: a phone or computer plays into it, 44.1 kHz) or USB MIC (the FM-1 becomes a USB host for a class compliant microphone or recorder such as the Zoom H2n, 44.1/48 kHz, 16/24 bit, directly or behind one powered hub; the FM-1 does not power its port, and the editor and USB MIDI are away meanwhile). K2 Gain, K3 Path (FX and DIRECT are recorded; FX ONLY passes the POST effects and the plate, THRU is heard clean, neither is recorded), K4 Gate. The page shows what the port does and the input level. Source always starts OFF. The USB code comes from MARIO MIC LAB 0.3.0 and Felucca-BSP (MPL-2.0, see LICENSING.md).
+* **SELECT follows the buttons:** clockwise HOME, SAVE, ARP, then FX, SEL, ENV, LFO, EDIT, GLO; anticlockwise the other way; within a button its pages in press order.
+* **Rhodes rebuilt.** 1.20 made the octave partial seven times louder than the fundamental (it sounded an octave up, like an organ) and read every note at the softest touch. Now the fundamental leads; Pickup sets the bark, which grows with velocity, fades faster than the tone and thins out up the keyboard; Tine sets the bell partial and the hammer tick.
+* **Choir rebuilt:** five vowels on Wave, a second voice a few cents flat, breath on Air. Glass Strike and Alloy, Bowed Glass Bow and Glass, and the ENO tone control all reach further.
+* **MATRIX in every engine but FRIPP** (LFO, after LFO 2), with Timbre, Ensemble depth and rate, Off-Tape level and Arp rate as new targets; Pitch, Level and Color act on ENO, RILEY and STOCKHAUSEN voices too.
+* **Wi-Fi as a note source:** ROUTING targets Gate (radio traffic plays notes) and Scale Note (up to an octave, quantized to the scale).
+* **Lighter audio rendering:** constant calculations out of the sample loop, fewer divisions, silent piano resonances skipped; the load governor sheds the oldest voice above 90 %.
+* **Display:** PLAY green, STOP yellow, REC and DUB red; the startup animation is a second shorter. To make room the instrument illustrations use 16 colours, dithered.
+* **Editor:** POWER ON inside the display, texts brought up to date, piano samples and installation expect the new identity.
 
 ## 1.20 (FM-1_879)
 
