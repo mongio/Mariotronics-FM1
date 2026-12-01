@@ -26,10 +26,10 @@ async function check() {
   }
   w.keys(1); w.midi(144,53,100); step(); w.keys(0); step(); assert.equal(leds[14],3);
   w.midi(128,53,0); step(); assert.equal(leds[14],2);
-  press(13); step(); assert.equal(leds[12],3); assert.equal(leds[13],3);
+  press(13); step(); assert.equal(leds[63],3); assert.equal(leds[12],0); assert.equal(leds[13],3);   // 1.22: PLAY green while the tape moves
   step(250); assert.equal(leds[13],0); step(250); assert.equal(leds[13],3);
   press(13); step(); assert.equal(w.state()>>4&3,2);
-  press(13); step(); assert.equal(leds[13],0); assert.equal(leds[12],3);
-  press(12); step(); assert.equal(leds[12],0);
+  press(13); step(); assert.equal(leds[13],0); assert.equal(leds[63],3); assert.equal(leds[12],0);
+  press(12); step(); assert.equal(leds[12],3); assert.equal(leds[63],3);   // stopped: green + red = yellow
 }
 check().catch(e=>{console.error(e);process.exitCode=1});
