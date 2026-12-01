@@ -23,7 +23,7 @@
 #include "mt_art.h"
 #include "platform.c"
 #include "mt_ble.h"
-#define MT_BUILD "1.22 b1"   /* shown at start-up and on the MIDI page */
+#define MT_BUILD "1.22 b2"   /* shown at start-up and on the MIDI page */
 #include "mt_intro.h"
 #include "mt_piano.h"
 #include "mt_eno_bank.h"
@@ -115,7 +115,7 @@ typedef struct {
   int16_t line[STRING_LEN];
   int note, gate, active, kind, at, delay, lp, level, attack, age;
   unsigned lfo_age;
-  int env_q8, decay_step, sustain, release_step, release_length, peaked;
+  int env_q8, decay_step, sustain, release_step, release_length, peaked, shed, last, tail;   /* 1.22: shed, the governor fades it out; last / tail, a stolen voice's sound fades */
 } String;
 /* Lab 8 voice extras keep their state in the string line, unused by these voices. */
 typedef struct { int follow, perc, click, drift, drift_target; unsigned oct_phase, sub_phase, rotor, comb_at, clock; } __attribute__((may_alias)) VoiceX;
@@ -167,6 +167,8 @@ static void strike(int slot, int note, int velocity, int kind) {
   if(kind>=PIANO && kind<ORGAN)velocity=bound(velocity+rf_mod(RF_TIMBRE)/2,1,127);
   int corner = bound(n * ((kind == 0 ? 19 : 30)+rf_mod(RF_TIMBRE)/4) / 100, 1, n - 1);
   s->phase = s->vibrato = s->lfo_age = 0;
+  s->shed = 0;
+  s->tail = s->active && kind>=PIANO ? s->last : 0;   /* 1.22: a stolen voice fades over ~1.5 ms instead of jumping (a click); FRIPP as before */
   s->increment = (0xffffffffu / ((unsigned)delay + 64u)) * 256u;
   s->motion_phase=0;s->motion_filter=0;
   s->strength = 2800 + velocity * 36;
@@ -444,21 +446,25 @@ static AUDIO_FAST int piano_tick(String *s) {
       unsigned inc=s->increment;
       s->bell_phase+=dir*(int)(inc+(inc>>9));                       /* +3 cents */
       x->sub_phase+=dir*(int)(inc-(inc>>9));                        /* -3 cents */
-      int e_tone=rhodes_exp(t*(18+(note-24)*60/84)>>10);            /* T60 ~13 s low, ~3.5 s high */
-      int e_strike=rhodes_exp(t*(1400+(note-24)*14)>>10);           /* the 14x index: ~0.15 s */
-      int e_ping=rhodes_exp(t*(300+(note-24)*5)>>10);               /* the tine carrier: ~0.7 s */
-      int e_bark=rhodes_exp(t*(110+(note-24)*3)>>10);               /* the bark: ~2 s low, ~0.8 s high */
       int attack=bound(t,0,24)*256/24;                              /* 2 ms hammer contact */
-      int reach=bound(118-note,10,94);                              /* the bark thins out up high */
+      if((s->pitch_clock&15u)==1u){                                 /* 1.22: the envelopes at the control rate (1/16) */
+        int e_tone=rhodes_exp(t*(18+(note-24)*60/84)>>10);          /* T60 ~13 s low, ~3.5 s high */
+        int e_strike=rhodes_exp(t*(1400+(note-24)*14)>>10);         /* the 14x index: ~0.15 s */
+        int e_ping=rhodes_exp(t*(300+(note-24)*5)>>10);             /* the tine carrier: ~0.7 s */
+        int e_bark=rhodes_exp(t*(110+(note-24)*3)>>10);             /* the bark: ~2 s low, ~0.8 s high */
+        int reach=bound(118-note,10,94);                            /* the bark thins out up high */
+        x->click=(e_strike>>7)*vel/127*(64+tine*40)/64;             /* index, up to ~3.5 rad at Tine 4 */
+        x->drift=(e_bark>>7)*vel/127*(40+pickup*30)/64*reach/94;    /* index, up to ~2.5 rad at Pickup 4 */
+        x->drift_target=(int)((long long)e_tone*(96+vel/4)>>15);    /* the body's level, 0..127 */
+        x->rotor=(unsigned)((e_ping>>8)*(24+tine*6)/96);            /* the strike's level */
+      }
       /* phase offset for a modulator m (+-127) at index q (radians x 256): m*q*2^32/(2*pi*127*256) */
-      int ia=(e_strike>>7)*vel/127*(64+tine*40)/64;                 /* up to ~3.5 rad at Tine 4 */
-      int ib=(e_bark>>7)*vel/127*(40+pickup*30)/64*reach/94;        /* up to ~2.5 rad at Pickup 4 */
-      int strike=sinus(ph+(unsigned)(sinus(ph*14u)*ia)*21030u)*((e_ping>>8)*(24+tine*6)/96)/127;
+      int ia=x->click, ib=x->drift;
+      int strike=sinus(ph+(unsigned)(sinus(ph*14u)*ia)*21030u)*(int)x->rotor/127;
       int body1=sinus(s->bell_phase+(unsigned)(sinus(s->bell_phase)*ib)*21030u);
       int body2=sinus(x->sub_phase+(unsigned)(x->perc*180)*21030u);   /* self-feedback, ~0.7 rad */
       x->perc=body2;
-      int a=(int)((long long)e_tone*(96+vel/4)>>15);                /* 0..127 */
-      sample=((body1*40+body2*24)*a/127+strike*30)*attack/256;   /* unequal pair: it beats, never cancels */
+      sample=((body1*40+body2*24)*x->drift_target/127+strike*30)*attack/256;   /* unequal pair: it beats, never cancels */
       sample=sample*bound(frames-1-elapsed,0,700)/700;
     } else if(s->kind==BOWED){
       s->bell_phase+=s->sample_reverse?-s->increment-(s->increment>>10):s->increment+(s->increment>>10);
@@ -502,7 +508,7 @@ static AUDIO_FAST int piano_tick(String *s) {
 }
 
 static AUDIO_FAST int envelope_tick(String *s) {
-  if (!s->gate && !(pedal && (s->kind==PIANO || s->kind==BRIGHT))) {
+  if ((!s->gate && !(pedal && (s->kind==PIANO || s->kind==BRIGHT))) || s->shed) {
     if (!s->release_step) s->release_step=1+s->env_q8/s->release_length;
     s->env_q8-=s->release_step;
     if(s->env_q8<=0) { s->active=0; return 0; }
@@ -1055,7 +1061,10 @@ static AUDIO_FAST void audio_loop(int32_t *out, uint32_t n, AudioBlock *b) {
     if(phrase_enabled)phrase_tick();
     int dry=0, bridge=0;
     for(int j=0;j<4;j++){
-      int voice=string_tick(&strings[j]);dry+=voice;
+      String *sj=&strings[j];
+      int voice=string_tick(sj);
+      if(sj->tail){voice+=sj->tail;sj->tail-=(sj->tail>>6)+(sj->tail>0)-(sj->tail<0);}
+      sj->last=voice;dry+=voice;
       if(strings[j].kind==PIANO || strings[j].kind==BRIGHT)bridge+=voice;
     }
     int body=board_tick(bridge,resonance);dry+=body;
@@ -1179,11 +1188,15 @@ static unsigned governor_hits, governor_fx_off;
 static void load_governor(unsigned load){
   if(load>230u){
     int oldest=-1,live=0;
-    for(int i=0;i<4;i++)if(strings[i].active){
+    for(int i=0;i<4;i++)if(strings[i].active && !strings[i].shed){
       live++;
       if(oldest<0 || strings[i].age<strings[oldest].age)oldest=i;
     }
-    if(live>1){strings[oldest].active=0;governor_hits++;}
+    if(live>1){                                   /* 1.22: the shed voice fades out in ~3 ms instead of stopping dead (a click); FRIPP as before */
+      String *v=&strings[oldest];
+      if(v->kind>=PIANO){v->shed=1;v->gate=0;v->release_step=1+v->env_q8/128;}else v->active=0;
+      governor_hits++;
+    }
     if(load>243u && governor_fx_off<4)governor_fx_off++;
   }else if(load<180u)governor_fx_off=0;
 }

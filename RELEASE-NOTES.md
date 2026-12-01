@@ -1,5 +1,10 @@
 # Mariotronics release notes
 
+## 1.22 beta 2 (FM-1_885, local hardware test)
+
+* **No more crackle from the fourth note** in ENO, RILEY, RADIGUE and STOCKHAUSEN: when the CPU passes 90 % the load governor now fades the oldest voice out in about 3 ms instead of stopping it dead, and a stolen voice fades over about 1.5 ms under the new note. FRIPP behaves as before.
+* The FM Rhodes computes its envelopes once every 16 samples: the same sound, less CPU.
+
 ## 1.22 beta 1 (FM-1_884, local hardware test)
 
 * **Rhodes in FM, after the DX7's classic electric piano:** three two-operator stacks. A 14:1 pair gives the metallic strike, its index falling within tenths of a second; two 1:1 pairs a few cents apart give the round, chorused body, one with a bark that grows with velocity, one with self-feedback for warmth. Tine sets the strike, Pickup the bark; up the keyboard the notes decay faster and the bark thins out.

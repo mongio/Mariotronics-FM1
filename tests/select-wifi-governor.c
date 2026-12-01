@@ -50,19 +50,19 @@ static void test_navigation(void){
 }
 static void test_safety(void){
   for(int i=0;i<4;i++){
-    strings[i].active=strings[i].gate=1;strings[i].level=100;strings[i].age=i;
+    strings[i].active=strings[i].gate=1;strings[i].level=100;strings[i].age=i;strings[i].shed=0;strings[i].env_q8=1<<20;strings[i].kind=PIANO;
   }
   strings[2].gate=0;strings[2].level=7;
   strings[3].gate=0;strings[3].level=2;
   load_governor(219);load_governor(230);assert(governor_hits==0);
-  load_governor(231);assert(governor_hits==1 && !strings[0].active);
-  load_governor(244);assert(!strings[1].active);
-  load_governor(244);assert(!strings[2].active);
+  load_governor(231);assert(governor_hits==1 && strings[0].shed && !strings[0].gate);   /* 1.22: faded, not cut */
+  load_governor(244);assert(strings[1].shed);
+  load_governor(244);assert(strings[2].shed);
   load_governor(244);load_governor(244);
-  assert(governor_hits==3 && strings[3].active && governor_fx_off==4);
+  assert(governor_hits==3 && strings[3].active && !strings[3].shed && governor_fx_off==4);
   load_governor(180);assert(governor_fx_off==4);
   load_governor(179);assert(governor_fx_off==0);
-  for(int i=0;i<4;i++)strings[i].active=strings[i].gate=0;
+  for(int i=0;i<4;i++)strings[i].active=strings[i].gate=strings[i].shed=0;
 }
 static void test_wifi(void){
   static int32_t audio[512];
