@@ -229,9 +229,9 @@ static void ring_view(void){
 /* MATRIX (RADIGUE): the four routings, the selected one lit, each with its live value. */
 static void matrix_view(void){
   lettering(120,4,"MODULATION MATRIX",gold,0);
-  for(int i=0;i<4;i++){
+  for(int i=0;i<MT_SLOTS;i++){                   /* 1.22 b5: six rows */
     const MatrixSlot *m=&mtx.slot[i];
-    int y=30+i*24,sel=knob[MATRIX][0]==i,on=m->dst && m->amount;
+    int y=24+i*17,sel=knob[MATRIX][0]==i,on=m->dst && m->amount;
     uint16_t c=sel?gold:on?silver:metal;
     char t[4]={(char)('1'+i),0};
     lettering(16,y,t,c,0);
@@ -240,9 +240,7 @@ static void matrix_view(void){
     int live=on?mtx.voice[0][(int)m->dst]:0;
     cv_rect(196,y+7,36,2,metal);
     if(on){int w=live*16/127;cv_rect(w<0?214+w:214,y+4,w<0?-w:w+1,8,sel?gold:RGB(150,128,90));}
-    if(sel)aa_line(30*16,(y+16)*16,96*16,(y+16)*16,12,gold);
   }
-  lettering(120,128,knob[SOUND][2]==3?"RADIGUE  /  K1 SLOT":"K1 SLOT  /  BEAT SUB DRIFT: RADIGUE",silver,0);
 }
 /* MATRIX LFO: LFO A and LFO B as traces, and the four voices placed by Spread. */
 static void mlfo_view(void){

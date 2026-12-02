@@ -153,36 +153,72 @@ static void apply_more(const signed char *m){
 /* Lab 7 settings beside each program: ARP FEEL and the full Wi-Fi routing.
    A record without the tag (older banks, older backups padded with zeros) recalls the defaults. */
 typedef struct { unsigned char tag, swing, accent, human, repeats, target_a, target_b; signed char amount_b; unsigned char arp_slow; signed char more[23]; } ExtraPatch;
-enum { EXTRA_TAG=0xA7 };
+enum { EXTRA_TAG=0xA7, EXTRA_TAG_B5=0xA8 };   /* 1.22 b5: A8 = six-slot matrix in place of LFO 2 and ROUTING */
 static ExtraPatch extra_bank[PROGRAM_COUNT] POOLMEM, extra_working[5] POOLMEM;
 static const ExtraPatch no_extra;
 /* 1.20: the RADIGUE MATRIX rides in the unused high bits of the Lab 7/8 record (50 bits), so
    banks and backups keep their size. All zero bits recall an empty matrix with default LFOs. */
 static const unsigned char mtx_bits_at[10][3]={{1,6,2},{2,2,6},{3,7,1},{4,3,5},{5,4,4},{6,4,4},{8,4,4},{29,0,8},{30,0,8},{31,0,8}};
-static void mtx_pack(ExtraPatch *e){
+static void mtx_pack_v1(ExtraPatch *e){
   unsigned long long v=0;int n=0;
   for(int i=0;i<4;i++){const MatrixSlot *m=&mtx.slot[i];
-    v|=(unsigned long long)(m->src&3)<<n;n+=2;v|=(unsigned long long)(m->dst&15)<<n;n+=4;v|=(unsigned long long)(m->amount&15)<<n;n+=4;}
+    v|=(unsigned long long)(m->src&3)<<n;n+=2;v|=(unsigned long long)(m->dst&15)<<n;n+=4;v|=(unsigned long long)((m->amount/9)&15)<<n;n+=4;}
   v|=(unsigned long long)((knob[MLFO][0]^3)&7)<<n;n+=3;v|=(unsigned long long)((knob[MLFO][1]^2)&7)<<n;n+=3;
   v|=(unsigned long long)((knob[MLFO][2]^2)&7)<<n;n+=3;v|=(unsigned long long)(knob[MLFO][3]&1)<<n;
   unsigned char *b=(unsigned char *)e;
   for(int f=0;f<10;f++){unsigned at=mtx_bits_at[f][0],lo=mtx_bits_at[f][1],w=mtx_bits_at[f][2],mask=((1u<<w)-1u)<<lo;
     b[at]=(unsigned char)((b[at]&~mask)|((unsigned)(v&((1u<<w)-1u))<<lo));v>>=w;}
 }
-static void mtx_unpack(const ExtraPatch *e){
+static void mtx_unpack_v1(const ExtraPatch *e){
   unsigned long long v=0;int n=0;const unsigned char *b=(const unsigned char *)e;
   if(e && e->tag==EXTRA_TAG)for(int f=0;f<10;f++){unsigned at=mtx_bits_at[f][0],lo=mtx_bits_at[f][1],w=mtx_bits_at[f][2];
     v|=(unsigned long long)((b[at]>>lo)&((1u<<w)-1u))<<n;n+=w;}
   for(int i=0;i<4;i++){MatrixSlot *m=&mtx.slot[i];int a;
-    m->src=(signed char)(v&3);v>>=2;m->dst=(signed char)bound((int)(v&15),0,MT_COUNT-1);v>>=4;a=(int)(v&15);v>>=4;m->amount=(signed char)bound(a>7?a-16:a,-7,7);}
+    m->src=(signed char)(v&3);v>>=2;m->dst=(signed char)bound((int)(v&15),0,MT_ARP);v>>=4;a=(int)(v&15);v>>=4;m->amount=(signed char)(9*bound(a>7?a-16:a,-7,7));}
+  for(int i=4;i<MT_SLOTS;i++){MatrixSlot *m=&mtx.slot[i];m->src=m->dst=m->amount=0;}
   knob[MLFO][0]=(int)((v&7)^3);v>>=3;knob[MLFO][1]=(int)((v&7)^2);v>>=3;knob[MLFO][2]=(int)((v&7)^2);v>>=3;knob[MLFO][3]=(int)(v&1);
-  { const MatrixSlot *m=&mtx.slot[knob[MATRIX][0]&3];knob[MATRIX][1]=m->src;knob[MATRIX][2]=m->dst;knob[MATRIX][3]=m->amount; }
+}
+/* 1.22 b5 (tag A8, every engine but FRIPP): six slots of source 2 bits, target 5, amount 7 (-63..63), the two
+   matrix LFO rates 4 bits each, Spread 3, Shape 1: 96 bits, in the 50 bits above plus ROUTING's and LFO 2's bytes,
+   which these engines no longer use. FRIPP's programs keep tag A7 and the old record. */
+static const unsigned char mtx_bits_b5[17][3]={{1,6,2},{2,2,6},{3,7,1},{4,3,5},{5,4,4},{6,4,4},{8,4,4},{29,0,8},{30,0,8},{31,0,8},
+                                              {5,0,4},{6,0,4},{7,0,8},{21,0,8},{22,0,8},{23,0,8},{24,0,8}};
+typedef struct { unsigned char *b; int field, bit; } BitPen;
+static void pen_put(BitPen *p,unsigned v,int w){
+  while(w--){const unsigned char *f=mtx_bits_b5[p->field];unsigned at=f[0],pos=f[1]+(unsigned)p->bit;
+    p->b[at]=(unsigned char)((p->b[at]&~(1u<<pos))|((v&1u)<<pos));v>>=1;if(++p->bit>=f[2]){p->bit=0;p->field++;}}
+}
+static unsigned pen_get(BitPen *p,int w){
+  unsigned v=0;for(int i=0;i<w;i++){const unsigned char *f=mtx_bits_b5[p->field];v|=((p->b[f[0]]>>(f[1]+(unsigned)p->bit))&1u)<<i;if(++p->bit>=f[2]){p->bit=0;p->field++;}}
+  return v;
+}
+static void modernize_program(void);
+static void mtx_pack(ExtraPatch *e){
+  if(!knob[SOUND][2]){mtx_pack_v1(e);return;}
+  e->tag=EXTRA_TAG_B5;
+  BitPen p={(unsigned char *)e,0,0};
+  for(int i=0;i<MT_SLOTS;i++){const MatrixSlot *m=&mtx.slot[i];pen_put(&p,(unsigned)m->src,2);pen_put(&p,(unsigned)m->dst,5);pen_put(&p,(unsigned)m->amount&127u,7);}
+  pen_put(&p,(unsigned)(knob[MLFO][0]^3),4);pen_put(&p,(unsigned)(knob[MLFO][1]^2),4);pen_put(&p,(unsigned)(knob[MLFO][2]^2),3);pen_put(&p,(unsigned)knob[MLFO][3],1);
+}
+static int mtx_legacy;                            /* the record was older than b5: LFO 2 / ROUTING / MOTION may need moving */
+static void mtx_unpack(const ExtraPatch *e){
+  mtx_legacy=!e || e->tag!=EXTRA_TAG_B5;
+  if(mtx_legacy)mtx_unpack_v1(e);
+  else{
+    BitPen p={(unsigned char *)e,0,0};
+    for(int i=0;i<MT_SLOTS;i++){MatrixSlot *m=&mtx.slot[i];m->src=(signed char)pen_get(&p,2);m->dst=(signed char)bound((int)pen_get(&p,5),0,MT_COUNT-1);
+      int a=(int)pen_get(&p,7);m->amount=(signed char)bound(a>63?a-128:a,-63,63);}
+    knob[MLFO][0]=(int)(pen_get(&p,4)^3);knob[MLFO][1]=(int)(pen_get(&p,4)^2);knob[MLFO][2]=(int)(pen_get(&p,3)^2);knob[MLFO][3]=(int)pen_get(&p,1);
+  }
+  { const MatrixSlot *m=&mtx.slot[bound(knob[MATRIX][0],0,MT_SLOTS-1)];knob[MATRIX][1]=m->src;knob[MATRIX][2]=m->dst;knob[MATRIX][3]=m->amount; }
 }
 static void capture_extra(ExtraPatch *e) {
+  if(knob[SOUND][2])modernize_program();           /* 1.22 b5: LFO 2 / ROUTING set from outside move to the MATRIX first */
   e->tag=EXTRA_TAG;e->swing=knob[FEEL][0];e->accent=knob[FEEL][1];e->human=knob[FEEL][2];e->repeats=knob[FEEL][3];
   e->target_a=knob[ROUTE][0];e->target_b=knob[ROUTE][2];e->amount_b=(signed char)knob[ROUTE][3];
   e->arp_slow=knob[ARP][1]<3?(unsigned char)(3-knob[ARP][1]):0;   /* the patch keeps 3 Hz */
   capture_more(e->more);
+  if(knob[SOUND][2]){e->target_a=e->target_b=0;e->amount_b=0;e->more[12]=e->more[13]=e->more[14]=e->more[15]=0;}
   mtx_pack(e);
 }
 static void apply_extra(const ExtraPatch *src) {
@@ -190,11 +226,14 @@ static void apply_extra(const ExtraPatch *src) {
   mtx_unpack(src);
   clean.swing&=63;clean.accent&=3;clean.human&=127;clean.repeats&=7;clean.target_a&=15;clean.target_b&=15;clean.arp_slow&=15;
   clean.more[20]=clean.more[21]=clean.more[22]=0;
+  int b5=e->tag==EXTRA_TAG_B5;
+  if(b5){clean.tag=EXTRA_TAG;clean.target_a=0;clean.target_b=4;clean.amount_b=0;clean.more[12]=clean.more[13]=clean.more[14]=clean.more[15]=0;}
   if(e->tag!=EXTRA_TAG){knob[FEEL][0]=0;knob[FEEL][1]=1;knob[FEEL][2]=0;knob[FEEL][3]=1;knob[ROUTE][2]=4;knob[ROUTE][3]=0;apply_more(0);return;}
   knob[FEEL][0]=bound(e->swing,0,50);knob[FEEL][1]=bound(e->accent,0,3);knob[FEEL][2]=bound(e->human,0,100);knob[FEEL][3]=bound(e->repeats,1,4);
   knob[ROUTE][0]=bound(e->target_a,0,RF_SCALE_NOTE);knob[ROUTE][2]=bound(e->target_b,0,RF_SCALE_NOTE);knob[ROUTE][3]=bound(e->amount_b,-100,100);
   if(e->arp_slow && knob[ARP][1]==3)knob[ARP][1]=3-bound(e->arp_slow,1,12);
   apply_more(e->more);
+  if(b5){knob[LFO2][3]=0;knob[ROUTE][1]=knob[ROUTE][3]=0;}
 }
 static void capture_patch(Patch *p) {
   for (unsigned i=0;i<sizeof patch_pages;i++)
@@ -266,7 +305,7 @@ static void switch_engine(int next) {
   if (working_valid[next]) {apply_patch(&working[next]);apply_tone(&tone_working[next]);apply_extra(&extra_working[next]);} else {apply_tone(&neutral_tone);apply_extra(&no_extra);}
   if(!working_valid[next] && !next) {knob[SOUND][0]=0; knob[ART][2]=40; knob[ART][3]=9;}
   if(!working_valid[next] && next) {
-    knob[ART][2]=knob[LFO][1];knob[ART][3]=knob[LFO][0];
+    knob[ART][2]=2;knob[ART][3]=0;                   /* 1.22 b5: Bend 2 semitones, Glide LEGATO */
     knob[TIMBRE][0]=knob[TIMBRE][1]=knob[TIMBRE][2]=knob[TIMBRE][3]=4;knob[MOTION][0]=1;knob[MOTION][1]=0;
     knob[NOTE_FX][0]=0;knob[NOTE_FX][1]=10;knob[NOTE_FX][2]=48;knob[NOTE_FX][3]=0;
     knob[ARP][0]=0;knob[ARP][1]=10;knob[ARP][2]=48;knob[ARP][3]=0;
@@ -281,6 +320,7 @@ static void switch_engine(int next) {
   if(!working_valid[next] && next==3){knob[ENV][0]=88;knob[ENV][2]=100;knob[ENV][3]=85;}
   if(!working_valid[next] && next==4){knob[TIMBRE][0]=0;knob[ENV][0]=24;knob[ENV][2]=100;knob[ENV][3]=55;}
   knob[SOUND][2]=next;
+  modernize_program();
   if(!working_valid[next] && new_timbre_kind(voice_kind()))knob[TIMBRE][2]=knob[TIMBRE][3]=0;   /* Lab 8 extras start off */
   { int fx_post_now=knob[MODFX][0]>4,tone_post_now=knob[FILTER][0]>2;
     for(int i=0;i<4;i++){knob[PLATE][i]=keep_plate[i];knob[HEAD2][i]=keep_head2[i];if(i!=2)knob[HOME][i]=keep_home[i];
@@ -289,7 +329,9 @@ static void switch_engine(int next) {
   global_offtape();
   if((page==ARP || page==MOTION || page==FEEL) && next==4)page=TIMBRE;
   if(page==RING && next!=4)page=TIMBRE;
-  if((page==MATRIX || page==MLFO) && next!=3)page=LFO2;
+  if((page==MATRIX || page==MLFO) && !next)page=LFO2;
+  if((page==LFO2 || page==ROUTE) && next)page=LFO;
+  if(page==MOTION && !page_available(MOTION,next))page=TIMBRE;
   if(page==PICK_ART && next!=0)page=next==4?TIMBRE:ARP;
   if(page==FEEL && (next==0 || next==4))page=ARP;
   if((page==NOTE_FX || page==HEAD2) && next!=1)page=SOUND;
@@ -305,11 +347,48 @@ static void apply_factory(const FactoryProgram *f){
   if(new_timbre_kind(voice_kind()))knob[TIMBRE][2]=knob[TIMBRE][3]=0;
   for(int i=0;i<f->count;i++){
     int pg=f->ops[3*i],k=f->ops[3*i+1],v=f->ops[3*i+2];
-    if(pg>=200){MatrixSlot *m=&mtx.slot[(pg-200)&3];if(k==0)m->src=(signed char)v;else if(k==1)m->dst=(signed char)v;else m->amount=(signed char)v;continue;}
+    if(pg>=200){MatrixSlot *m=&mtx.slot[(pg-200)%MT_SLOTS];if(k==0)m->src=(signed char)v;else if(k==1)m->dst=(signed char)v;else m->amount=(signed char)(9*v);continue;}
     if(pg<PAGE_COUNT && k<4)knob[pg][k]=bound(v,minimum[pg][k],pg==ARP && !k && knob[SOUND][2]?4:maximum[pg][k]);
   }
-  if(knob[SOUND][2] && knob[LFO][0])knob[ART][3]=knob[LFO][0];
-  { const MatrixSlot *m=&mtx.slot[knob[MATRIX][0]&3];knob[MATRIX][1]=m->src;knob[MATRIX][2]=m->dst;knob[MATRIX][3]=m->amount; }
+  { const MatrixSlot *m=&mtx.slot[bound(knob[MATRIX][0],0,MT_SLOTS-1)];knob[MATRIX][1]=m->src;knob[MATRIX][2]=m->dst;knob[MATRIX][3]=m->amount; }
+}
+/* 1.22 b5, every engine but FRIPP: one place per job. Vibrato on LFO, tremolo on TOUCH, the rest in the MATRIX.
+   Older programs move here: PHRASING's vibrato mirror becomes Bend 2 / Glide LEGATO; LFO 2 and the two Wi-Fi
+   routes take free MATRIX slots; MOTION's tremolo (organs, pads, RILEY, RADIGUE) becomes a MATRIX Level slot. */
+static int mtx_nearest_rate(unsigned q8){          /* Hz x 256 -> the closest MATRIX LFO step */
+  int best=0;unsigned long long bd=~0ull;
+  for(int i=0;i<16;i++){unsigned long long a=mtx_rate_q8[i],b=q8?q8:1,d=a>b?a*1000/b:b*1000/a;if(d<bd){bd=d;best=i;}}
+  return best;
+}
+static int mtx_dropped;                           /* routings that found no free slot (tests) */
+static int mtx_free_slot(void){for(int i=0;i<MT_SLOTS;i++)if(!mtx.slot[i].dst || !mtx.slot[i].amount)return i;return -1;}
+static int mtx_uses(int src){for(int i=0;i<MT_SLOTS;i++)if(mtx.slot[i].dst && mtx.slot[i].amount && (mtx.slot[i].src&3)==src)return 1;return 0;}
+static void mtx_route(int src,int dst,int amount){
+  int i=mtx_free_slot();if(!amount)return;if(i<0){mtx_dropped++;return;}
+  mtx.slot[i].src=(signed char)src;mtx.slot[i].dst=(signed char)dst;mtx.slot[i].amount=(signed char)bound(amount,-63,63);
+}
+static const unsigned char rf_to_mt[13]={MT_TIMBRE,MT_COLOR,MT_LEVEL,MT_BEND,MT_FILTER,MT_TAPE,MT_PLATE,MT_ARP,MT_DENSITY,MT_FXRATE,MT_FXDEPTH,MT_GATE,MT_SCALE};
+static void modernize_program(void){
+  if(!knob[SOUND][2])return;                      /* FRIPP stays as it was */
+  if(knob[ART][3]>=2){knob[ART][2]=2;knob[ART][3]=0;}
+  if(knob[LFO2][3]){                               /* LFO 2: LFO A (sine, triangle) or LFO B (random shapes) */
+    int shape=knob[LFO2][1],src=shape>=5?1:0;unsigned q8=(unsigned)lfo2_hz100(knob[LFO2][0])*256u/100u;
+    if(!mtx_uses(src)){if(src)knob[MLFO][1]=mtx_nearest_rate(q8);else{knob[MLFO][0]=mtx_nearest_rate(q8);knob[MLFO][3]=shape==1;}}
+    mtx_route(src,rf_to_mt[bound(knob[LFO2][2],0,12)],knob[LFO2][3]*63/100);
+    knob[LFO2][3]=0;
+  }
+  if(knob[ROUTE][1]){mtx_route(2,rf_to_mt[bound(knob[ROUTE][0],0,12)],knob[ROUTE][1]*63/100);knob[ROUTE][1]=0;}
+  if(knob[ROUTE][3]){mtx_route(2,rf_to_mt[bound(knob[ROUTE][2],0,12)],knob[ROUTE][3]*63/100);knob[ROUTE][3]=0;}
+  int kind=voice_kind();
+  if(mtx_legacy && knob[MOTION][1] && !MOTION_KIND(kind) && kind!=AIR){
+    unsigned speed=kind>=BEATING?7300u:kind==HARMONIUM?53000u:kind==ORGAN || kind==REED_ORGAN?231000u:95000u;
+    unsigned q8=(unsigned)((unsigned long long)(speed<<bound(knob[MOTION][0],0,2))*44100ull*256ull>>32);
+    if(!mtx_uses(0)){knob[MLFO][0]=mtx_nearest_rate(q8);knob[MLFO][3]=knob[MOTION][2]==1;}
+    mtx_route(0,MT_LEVEL,(knob[MOTION][1]*63+10)/20);
+    knob[MOTION][1]=0;
+  }
+  mtx_legacy=0;
+  { const MatrixSlot *m=&mtx.slot[bound(knob[MATRIX][0],0,MT_SLOTS-1)];knob[MATRIX][1]=m->src;knob[MATRIX][2]=m->dst;knob[MATRIX][3]=m->amount; }
 }
 static void recall_program(int slot) {
   if(latch_armed)release_hold(fm1_in.notes);
@@ -332,6 +411,7 @@ static void recall_program(int slot) {
   }
   /* 1.22: ENO's old per-voice Tremolo (NOTE FX K4) becomes TOUCH's; that control is now the Pedal (0/1) */
   if(knob[NOTE_FX][3]>1){knob[TOUCH][2]=bound(knob[NOTE_FX][3]*8/100,1,16);knob[TOUCH][3]=4;knob[NOTE_FX][3]=0;}
+  modernize_program();
 #if !defined(GRANA_WEB) && !defined(DINGHY_HOST)
   irq_restore(flags);
 #endif
@@ -341,6 +421,8 @@ static void recall_program(int slot) {
   if((page==PICK_ART || page==ARP || page==MOTION || page==FEEL) && engine==4)page=TIMBRE;
   if(page==PICK_ART && engine!=0)page=ARP;
   if((page==MATRIX || page==MLFO) && !knob[SOUND][2])page=LFO2;
+  if((page==LFO2 || page==ROUTE) && knob[SOUND][2])page=LFO;
+  if(page==MOTION && !page_available(MOTION,knob[SOUND][2]))page=knob[SOUND][2]?TIMBRE:SOUND;
   if((page==NOTE_FX || page==HEAD2) && knob[SOUND][2]!=1)page=SOUND;
   if((page==TIMBRE || page==MOTION) && !knob[SOUND][2])page=SOUND;
   global_offtape();

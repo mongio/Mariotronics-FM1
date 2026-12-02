@@ -24,7 +24,9 @@ static void test_navigation(void){
       switch(p){
         case RING:expected=e==4;break;
         case TIMBRE:expected=e!=0;break;
-        case MOTION:case FEEL:expected=e>=1 && e<=3;break;
+        case MOTION:expected=e==1;break;               /* 1.22 b5: ENO's piano, glass, choir, sampled, bowed only */
+        case FEEL:expected=e>=1 && e<=3;break;
+        case LFO2:case ROUTE:expected=e==0;break;      /* 1.22 b5: in the MATRIX outside FRIPP */
         case NOTE_FX:case HEAD2:expected=e==1;break;
         case MATRIX:case MLFO:expected=e!=0;break;      /* 1.21: every engine but FRIPP */
         case PICK_ART:expected=e==0;break;
@@ -105,14 +107,27 @@ static void test_wifi(void){
   air_signal_live=1;app_audio(audio,256);assert(wifi_note>=0);
   air_signal_live=0;app_audio(audio,256);assert(wifi_note==-1);
   TonePatch t;ExtraPatch x;
-  knob[ROUTE][1]=-95;
+  /* 1.22 b5: outside FRIPP the two routes move into the MATRIX (Wi-Fi source) and keep working from there */
+  knob[ROUTE][1]=-95;knob[ROUTE][0]=RF_GATE;knob[ROUTE][2]=RF_SCALE_NOTE;
+  for(int i=0;i<MT_SLOTS;i++)mtx.slot[i]=(MatrixSlot){0,0,0,0};
+  capture_tone(&t);capture_extra(&x);for(int i=0;i<MT_SLOTS;i++)mtx.slot[i]=(MatrixSlot){0,0,0,0};
+  apply_tone(&t);apply_extra(&x);
+  assert(x.tag==EXTRA_TAG_B5 && !knob[ROUTE][1] && !knob[ROUTE][3]);
+  assert(mtx.slot[0].src==2 && mtx.slot[0].dst==MT_GATE && mtx.slot[0].amount==-59);
+  assert(mtx.slot[1].src==2 && mtx.slot[1].dst==MT_SCALE && mtx.slot[1].amount==63);
+  air_noise=0;air_signal_live=1;for(int b=0;b<3;b++)app_audio(audio,256);assert(wifi_note>=0);   /* negative: quiet air plays */
+  air_signal_live=0;app_audio(audio,256);assert(wifi_note==-1);
+  /* FRIPP keeps its two routes in the program */
+  switch_engine(0);knob[ROUTE][1]=-95;knob[ROUTE][3]=100;
   for(int i=0;i<2;i++){
     knob[ROUTE][0]=i?RF_GATE:RF_SCALE_NOTE;knob[ROUTE][2]=i?RF_SCALE_NOTE:RF_GATE;
     capture_tone(&t);capture_extra(&x);apply_tone(&t);apply_extra(&x);
+    assert(x.tag==EXTRA_TAG);
     assert(knob[ROUTE][0]==(i?RF_GATE:RF_SCALE_NOTE));
     assert(knob[ROUTE][2]==(i?RF_SCALE_NOTE:RF_GATE));
     assert(knob[ROUTE][1]==-95 && knob[ROUTE][3]==100);
   }
+  knob[ROUTE][1]=knob[ROUTE][3]=0;switch_engine(2);
 }
 static int out_peak(void){
   static int32_t audio[512];int peak=0;
@@ -156,7 +171,7 @@ static void test_matrix(void){
   static int32_t audio[512];
   for(int e=0;e<5;e++){
     switch_engine(e);knob[ARP][0]=0;knob[PLATE][0]=0;knob[MLFO][0]=7;knob[MLFO][3]=0;
-    mtx.slot[0]=(MatrixSlot){0,MT_LEVEL,7,0};
+    mtx.slot[0]=(MatrixSlot){0,MT_LEVEL,63,0};
     post(EV_NOTE,60,110);
     int lo=1<<30,hi=0;
     for(int b=0;b<120;b++){app_audio(audio,256);int pk=0;for(int i=0;i<512;i++)if(absolute(audio[i])>pk)pk=absolute(audio[i]);
@@ -191,8 +206,46 @@ static void test_touch(void){
   assert(lo*3<hi);                                                        /* the tremolo dips deep */
   knob[TOUCH][2]=0;knob[TOUCH][3]=4;switch_engine(0);
 }
+/* 1.22 b5: the pedal holds every ENO voice; Glide ALWAYS; pitch bend; six MATRIX slots kept; old LFO 2 / MOTION move */
+static void test_b5(void){
+  static int32_t audio[512];
+  switch_engine(1);knob[ARP][0]=0;knob[PLATE][0]=0;knob[ENV][3]=20;
+  for(int voice=0;voice<12;voice++){
+    if(voice==1)continue;knob[SOUND][0]=voice;
+    pedal_cc=pedal=1;post(EV_NOTE,60,100);for(int b=0;b<20;b++)app_audio(audio,256);post(EV_OFF,60,0);
+    for(int b=0;b<200;b++)app_audio(audio,256);                     /* ~1.2 s with the pedal down */
+    int held=0;for(int i=0;i<4;i++)if(strings[i].active && strings[i].note==60)held=1;
+    assert(held);
+    pedal_cc=pedal=0;for(int b=0;b<400;b++)app_audio(audio,256);
+    for(int i=0;i<4;i++)if(!(voice==0||voice==4))assert(!strings[i].active);   /* pads and glass end once the pedal lifts */
+    for(int i=0;i<4;i++)strings[i].active=0;
+  }
+  knob[SOUND][0]=3;knob[ART][0]=1;knob[ART][3]=1;knob[ART][1]=40;           /* CHOIR, mono, Glide ALWAYS */
+  post(EV_NOTE,60,100);for(int b=0;b<20;b++)app_audio(audio,256);post(EV_OFF,60,0);for(int b=0;b<5;b++)app_audio(audio,256);
+  post(EV_NOTE,67,100);app_audio(audio,256);
+  assert(strings[0].pitch<67*4096 && strings[0].pitch>60*4096);               /* gliding up from 60 */
+  post(EV_OFF,67,0);knob[ART][0]=0;knob[ART][3]=0;for(int b=0;b<300;b++)app_audio(audio,256);
+  knob[ART][2]=12;midi_input(0,0xE0,127,127);app_audio(audio,256);
+  assert(block_pitch_offset>=12*4096-8);                                       /* bend: a full octave up */
+  midi_input(0,0xE0,0,64);app_audio(audio,256);knob[ART][2]=2;
+  for(int i=0;i<MT_SLOTS;i++)mtx.slot[i]=(MatrixSlot){(signed char)(i&3),(signed char)(MT_BEND+i%4),(signed char)(10*i-25),0};
+  knob[MLFO][0]=13;knob[MLFO][1]=11;knob[MLFO][2]=5;knob[MLFO][3]=1;
+  ExtraPatch x;capture_extra(&x);for(int i=0;i<MT_SLOTS;i++)mtx.slot[i]=(MatrixSlot){0,0,0,0};knob[MLFO][0]=knob[MLFO][1]=0;apply_extra(&x);
+  for(int i=0;i<MT_SLOTS;i++)assert(mtx.slot[i].src==(i&3) && mtx.slot[i].dst==MT_BEND+i%4 && mtx.slot[i].amount==10*i-25);
+  assert(knob[MLFO][0]==13 && knob[MLFO][1]==11 && knob[MLFO][2]==5 && knob[MLFO][3]==1);
+  for(int i=0;i<MT_SLOTS;i++)mtx.slot[i]=(MatrixSlot){0,0,0,0};
+  /* an older RILEY program: LFO 2 to Pitch, MOTION tremolo, PHRASING vibrato mirror */
+  switch_engine(2);for(int i=0;i<MT_SLOTS;i++)mtx.slot[i]=(MatrixSlot){0,0,0,0};knob[LFO2][0]=20;knob[LFO2][1]=1;knob[LFO2][2]=RF_PITCH;knob[LFO2][3]=50;
+  knob[MOTION][0]=1;knob[MOTION][1]=6;knob[ART][2]=22;knob[ART][3]=5;mtx_legacy=1;
+  modernize_program();
+  assert(knob[ART][2]==2 && knob[ART][3]==0 && !knob[LFO2][3] && !knob[MOTION][1]);
+  assert(mtx.slot[0].src==0 && mtx.slot[0].dst==MT_BEND && mtx.slot[0].amount==31 && knob[MLFO][3]==1);
+  assert(mtx.slot[1].src==0 && mtx.slot[1].dst==MT_LEVEL && mtx.slot[1].amount==19);
+  for(int i=0;i<MT_SLOTS;i++)mtx.slot[i]=(MatrixSlot){0,0,0,0};
+  switch_engine(0);
+}
 int main(void){
-  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();test_touch();
+  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();test_touch();test_b5();
   puts("EXT. SIGNAL source, gain, paths and gate; encoder cycles, Wi-Fi gates, quantized pitches, ownership, presets and 90/95% load thresholds passed.");
   return 0;
 }

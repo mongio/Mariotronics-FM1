@@ -1,5 +1,15 @@
 # Mariotronics release notes
 
+## 1.22 beta 5 (FM-1_888, local hardware test)
+
+* **Pedal holds every ENO voice** (NOTE FX Pedal or CC 64): SAMPLED, glass, choir, bowed glass and the pads too, not only the piano. The other engines use HOME's hold.
+* **One place per modulation**, in every engine but FRIPP:
+  * **Vibrato** only on LFO. PHRASING no longer repeats it: K3 is **Bend** (MIDI pitch bend range, off to 12 semitones; pitch bend is new), K4 **Glide** (LEGATO slides only between joined notes, ALWAYS also from the last note).
+  * **Tremolo** only on TOUCH. MOTION stays where it is not a tremolo: body for the piano and SAMPLED, shimmer for glass and bowed glass, chorus for the choir; organs, pads, RILEY and RADIGUE no longer have it.
+  * **MATRIX takes in LFO 2 and ROUTING:** six slots, amounts -63..63, new targets Bend (±7 semitones), Arp density, Gate (plays the scale root; the Wi-Fi with radio traffic, an LFO above its middle) and Scale note; MATRIX LFO A from 0.005 to 20 Hz. The LFO button: LFO, MATRIX, MATRIX LFO, SOURCE.
+  * Earlier programs move theirs: LFO 2 and the two Wi-Fi routes into free MATRIX slots, MOTION's tremolo into a MATRIX Level slot, PHRASING to Bend 2 / LEGATO. No factory program loses a routing. FRIPP keeps LFO 2 and ROUTING and sounds as before.
+* **Editor, Samples:** Read from FM-1 now reads the recordings too (it gave "Cannot read properties of null"); **Save bank…** and **Load bank…** keep the whole bank (recordings, notes, layout, file names) in a .mtsamples file.
+
 ## 1.22 beta 4 (FM-1_887, local hardware test)
 
 * **SAMPLED replaces the FM Rhodes** (ENO, K1, where the Rhodes was): it plays the sample bank loaded from the editor (a Rhodes, for instance), while PIANO always keeps the firmware's own piano. With no bank loaded SAMPLED plays the firmware piano. Programs that used the Rhodes now play SAMPLED.
