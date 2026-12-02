@@ -63,6 +63,12 @@ function render(t) {
   t.w.enc(1, 1); tick(); t.w.midi(144, 36, 110); for (let i = 0; i < 520; i++) for (const x of tick()) h = Math.imul(h, 31) + x | 0;
   return h;
 }
+function renderSampled(t) {   // 1.22: the replaced recordings belong to the SAMPLED voice
+  let n = 0, h = 0; const tick = () => { t.w.step(Math.floor(n * 1000 / 44100)); n += 256; return new Int32Array(t.w.memory.buffer, t.w.audio(), 512); };
+  t.w.enc(1, 1); tick(); t.w.button(6, 1); tick(); t.w.button(6, 0); tick(); t.w.set_param(0, 4); tick();
+  t.w.midi(144, 36, 110); for (let i = 0; i < 520; i++) for (const x of tick()) h = Math.imul(h, 31) + x | 0;
+  return h;
+}
 (async () => {
   // Another firmware's samples: kept unless the player agrees to replace them.
   const foreign = new Uint8Array(4096).fill(255); foreign[901] = 24; foreign[0] = 7;
@@ -98,8 +104,10 @@ function render(t) {
   assert.equal(blocks, 250); assert.equal(off, HEADER);
   const piece = t.send(15, 2, [0]); const got = []; for (let i = 0; i < 64; i++) got.push(piece[8 + 2 * i] * 16 + piece[9 + 2 * i]);
   assert.deepEqual(got, Array.from(t.bank.subarray(128, 192)));
-  const replaced = render(await boot(t.bank));
-  assert.notEqual(replaced, factory); assert.notEqual(replaced, sustain);
+  assert.equal(render(await boot(t.bank)), factory);                          // PIANO keeps the firmware recordings
+  const sampledFactory = renderSampled(await boot());
+  const replaced = renderSampled(await boot(t.bank));
+  assert.notEqual(replaced, sampledFactory);                                   // SAMPLED plays the player's
 
   // Factory reset erases the bank.
   assert.equal(t.send(14)[7], 0); assert.equal(status(t).version, 0); assert(t.bank.every(b => b === 255));

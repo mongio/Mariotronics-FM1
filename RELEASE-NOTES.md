@@ -1,5 +1,15 @@
 # Mariotronics release notes
 
+## 1.22 beta 4 (FM-1_887, local hardware test)
+
+* **SAMPLED replaces the FM Rhodes** (ENO, K1, where the Rhodes was): it plays the sample bank loaded from the editor (a Rhodes, for instance), while PIANO always keeps the firmware's own piano. With no bank loaded SAMPLED plays the firmware piano. Programs that used the Rhodes now play SAMPLED.
+* **Editor, Samples:** each slot takes its sampled note from the file name (A2, C#3, Db4, 60…) and it can be changed; layout 6 notes × 2 velocities or 12 notes × 1 velocity.
+* **TOUCH, the second ENV page, in every engine** (press ENV again): Velocity → tone, Velocity → level, Tremolo and Tremolo rate (1–10 Hz). The tremolo has left the ENO voice pages; programs that used it get the same depth on TOUCH. FRIPP's sound is unchanged with TOUCH at its defaults.
+* **NOTE FX K4 is Pedal** (ENO): holds the notes like the sustain pedal, without a pedal.
+* **EQ removed** from the FX cycle (Compressor, Fuzz, Wah, Amp/Cab, Filter, Ensemble, Plate). The factory programs all had it flat.
+* **Phaser:** six stages instead of four (three notches), a sweep of about three octaves and more feedback; Mix 50 already gives the full effect.
+* **Lighter audio rendering:** the audio code no longer uses the hardware divider for constant divisions in the sample loop (the sine table, the plate, the piano strings and soundboard, tape, effects): 331 divisions became 98, replaced by a multiply and a shift that give exactly the same numbers. The sound is identical sample for sample; the gain is to be measured on the FM-1 (MIDI page, CPU).
+
 ## 1.22 beta 3 (FM-1_886, local hardware test)
 
 * **Less CPU per note:** the Rhodes skips its strike operators once they have died away (most of each note) and the bark operator when its index is zero; every ENO voice skips the tremolo sine when Tremolo is off.

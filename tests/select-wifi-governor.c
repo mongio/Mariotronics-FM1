@@ -29,7 +29,8 @@ static void test_navigation(void){
         case MATRIX:case MLFO:expected=e!=0;break;      /* 1.21: every engine but FRIPP */
         case PICK_ART:expected=e==0;break;
         case ARP:expected=e!=4;break;
-        case SOUND:expected=e!=4;break;               /* STOCKHAUSEN: EDIT opens TIMBRE and RING */
+        case SOUND:expected=e!=4;break;
+        case EQ:expected=0;break;                     /* 1.22: no EQ */               /* STOCKHAUSEN: EDIT opens TIMBRE and RING */
       }
       assert(seen[p]==expected);
     }
@@ -38,7 +39,7 @@ static void test_navigation(void){
     turn(1);assert(screen()==HOME);
     /* clockwise follows the buttons: bottom row HOME SAVE ARP, then top row FX SEL ENV LFO EDIT GLO */
     assert(cycle[0]==HOME && cycle[1]==PAGE_COUNT && cycle[2]==(e==4?COMP:ARP));
-    static const int firsts[]={COMP,ART,ENV,LFO,SOUND,CHARACTER};
+    static const int firsts[]={COMP,ART,ENV,TOUCH,LFO,SOUND,CHARACTER};
     int last=0;
     for(unsigned f=0;f<sizeof firsts/sizeof*firsts;f++){
       int at=-1;
@@ -166,8 +167,32 @@ static void test_matrix(void){
   }
   switch_engine(0);
 }
+/* 1.22 TOUCH: kept in a program, tremolo moves the level, Vel>Level spreads the dynamics; SAMPLED sounds */
+static int note_peak(int note,int vel){
+  static int32_t audio[512];int peak=0;
+  post(EV_NOTE,note,vel);for(int b=0;b<30;b++){app_audio(audio,256);for(int i=0;i<512;i++)if(absolute(audio[i])>peak)peak=absolute(audio[i]);}
+  post(EV_OFF,note,0);for(int b=0;b<300;b++)app_audio(audio,256);
+  return peak;
+}
+static void test_touch(void){
+  TonePatch tp;knob[TOUCH][0]=17;knob[TOUCH][1]=3;knob[TOUCH][2]=9;knob[TOUCH][3]=6;
+  capture_tone(&tp);knob[TOUCH][0]=knob[TOUCH][1]=knob[TOUCH][2]=knob[TOUCH][3]=0;apply_tone(&tp);
+  assert(knob[TOUCH][0]==17 && knob[TOUCH][1]==3 && knob[TOUCH][2]==9 && knob[TOUCH][3]==6);
+  apply_tone(&neutral_tone);assert(knob[TOUCH][0]==10 && knob[TOUCH][1]==10 && knob[TOUCH][2]==0 && knob[TOUCH][3]==4);
+  switch_engine(1);knob[SOUND][0]=4;knob[ARP][0]=0;knob[PLATE][0]=0;     /* SAMPLED: the factory bank plays the piano */
+  assert(voice_kind()==SAMPLED && note_peak(60,100)>1000);
+  knob[TOUCH][1]=10;int soft=note_peak(60,30),loud=note_peak(60,120);
+  knob[TOUCH][1]=20;int soft2=note_peak(60,30),loud2=note_peak(60,120);
+  assert(loud2*soft>loud*soft2);                                          /* wider dynamics */
+  knob[TOUCH][1]=10;knob[TOUCH][2]=16;knob[TOUCH][3]=8;
+  static int32_t audio[512];post(EV_NOTE,60,100);int lo=1<<30,hi=0;
+  for(int b=0;b<200;b++){app_audio(audio,256);int pk=0;for(int i=0;i<512;i++)if(absolute(audio[i])>pk)pk=absolute(audio[i]);if(b>20){if(pk<lo)lo=pk;if(pk>hi)hi=pk;}}
+  post(EV_OFF,60,0);for(int b=0;b<300;b++)app_audio(audio,256);
+  assert(lo*3<hi);                                                        /* the tremolo dips deep */
+  knob[TOUCH][2]=0;knob[TOUCH][3]=4;switch_engine(0);
+}
 int main(void){
-  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();
+  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();test_touch();
   puts("EXT. SIGNAL source, gain, paths and gate; encoder cycles, Wi-Fi gates, quantized pitches, ownership, presets and 90/95% load thresholds passed.");
   return 0;
 }

@@ -24,16 +24,16 @@ static inline __attribute__((always_inline)) void push(int id,int v) {
 static AUDIO_FAST int diffuse(int id,int v,int gain,int delay_q8) {
   int delay=delay_q8>>8, frac=delay_q8&255;
   int old=tap(id,delay);
-  if(frac) old+=(tap(id,delay+1)-old)*frac/256;
-  int out=old-v*gain/256;
-  push(id,v+out*gain/256);
+  if(frac) old+=DIVK((tap(id,delay+1)-old)*frac,256);
+  int out=old-DIVK(v*gain,256);
+  push(id,v+DIVK(out*gain,256));
   return out;
 }
 /* At the full line length the oldest sample is exactly at the write head. */
 static inline __attribute__((always_inline)) int diffuse_full(int id,int v,int gain){
   PlateLine *p=&lines[id];
-  int out=plate_memory[p->offset+p->head]-v*gain/256;
-  push(id,v+out*gain/256);
+  int out=plate_memory[p->offset+p->head]-DIVK(v*gain,256);
+  push(id,v+DIVK(out*gain,256));
   return out;
 }
 static AUDIO_FAST int delay_line(int id,int v) {
@@ -54,15 +54,15 @@ static AUDIO_FAST void plate_tick(int sample,int decay,int damp,int pre) {
   int previous=tank_end[1];
   for(int i=0;i<2;i++) {
     int j=4+i*4;
-    int v=sample+(i?tank_end[0]:previous)*decay/256;
+    int v=sample+DIVK((i?tank_end[0]:previous)*decay,256);
     int wobble=sinus(plate_phase+(i?0x40000000u:0u))*5;
     v=diffuse(j,v,-170,(lines[j].size-5)*256+wobble);
     v=delay_line(j+1,v);
-    tank_lp[i]+=(v-tank_lp[i])*damp/256;
-    v=diffuse_full(j+2,tank_lp[i]*decay/256,140);
+    tank_lp[i]+=DIVK((v-tank_lp[i])*damp,256);
+    v=diffuse_full(j+2,DIVK(tank_lp[i]*decay,256),140);
     tank_end[i]=delay_line(j+3,v);
   }
   prev_l=wet_l; prev_r=wet_r;
-  wet_l=(tap(5,198)+tap(5,2203)-tap(6,142)+tap(7,1478)-tap(9,1474)-tap(11,790))/3;
-  wet_r=(tap(9,261)+tap(9,2690)-tap(10,907)+tap(11,1981)-tap(5,1563)-tap(7,246))/3;
+  wet_l=DIVK(tap(5,198)+tap(5,2203)-tap(6,142)+tap(7,1478)-tap(9,1474)-tap(11,790),3);
+  wet_r=DIVK(tap(9,261)+tap(9,2690)-tap(10,907)+tap(11,1981)-tap(5,1563)-tap(7,246),3);
 }

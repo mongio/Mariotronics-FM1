@@ -15,6 +15,9 @@ typedef struct { unsigned offset; unsigned short blocks; unsigned char mode, spa
 static EnoSlot eno_slots[12] POOLMEM;
 static const uint8_t *eno_flash;
 static int eno_extended, eno_version;            /* version: 0 empty, 1 v1, 2 v2, 3 foreign */
+/* 1.22: each slot's root note (slot record byte 7, 0 = the factory root) and the layout (header byte 24):
+ * 0 = six notes x two velocities (slots 2n soft, 2n+1 hard), 1 = twelve notes x one velocity. SAMPLED reads them. */
+static unsigned char eno_root[12], eno_layout;
 /* 1.20: what the display shows while the editor sends samples, and how it ended */
 static unsigned eno_rx_active, eno_rx_done, eno_rx_total, eno_rx_last, eno_rx_result_at;
 static int eno_rx_result;                        /* 1 installed, -1 failed */
@@ -31,13 +34,23 @@ static int eno_blank(void){
     return 1;
 }
 /* Frames available in a slot. */
-static inline __attribute__((always_inline)) unsigned eno_frames(unsigned zone){
+static inline __attribute__((always_inline)) unsigned eno_frames(unsigned zone,int bank){
     const EnoSlot *d=&eno_slots[zone];
-    return d->mode==2?d->blocks*64u:PIANO_FRAMES+(d->mode==1?d->blocks*64u:0u);
+    if(d->mode==2)return bank?d->blocks*64u:PIANO_FRAMES;  /* PIANO keeps the firmware's recording */
+    return PIANO_FRAMES+(d->mode==1?d->blocks*64u:0u);
+}
+/* 1.22: the group (6x2: 0-5, 12x1: 0-11) whose root note is nearest to note */
+static int eno_group(int note){
+    int groups=eno_layout?12:6,best=0,dist=1000;
+    for(int g=0;g<groups;g++){
+        int d=note-eno_root[eno_layout?g:2*g];if(d<0)d=-d;
+        if(d<dist){dist=d;best=g;}
+    }
+    return best;
 }
 static void eno_open(void){
-    eno_extended=0;eno_version=0;
-    for(int z=0;z<12;z++){eno_slots[z].mode=0;eno_slots[z].blocks=0;eno_slots[z].offset=0;}
+    eno_extended=0;eno_version=0;eno_layout=0;
+    for(int z=0;z<12;z++){eno_slots[z].mode=0;eno_slots[z].blocks=0;eno_slots[z].offset=0;eno_root[z]=(unsigned char)(36+9*(z/2));}
 #ifdef GRANA_WEB
     web_ub_init();eno_flash=web_ubank;
 #elif !defined(DINGHY_HOST)
@@ -60,11 +73,15 @@ static void eno_open(void){
     EnoSlot read[12];
     for(int z=0;z<12;z++){
         const uint8_t *r=eno_flash+32+8*z;
-        read[z].offset=eno_u32(r);read[z].blocks=(unsigned short)(r[4]|r[5]<<8);read[z].mode=r[6];read[z].spare=0;
+        read[z].offset=eno_u32(r);read[z].blocks=(unsigned short)(r[4]|r[5]<<8);read[z].mode=r[6];read[z].spare=r[7];
         if(read[z].mode>2 || (read[z].mode && (!read[z].blocks || read[z].blocks>ENO_MAX_BLOCKS ||
            read[z].offset<ENO_HEADER || read[z].offset+ENO_BLOCK*read[z].blocks>length))){eno_version=3;return;}
     }
-    for(int z=0;z<12;z++){eno_slots[z]=read[z];if(read[z].mode)eno_extended=1;}
+    for(int z=0;z<12;z++){
+        eno_slots[z]=read[z];if(read[z].mode)eno_extended=1;
+        if(read[z].mode==2 && read[z].spare>=12 && read[z].spare<=108)eno_root[z]=read[z].spare;
+    }
+    eno_layout=eno_flash[24]==1;
     eno_version=2;
 }
 

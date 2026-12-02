@@ -6,25 +6,25 @@ typedef struct {
     int low[2];
 } PianoStrings;
 static PianoStrings piano_strings[4] POOLMEM;
-static int pedal;
+static int pedal, pedal_cc;               /* pedal: what sounds; pedal_cc: MIDI CC 64 (1.22: ENO's Pedal adds to it) */
 static AUDIO_FAST int piano_bridge(String *s,int hammer) {
     PianoStrings *p=&piano_strings[s-strings];
     int sum=0, loss=s->gate || pedal ? 15 : 410+180*knob[TIMBRE][2];
     for(int i=0;i<2;i++){
         int16_t *line=i?p->course:s->line;
-        unsigned lag=bound(s->delay+(i?s->delay/520:0)-128,256,2046*256);
+        unsigned lag=bound(s->delay+(i?DIVK(s->delay,520):0)-128,256,2046*256);
         unsigned pos=p->cursor-(lag>>8);
         int a=line[pos&2047], b=line[(pos-1)&2047];
         int wave=a+((b-a)*(int)(lag&255)>>8);
-        int reflected=(wave*3+p->low[i])/4;
+        int reflected=DIVK((wave*3+p->low[i]),4);
         p->low[i]=wave;
-        int coupled=(p->low[1-i]-reflected)/96;
-        int excitation=p->age<768 ? hammer*(768-(int)p->age)/1536 : 0;
-        line[p->cursor&2047]=bound(reflected*(32768-loss)/32768+coupled+excitation,-30000,30000);
+        int coupled=DIVK(p->low[1-i]-reflected,96);
+        int excitation=p->age<768 ? DIVK(hammer*(768-(int)p->age),1536) : 0;
+        line[p->cursor&2047]=bound(DIVK(reflected*(32768-loss),32768)+coupled+excitation,-30000,30000);
         sum+=wave;
     }
     p->cursor++;if(p->age<768)p->age++;
-    return sum/4;
+    return DIVK(sum,4);
 }
 /* A common bridge excites short, lossy soundboard modes. With the sustain
  * pedal down, the extended feedback also models the open string bed. */
@@ -39,8 +39,8 @@ static AUDIO_FAST int board_tick(int excitation,int resonance){
     int wet=0;
     for(int i=0;i<3;i++){
         unsigned tap=(index-periods[i])&511;
-        int y=(board[i][tap]*3+board[i][(tap-1)&511])/4;
-        board[i][index&511]=bound(excitation/9+y*(209+2*resonance+12*pedal)/256,-20000,20000);
+        int y=DIVK((board[i][tap]*3+board[i][(tap-1)&511]),4);
+        board[i][index&511]=bound(DIVK(excitation,9)+DIVK(y*(209+2*resonance+12*pedal),256),-20000,20000);
         wet+=y;
     }
     /* Unstruck open courses respond selectively to matching harmonics. */
@@ -54,13 +54,13 @@ static AUDIO_FAST int board_tick(int excitation,int resonance){
       if(!pedal)open_tail--;
       for(int i=0;i<4;i++){
         unsigned tap=(index-open_period[i])&511;
-        int ring=(3*open_strings[i][tap]+open_strings[i][(tap-1)&511])/4;
-        open_strings[i][index&511]=pedal?bound(excitation/30+ring*253/256,-14000,14000):ring*3/4;
-        wet+=ring/2;
+        int ring=DIVK((3*open_strings[i][tap]+open_strings[i][(tap-1)&511]),4);
+        open_strings[i][index&511]=pedal?bound(DIVK(excitation,30)+DIVK(ring*253,256),-14000,14000):DIVK(ring*3,4);
+        wet+=DIVK(ring,2);
       }
     }
     index++;
-    return wet*(resonance+1)/24;
+    return DIVK(wet*(resonance+1),24);
 }
 /* 1.20: three dark pads for ambient. TIMBRE a b c d (0-8), slow by design.
  *   ABYSS     a sub-octave under two detuned saws, behind a low-pass that breathes.
@@ -70,14 +70,14 @@ static AUDIO_FAST int board_tick(int excitation,int resonance){
  *   UMBRA     odd harmonics an octave down (a hollow, clarinet-like shadow) with
  *             a slow breath and a low rumble. Hollow, Tone, Breath, Rumble. */
 static inline __attribute__((always_inline)) int saw4(unsigned ph){
-    return sinus(ph)+sinus(ph*2u)/2+sinus(ph*3u)/3+sinus(ph*4u)/4;     /* +-210 */
+    return sinus(ph)+DIVK(sinus(ph*2u),2)+DIVK(sinus(ph*3u),3)+DIVK(sinus(ph*4u),4);     /* +-210 */
 }
 static AUDIO_FAST int dark_pad_tick(String *s,int a,int b,int c,int d){
     s->phase+=s->increment;
     s->motion_phase+=1100u+(unsigned)c*1900u;     /* 0.01-0.2 Hz */
     int lfo=sinus(s->motion_phase);
     int wave,cut;
-    int noise=rnd()/256;
+    int noise=DIVK(rnd(),256);
     if(s->kind==ABYSS){
         s->sample_wave+=s->increment+s->increment/700+(unsigned)(lfo*c*9);
         s->bell_phase+=s->increment>>1;
@@ -92,16 +92,16 @@ static AUDIO_FAST int dark_pad_tick(String *s,int a,int b,int c,int d){
         cut=bound(12+b*9,4,100);
     }else{
         unsigned ph=s->phase>>1;                   /* an octave down */
-        int hollow=sinus(ph)*24+sinus(ph*3u)*(8+a)/3+sinus(ph*5u)*(a+2)/5+sinus(ph*7u)*a/9;
+        int hollow=sinus(ph)*24+DIVK(sinus(ph*3u)*(8+a),3)+DIVK(sinus(ph*5u)*(a+2),5)+DIVK(sinus(ph*7u)*a,9);
         s->sample_pos+=1400u+(unsigned)c*2300u;    /* the breath */
         int breath=96+sinus(s->sample_pos)*(c+1)/10;
         s->neck+=(noise*48-s->neck)/(64+16*(8-d));
-        wave=hollow*breath/128+s->neck*d/3;
+        wave=DIVK(hollow*breath,128)+DIVK(s->neck*d,3);
         cut=bound(8+b*8+sinus(s->sample_pos)*c/60,3,90);
     }
     /* two one-pole low-passes, 12 dB per octave: the darkness */
-    s->hammer_filter+=(wave-s->hammer_filter)*cut/128;
-    s->damper+=(s->hammer_filter-s->damper)*cut/128;
+    s->hammer_filter+=DIVK((wave-s->hammer_filter)*cut,128);
+    s->damper+=DIVK((s->hammer_filter-s->damper)*cut,128);
     int swell_time=s->kind==ABYSS?1+d:s->kind==NOCTURNE?2:3;   /* ABYSS Swell: 0.4-3.5 s */
     s->bloom=bound(s->bloom+1,0,0x7fffffff);
     int swell=bound(s->bloom/(70*swell_time),0,256);
@@ -116,21 +116,21 @@ static AUDIO_FAST int pad_tick(String *s){
     unsigned detune=s->kind==EVENING?(a+1)*16000u:35000u;
     s->sample_wave+=s->increment+detune+sinus(s->motion_phase)*c*36;
     int main=sinus(s->phase), twin=sinus(s->sample_wave), wave;
-    int air=rnd()/256;
+    int air=DIVK(rnd(),256);
     if(s->kind==EVENING){
         int harmonic=s->increment<0x14000000u?sinus(s->sample_wave*3u):0;
         wave=main*22+twin*(11+d)+harmonic*b;
     }else if(s->kind==DUSK){
         unsigned formant=2+(unsigned)a/2;
-        int drift=sinus(s->motion_phase)*c/16;
+        int drift=DIVK(sinus(s->motion_phase)*c,16);
         int vowel=s->increment<0x40000000u/(formant+1)?
-            (sinus(s->phase*formant)*(128+drift)+sinus(s->phase*(formant+1))*(128-drift))/128:0;
-        wave=main*22+twin*9+vowel*(2+b)+air*d/2;
+            DIVK(sinus(s->phase*formant)*(128+drift)+sinus(s->phase*(formant+1))*(128-drift),128):0;
+        wave=main*22+twin*9+vowel*(2+b)+DIVK(air*d,2);
     }else{
         s->neck+=(air*32-s->neck)/(12-b);
         s->bloom=bound(s->bloom+1,0,65536);
         int swell=bound(s->bloom/(8+16*c),0,256);
-        wave=(main*(12-b/2)+twin*(14-a)+s->neck*a/10)*swell/256;
+        wave=DIVK((main*(12-DIVK(b,2))+twin*(14-a)+s->neck*a/10)*swell,256);
     }
-    return wave*s->strength/4096;
+    return DIVK(wave*s->strength,4096);
 }

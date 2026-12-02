@@ -5,7 +5,7 @@ typedef struct { int b0,b1,b2,a1,a2,x1,x2,y1,y2; } ToneSection;
 typedef struct { int low, mid, frequency, high, mode, cutoff, resonance, mix; } ToneControls;
 
 static ToneControls tone_controls(void) {
-  return (ToneControls){knob[EQ][0],knob[EQ][1],knob[EQ][2],knob[EQ][3],
+  return (ToneControls){12,12,4,12,                    /* 1.22: no EQ, the filter alone */
                         knob[FILTER][0]%3,knob[FILTER][1],knob[FILTER][2],knob[FILTER][3]};   /* 1.20: Type 3-5 = POST */
 }
 static ToneCoefficients tone_coeff(ToneControls t,int i) {
@@ -58,7 +58,7 @@ static AUDIO_FAST int tone_process(int x,int mix) {
                 -(int64_t)s->a1*s->y1-(int64_t)s->a2*s->y2;
     int y=bound((int)((sum+8388608)>>24),-524288,524287);
     s->x2=s->x1;s->x1=x;s->y2=s->y1;s->y1=y;
-    x=i==3?x+(y-x)*mix/100:y;
+    x=i==3?x+DIVK((y-x)*mix,100):y;
   }
   return bound(x,-32768,32767);
 }

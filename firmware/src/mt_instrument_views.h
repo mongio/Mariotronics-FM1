@@ -325,7 +325,7 @@ static void instrument_diagram(void){
     }
   }else if(kind==HARMONIUM || kind==REED){
     for(int i=0;i<12;i++){int x=24+i*(9+a)+sinus(fm1_ms*600000u)*(strings[0].active?2:0)*i/1536;cv_line(x,92,x+4,46-b,silver);cv_line(x+4,46-b,x+8,92,gold);}
-  }else if(kind==PIANO || kind==BRIGHT || kind==RHODES){
+  }else if(kind==PIANO || kind==BRIGHT || kind==SAMPLED){
     for(int i=0;i<7;i++){int x=30+i*27;cv_line(x,94,x+15,52-a,silver);dot_at(x+15,49-a,4+b/3,gold);cv_line(x,38,x+20,38+i,metal);}
   }else{
     int last=78;
@@ -379,4 +379,24 @@ static void air_display(void){
     if(fm1_ms-s->last>3000)lettering(190,126,"LOST",silver,0);
     else {status[0]='-';number(status+1,-s->dbm);lettering(190,126,status,gold,0);}
   }else lettering(120,126,air_frozen?"FROZEN":"SCANNING",silver,0);
+}
+/* 1.22 TOUCH: how velocity shapes tone and level (left), the tremolo (right) */
+static void touch_view(void){
+  int vt=knob[TOUCH][0],vl=knob[TOUCH][1],depth=knob[TOUCH][2],rate=knob[TOUCH][3];
+  lettering(120,4,"TOUCH  /  EVERY ENGINE",silver,0);
+  cv_rect(14,30,96,86,RGB(18,24,22));cv_rect(130,30,96,86,RGB(18,24,22));
+  for(int x=0;x<95;x++){                         /* velocity 1-127 across: level (gold), tone (silver) */
+    int vel=1+x*126/94;
+    int g=bound(256+(vl-10)*(vel-100)*256/1270,32,512);
+    int lvl=bound(vel*g/256,0,140), tone=bound(16+vel*vt/20,16,140);
+    cv_rect(15+x,114-lvl*80/140,1,2,gold);cv_rect(15+x,114-tone*80/140,1,1,silver);
+  }
+  lettering(62,120,"VELOCITY",metal,0);
+  static const unsigned char hz[]={1,2,3,4,5,6,7,8,10};
+  for(int x=0;x<95;x++){
+    unsigned ph=(unsigned)(x*hz[bound(rate,0,8)])*45210000u+fm1_ms*400000u*hz[bound(rate,0,8)];
+    int g=256-depth*(127+sinus(ph))/16;
+    cv_rect(131+x,114-g*80/256,1,2,depth?gold:metal);
+  }
+  lettering(178,120,depth?"TREMOLO":"TREMOLO OFF",metal,0);
 }

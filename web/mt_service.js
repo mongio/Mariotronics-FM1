@@ -1,4 +1,4 @@
-const targetIdentity='FM-1_886';
+const targetIdentity='FM-1_887';
 const isFm1=id=>id.model==='FM-1'||id.model==='ota-FM-1';
 let servicing=false;
 async function service(status,action){
@@ -24,7 +24,7 @@ $('install').onclick=()=>service('installNote',async msg=>{
   const {dev,up}=await usbDevice();
   const loader=dev.id.model==='ota-FM-1';
   const identity=dev.name+' · '+dev.id.text;
-  msg.textContent=identity+' → Mariotronics 1.22 beta 3 · '+targetIdentity;
+  msg.textContent=identity+' → Mariotronics 1.22 beta 4 · '+targetIdentity;
   const leave=e=>{e.preventDefault();e.returnValue='';};
   let lock,paused=false;
   try{
@@ -65,7 +65,7 @@ async function presetConnection(){
     },commit(){localStorage.setItem('mt.programBank.v1',btoa(String.fromCharCode(...store)));}};
   }
   const {dev}=await usbDevice();
-  if(dev.id.text!==targetIdentity && dev.id.text!=="FM-1_885" && dev.id.text!=="FM-1_884" && dev.id.text!=="FM-1_883" && dev.id.text!=="FM-1_882" && dev.id.text!=="FM-1_881" && dev.id.text!=="FM-1_880" && dev.id.text!=="FM-1_879" && dev.id.text!=="FM-1_878" && dev.id.text!=="FM-1_877" && dev.id.text!=="FM-1_876" && dev.id.text!=="FM-1_875" && dev.id.text!=="FM-1_874" && dev.id.text!=="FM-1_873" && dev.id.text!=="FM-1_872" && dev.id.text!=="FM-1_871" && dev.id.text!=="FM-1_870" && dev.id.text!=="FM-1_869" && dev.id.text!=="FM-1_868" && dev.id.text!=="FM-1_857" && dev.id.text!=="FM-1_856" && dev.id.text!=="FM-1_855" && dev.id.text!=="FM-1_854"){dev.link.close();throw Error('USB preset transfer requires a running Mariotronics 1.4 through 1.7, 1.18, 1.19, 1.20 or 1.21.');}
+  if(dev.id.text!==targetIdentity && dev.id.text!=="FM-1_886" && dev.id.text!=="FM-1_885" && dev.id.text!=="FM-1_884" && dev.id.text!=="FM-1_883" && dev.id.text!=="FM-1_882" && dev.id.text!=="FM-1_881" && dev.id.text!=="FM-1_880" && dev.id.text!=="FM-1_879" && dev.id.text!=="FM-1_878" && dev.id.text!=="FM-1_877" && dev.id.text!=="FM-1_876" && dev.id.text!=="FM-1_875" && dev.id.text!=="FM-1_874" && dev.id.text!=="FM-1_873" && dev.id.text!=="FM-1_872" && dev.id.text!=="FM-1_871" && dev.id.text!=="FM-1_870" && dev.id.text!=="FM-1_869" && dev.id.text!=="FM-1_868" && dev.id.text!=="FM-1_857" && dev.id.text!=="FM-1_856" && dev.id.text!=="FM-1_855" && dev.id.text!=="FM-1_854"){dev.link.close();throw Error('USB preset transfer requires a running Mariotronics 1.4 through 1.7, 1.18, 1.19, 1.20 or 1.21.');}
   return {name:dev.id.text,close:()=>dev.link.close(),commit(){},async request(frame){
     dev.link.drain();
     if(!dev.link.send([0xf0,...frame,0xf7]))throw Error('FM-1 disconnected.');
@@ -149,22 +149,56 @@ function imaEncode(pcm){            // the same 64-frame blocks as tools/piano.p
   return out;
 }
 const pianoSlots=Array.from({length:12},()=>({mode:1,data:null,name:''}));   // 0 factory, 1 sustain, 2 your file, 3 kept on the FM-1
+/* 1.22: each recording's own note (MIDI, kept in the bank) and the layout: 0 six notes x soft/hard, 1 twelve notes x one velocity */
+let pianoLayout=0;const pianoRoot=Array.from({length:12},(_,z)=>36+9*(z>>1));
+const factoryRoot=z=>36+9*(z>>1);
+const noteNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const noteName=m=>noteNames[m%12]+(Math.floor(m/12)-1);
+function noteFromName(name){            // "A2", "c#3", "Db4", "F♯1", or a MIDI number 21-108 ("060", "rhodes_64")
+  const base=name.replace(/\.[^.]*$/,'');
+  const m=base.match(/(?:^|[^A-Za-z])([A-Ga-g])([#♯b]?)(-?\d)(?![0-9])/);
+  if(m){const pc={c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1].toLowerCase()]+(m[2]==='#'||m[2]==='♯'?1:m[2]==='b'?-1:0);return Math.max(12,Math.min(108,(+m[3]+1)*12+pc));}
+  const n=base.match(/(?:^|\D)(\d{2,3})(?!\d)/);if(n&&+n[1]>=21&&+n[1]<=108)return +n[1];
+  return null;
+}
+const ownsRoot=z=>pianoSlots[z].mode>=2;
 let pianoKept=null;                 // the FM-1's current bank, when read: needed to keep its own files
 function slotBlocks(z){const s=pianoSlots[z];return s.mode===1?tailBlocks:s.mode>=2?s.data.length/BLOCK:0;}
 function pianoBytes(){let n=HEADER;for(let z=0;z<12;z++)n+=slotBlocks(z)*BLOCK;return n;}
 function seconds(z){const s=pianoSlots[z];return s.mode===0?headFrames/16000:s.mode===1?(headFrames+tailBlocks*64)/16000:s.data.length/BLOCK*64/16000;}
+function rootPicker(z,partner){         // the recording's note: from the file name, editable; factory recordings keep theirs
+  const sel=document.createElement('select');sel.setAttribute('aria-label','Sampled note');
+  for(let m=21;m<=108;m++){const o=document.createElement('option');o.value=m;o.textContent=noteName(m);sel.append(o);}
+  const own=ownsRoot(z)||(partner!==undefined&&ownsRoot(partner));
+  sel.value=String(own?pianoRoot[z]:factoryRoot(z));sel.disabled=!own;
+  sel.title=own?'The note this recording plays':'Factory recordings keep their note';
+  sel.onchange=()=>{pianoRoot[z]=+sel.value;if(partner!==undefined)pianoRoot[partner]=+sel.value;};
+  return sel;
+}
 function drawPianoSlots(){
   const t=$('pianoSlots');if(!t)return;
-  t.innerHTML='<tr><th>Note</th><th>Soft</th><th>Hard</th></tr>';
-  pianoNotes.forEach((note,r)=>{
+  const lay=$('pianoLayout');if(lay)lay.value=String(pianoLayout);
+  t.innerHTML=pianoLayout?'<tr><th>Slot</th><th>Recording</th><th>Note</th></tr>':'<tr><th>Note</th><th>Soft</th><th>Hard</th></tr>';
+  if(pianoLayout){                      // twelve notes, one velocity each
+    for(let z=0;z<12;z++){
+      const s=pianoSlots[z],tr=document.createElement('tr'),td=document.createElement('td'),sel=document.createElement('select');
+      tr.innerHTML=`<td><b>${z+1}</b></td>`;
+      [['0','Factory'],['1','Sustain'],['2','Your file…']].concat(s.mode===3?[['3','Kept on the FM-1']]:[]).forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;sel.append(o);});
+      sel.value=String(s.mode===2&&!s.data?1:s.mode);
+      sel.onchange=()=>{const v=+sel.value;if(v===2){pickPianoFile(z);sel.value=String(s.mode);return;}s.mode=v;if(v<2){s.data=null;s.name='';pianoRoot[z]=factoryRoot(z);}drawPianoSlots();};
+      td.append(sel);const info=document.createElement('small');info.textContent=' '+seconds(z).toFixed(1)+' s'+(s.name?' · '+s.name:'');td.append(document.createElement('br'),info);
+      const tn=document.createElement('td');tn.append(rootPicker(z));tr.append(td,tn);t.append(tr);
+    }
+  }else pianoNotes.forEach((note,r)=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td><b>${note}</b><br><small>record at ${pianoHz[r]} Hz</small></td>`;
+    const head=document.createElement('td');head.innerHTML=`<b>${note}</b><br><small>record at ${pianoHz[r]} Hz</small><br>`;
+    head.append(rootPicker(2*r,2*r+1));tr.append(head);
     for(let layer=0;layer<2;layer++){
       const z=2*r+layer,s=pianoSlots[z],td=document.createElement('td'),sel=document.createElement('select');
       sel.setAttribute('aria-label',`${note} ${layer?'hard':'soft'}`);
       [['0','Factory'],['1','Sustain'],['2','Your file…']].concat(s.mode===3?[['3','Kept on the FM-1']]:[]).forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;sel.append(o);});
       sel.value=String(s.mode===2&&!s.data?1:s.mode);
-      sel.onchange=()=>{const v=+sel.value;if(v===2){pickPianoFile(z);sel.value=String(s.mode);return;}s.mode=v;if(v<2){s.data=null;s.name='';}drawPianoSlots();};
+      sel.onchange=()=>{const v=+sel.value;if(v===2){pickPianoFile(z);sel.value=String(s.mode);return;}s.mode=v;if(v<2){s.data=null;s.name='';if(!ownsRoot(z^1))pianoRoot[z]=pianoRoot[z^1]=factoryRoot(z);}drawPianoSlots();};
       td.append(sel);
       const info=document.createElement('small');info.textContent=' '+seconds(z).toFixed(1)+' s'+(s.name?' · '+s.name:'');td.append(document.createElement('br'),info);
       tr.append(td);
@@ -193,12 +227,15 @@ function pickPianoFile(z){
     const others=pianoBytes()-slotBlocks(z)*BLOCK,room=Math.floor((BANK_MAX-others)/BLOCK);
     const blocks=Math.min(MAX_BLOCKS,room,Math.ceil((y.length-onset)/64));
     if(blocks<64)throw Error('Not enough sample memory left. Set another slot to Factory or Sustain.');
-    const gain=(z%2?19500:13500)/peak,pcm=new Int16Array(blocks*64);
+    const gain=(pianoLayout?16500:z%2?19500:13500)/peak,pcm=new Int16Array(blocks*64);
     for(let i=0;i<pcm.length;i++){const v=y[onset+i]||0;pcm[i]=Math.max(-32767,Math.min(32767,Math.round(v*gain)));}
     for(let i=0;i<64*8&&i<pcm.length;i++)pcm[pcm.length-1-i]=Math.round(pcm[pcm.length-1-i]*i/(64*8));   // a short fade at the end
     pianoSlots[z]={mode:2,data:imaEncode(pcm),name:file.name};
+    const guess=noteFromName(file.name);
+    if(guess!==null){pianoRoot[z]=guess;if(!pianoLayout)pianoRoot[z^1]=guess;}
     drawPianoSlots();
-    msg.textContent=`${file.name}: ${(blocks*64/16000).toFixed(1)} s for ${pianoNotes[z>>1]} ${z%2?'hard':'soft'}`+(blocks*64<y.length-onset?' (shortened to fit)':'')+'. Write to FM-1 to install.';
+    msg.textContent=`${file.name}: ${(blocks*64/16000).toFixed(1)} s`+(pianoLayout?` in slot ${z+1}`:` for ${pianoNotes[z>>1]} ${z%2?'hard':'soft'}`)+
+      (guess!==null?`, note ${noteName(guess)} from the file name`:', note not found in the file name: set it in the Note menu')+(blocks*64<y.length-onset?' (shortened to fit)':'')+'. Write to FM-1 to install.';
   });
   input.click();
 }
@@ -211,17 +248,17 @@ function pianoImage(){
     if(blocks){
       if(s.mode===1)img.set(tail.subarray(16+BLOCK*z*tailBlocks,16+BLOCK*(z+1)*tailBlocks),at);else img.set(s.data,at);
       img[r]=at&255;img[r+1]=(at>>8)&255;img[r+2]=(at>>16)&255;img[r+3]=at>>>24;
-      img[r+4]=blocks&255;img[r+5]=blocks>>8;img[r+6]=mode;at+=blocks*BLOCK;
+      img[r+4]=blocks&255;img[r+5]=blocks>>8;img[r+6]=mode;img[r+7]=mode===2?pianoRoot[z]:0;at+=blocks*BLOCK;
     }
   }
   let hash=2166136261;for(let i=HEADER;i<size;i++)hash=Math.imul(hash^img[i],16777619)>>>0;
   const put32=(o,v)=>{img[o]=v&255;img[o+1]=(v>>8)&255;img[o+2]=(v>>16)&255;img[o+3]=v>>>24;};
-  put32(16,size);put32(20,hash);
+  put32(16,size);put32(20,hash);img[24]=pianoLayout;   // 1.22: the layout (not hashed, like the slot notes)
   return img;
 }
 async function pianoLink(){
   const {dev}=await usbDevice();
-  if(dev.id.text!==targetIdentity){dev.link.close();throw Error('Install Mariotronics 1.22 beta 3 on the FM-1 first (Identify and install).');}
+  if(dev.id.text!==targetIdentity){dev.link.close();throw Error('Install Mariotronics 1.22 beta 4 on the FM-1 first (Identify and install).');}
   const request=async(op,lo,data=[],wait=8000)=>{
     dev.link.drain();
     if(!dev.link.send([240,...presetPrefix,op,lo,...data,247]))throw Error('FM-1 disconnected.');
@@ -240,14 +277,20 @@ $('pianoRead').onclick=()=>service('pianoStatus',async msg=>{
   try{
     const p=await request(13,0),version=p[8],modes=Array.from(p.slice(9,21));
     if(version===3){msg.textContent='The sample memory holds another firmware’s samples (GRANA or VIRGO). ENO plays its factory recordings. Writing piano samples would erase them.';return;}
-    modes.forEach((m,z)=>{pianoSlots[z]=m===2?{mode:3,data:null,name:'on the FM-1'}:{mode:m,data:null,name:''};});
-    pianoKept=modes.some(m=>m===2)?true:null;
+    modes.forEach((m,z)=>{pianoSlots[z]=m===2?{mode:3,data:null,name:'on the FM-1'}:{mode:m,data:null,name:''};pianoRoot[z]=factoryRoot(z);});
+    pianoKept=modes.some(m=>m===2)?true:null;pianoLayout=0;
+    if(version===2){                    // 1.22: the notes and the layout from the bank's header
+      const head=[];for(let page=0;page<2;page++){const q=await request(15,page,[0]);for(let i=0;i<64;i++)head.push(q[8+2*i]<<4|q[9+2*i]);}
+      pianoLayout=head[24]===1?1:0;
+      for(let z=0;z<12;z++){const n=head[32+8*z+7];if(modes[z]===2&&n>=12&&n<=108)pianoRoot[z]=n;}
+    }
     drawPianoSlots();
     msg.textContent='Read from the FM-1: '+bankNames[version]+'.';
   }finally{dev.link.close();}
 });
-$('pianoSustain').onclick=()=>{pianoSlots.forEach((s,z)=>{pianoSlots[z]={mode:1,data:null,name:''};});drawPianoSlots();};
-$('pianoFactory').onclick=()=>{pianoSlots.forEach((s,z)=>{pianoSlots[z]={mode:0,data:null,name:''};});drawPianoSlots();};
+$('pianoSustain').onclick=()=>{pianoLayout=0;pianoSlots.forEach((s,z)=>{pianoSlots[z]={mode:1,data:null,name:''};pianoRoot[z]=factoryRoot(z);});drawPianoSlots();};
+$('pianoFactory').onclick=()=>{pianoLayout=0;pianoSlots.forEach((s,z)=>{pianoSlots[z]={mode:0,data:null,name:''};pianoRoot[z]=factoryRoot(z);});drawPianoSlots();};
+if($('pianoLayout'))$('pianoLayout').onchange=()=>{pianoLayout=+$('pianoLayout').value;drawPianoSlots();};
 $('pianoWrite').onclick=()=>service('pianoStatus',async msg=>{
   const {dev,request}=await pianoLink();
   try{

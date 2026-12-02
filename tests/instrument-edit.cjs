@@ -23,7 +23,7 @@ async function boot(file, bank) {
     a.press(6); a.values([2]);
     a.press(6); a.values([7,1]);
     a.press(6); a.values([2,6]);
-    if (alg === 1) { a.press(6); a.values([1,13,73,23]); }
+    if (alg === 1) { a.press(6); a.values([1,13,73,1]); }
     a.press(10); a.values([4,7,67,28]);
     a.press(9); a.press(9);
     const b = await boot(file, a.store);
@@ -32,7 +32,7 @@ async function boot(file, bank) {
     b.press(6); assert.equal(b.w.param(0), 2);
     b.press(6); assert.deepEqual(b.params().slice(0,2), [7,1]);
     b.press(6); assert.deepEqual(b.params().slice(0,2), [2,6]);
-    if (alg === 1) { b.press(6); assert.deepEqual(b.params(), [1,13,73,23]); }
+    if (alg === 1) { b.press(6); assert.deepEqual(b.params(), [1,13,73,1]); }
   }
   for(const voice of [0,6,7,8]){
     const a=await boot(file);a.engine(1);a.press(6);a.values([voice]);a.press(6);

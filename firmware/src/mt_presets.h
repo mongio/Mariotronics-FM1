@@ -88,6 +88,8 @@ static TonePatch tone_bank[PROGRAM_COUNT],tone_working[5];
    Legacy records have zero in those bits and recall with Wi-Fi off. */
 static const unsigned char tone_bits[]={5,5,4,5,2,7,7,7};
 static void capture_tone(TonePatch *t) {
+  /* 1.22: the EQ is gone; its bytes keep TOUCH (as offsets that read the old neutral EQ as TOUCH's defaults) */
+  knob[EQ][0]=2+knob[TOUCH][0];knob[EQ][1]=2+knob[TOUCH][1];knob[EQ][2]=knob[TOUCH][3];knob[EQ][3]=12+knob[TOUCH][2];
   int amount=knob[ROUTE][1];
   unsigned packed=(absolute(amount)*2-(amount<0));
   packed=(packed<<2)|(knob[ROUTE][0]&3); /* full target lives in ExtraPatch */
@@ -115,6 +117,8 @@ static void apply_tone(const TonePatch *t) {
   knob[ROUTE][0]=(packed>>11)&3;
   knob[FILTER][0]=bound(knob[FILTER][0],0,2)+3*((packed>>21)&1);
   int z=bound((packed>>13)&255,0,200);knob[ROUTE][1]=(z&1)?-(z+1)/2:z/2;
+  knob[TOUCH][0]=bound(knob[EQ][0]-2,0,20);knob[TOUCH][1]=bound(knob[EQ][1]-2,0,20);
+  knob[TOUCH][3]=bound(knob[EQ][2],0,8);knob[TOUCH][2]=bound(knob[EQ][3]-12,0,16);   /* 1.22: TOUCH from the old EQ bytes */
   wifi_reset=1;air_signal_live=0;rf_amount=rf_amount2=rf_source=0;
 }
 /* Lab 8 controls stored in ExtraPatch.more (zero = default). */
@@ -326,6 +330,8 @@ static void recall_program(int slot) {
     knob[PLATE][0]=s[3]; knob[PLATE][1]=s[4]; knob[OFF_TAPE][0]=s[5];
     knob[ART][1]=s[6]; knob[LFO][1]=s[7];knob[ART][2]=40;knob[ART][3]=9;
   }
+  /* 1.22: ENO's old per-voice Tremolo (NOTE FX K4) becomes TOUCH's; that control is now the Pedal (0/1) */
+  if(knob[NOTE_FX][3]>1){knob[TOUCH][2]=bound(knob[NOTE_FX][3]*8/100,1,16);knob[TOUCH][3]=4;knob[NOTE_FX][3]=0;}
 #if !defined(GRANA_WEB) && !defined(DINGHY_HOST)
   irq_restore(flags);
 #endif
@@ -334,7 +340,7 @@ static void recall_program(int slot) {
   if(page==FEEL && !engine)page=ARP;
   if((page==PICK_ART || page==ARP || page==MOTION || page==FEEL) && engine==4)page=TIMBRE;
   if(page==PICK_ART && engine!=0)page=ARP;
-  if((page==MATRIX || page==MLFO) && knob[SOUND][2]!=3)page=LFO2;
+  if((page==MATRIX || page==MLFO) && !knob[SOUND][2])page=LFO2;
   if((page==NOTE_FX || page==HEAD2) && knob[SOUND][2]!=1)page=SOUND;
   if((page==TIMBRE || page==MOTION) && !knob[SOUND][2])page=SOUND;
   global_offtape();
