@@ -11,7 +11,7 @@ EDIT opens Instrument. LFO adjusts rate, depth, wait and rise. Press LFO again o
 On Linux x86-64, use the JieLi toolchain and AC79 SDK for the firmware, and clang with wasm-ld for the emulator. Set JIELI_TOOLCHAIN and AC79_SDK before building.
 
 ```sh
-./build.sh --release 1.21
+./build.sh --release 1.22
 clang --target=wasm32 -O2 -ffreestanding -nostdlib -fno-builtin -DGRANA_WEB -Ifirmware/src -Ifirmware/gen -Wl,--no-entry -Wl,--export-memory -Wl,-z,stack-size=262144 -Wl,--initial-memory=16777216 -o web/mariotronics.wasm firmware/src/mariotronics.c
 python3 web/make_mariotronics.py
 ```
@@ -37,6 +37,10 @@ EDIT shows a triggered pre-effects voice scope. TAPE CHARACTER shows output VU a
 In 1.5, EDIT adds Rhodes and Bowed Glass to ENO, and Reed Organ and Harmonium Drone to RILEY. ENO acoustic and bright pianos use two velocity layers rendered from coupled stiff strings and hammer contact. GLO has cream vintage meter faces. Moving HOME K1 during internal tape playback bends the return. From HOME turn SELECT left once to reach ERASE. K1 ALL keeps the 1.2-second whole-tape erase. For RANGE arm K2, then hold REC over the moving tape and release to disarm.
 
 **Tape Speed.** On the second GLOBAL page, K1 changes the transport speed. K2 selects STEP (4.75, 9.5, 19 and 38 cm/s) or VAR for fine adjustment. At 9.5 cm/s a loop recorded at 19 cm/s plays an octave lower and lasts twice as long. The live instrument keeps its tuning.
+
+## Version 1.22
+
+See RELEASE-NOTES.md. The JieLi compiler uses the hardware divider even for /4 or /256: in audio code use `DIVK(x,d)` (multiply and shift, exact for |x| < 2^30). Programs outside FRIPP keep the six-slot matrix in an ExtraPatch with tag 0xA8 (ROUTING's and LFO 2's bytes); FRIPP's keep tag 0xA7. `modernize_program()` moves older programs (LFO 2, Wi-Fi routes, MOTION tremolo, PHRASING vibrato). The sample bank v2 header keeps each slot's root note (byte 7 of its record) and the layout (byte 24).
 
 ## Version 1.21
 

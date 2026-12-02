@@ -1,38 +1,18 @@
 # Mariotronics release notes
 
-## 1.22 beta 5 (FM-1_888, local hardware test)
+## 1.22 (FM-1_889)
 
-* **Pedal holds every ENO voice** (NOTE FX Pedal or CC 64): SAMPLED, glass, choir, bowed glass and the pads too, not only the piano. The other engines use HOME's hold.
-* **One place per modulation**, in every engine but FRIPP:
-  * **Vibrato** only on LFO. PHRASING no longer repeats it: K3 is **Bend** (MIDI pitch bend range, off to 12 semitones; pitch bend is new), K4 **Glide** (LEGATO slides only between joined notes, ALWAYS also from the last note).
-  * **Tremolo** only on TOUCH. MOTION stays where it is not a tremolo: body for the piano and SAMPLED, shimmer for glass and bowed glass, chorus for the choir; organs, pads, RILEY and RADIGUE no longer have it.
-  * **MATRIX takes in LFO 2 and ROUTING:** six slots, amounts -63..63, new targets Bend (±7 semitones), Arp density, Gate (plays the scale root; the Wi-Fi with radio traffic, an LFO above its middle) and Scale note; MATRIX LFO A from 0.005 to 20 Hz. The LFO button: LFO, MATRIX, MATRIX LFO, SOURCE.
-  * Earlier programs move theirs: LFO 2 and the two Wi-Fi routes into free MATRIX slots, MOTION's tremolo into a MATRIX Level slot, PHRASING to Bend 2 / LEGATO. No factory program loses a routing. FRIPP keeps LFO 2 and ROUTING and sounds as before.
-* **Editor, Samples:** Read from FM-1 now reads the recordings too (it gave "Cannot read properties of null"); **Save bank…** and **Load bank…** keep the whole bank (recordings, notes, layout, file names) in a .mtsamples file.
+Five test builds (1.22 beta 1–5) lead to this release. FRIPP sounds as before.
 
-## 1.22 beta 4 (FM-1_887, local hardware test)
-
-* **SAMPLED replaces the FM Rhodes** (ENO, K1, where the Rhodes was): it plays the sample bank loaded from the editor (a Rhodes, for instance), while PIANO always keeps the firmware's own piano. With no bank loaded SAMPLED plays the firmware piano. Programs that used the Rhodes now play SAMPLED.
-* **Editor, Samples:** each slot takes its sampled note from the file name (A2, C#3, Db4, 60…) and it can be changed; layout 6 notes × 2 velocities or 12 notes × 1 velocity.
-* **TOUCH, the second ENV page, in every engine** (press ENV again): Velocity → tone, Velocity → level, Tremolo and Tremolo rate (1–10 Hz). The tremolo has left the ENO voice pages; programs that used it get the same depth on TOUCH. FRIPP's sound is unchanged with TOUCH at its defaults.
-* **NOTE FX K4 is Pedal** (ENO): holds the notes like the sustain pedal, without a pedal.
-* **EQ removed** from the FX cycle (Compressor, Fuzz, Wah, Amp/Cab, Filter, Ensemble, Plate). The factory programs all had it flat.
-* **Phaser:** six stages instead of four (three notches), a sweep of about three octaves and more feedback; Mix 50 already gives the full effect.
-* **Lighter audio rendering:** the audio code no longer uses the hardware divider for constant divisions in the sample loop (the sine table, the plate, the piano strings and soundboard, tape, effects): 331 divisions became 98, replaced by a multiply and a shift that give exactly the same numbers. The sound is identical sample for sample; the gain is to be measured on the FM-1 (MIDI page, CPU).
-
-## 1.22 beta 3 (FM-1_886, local hardware test)
-
-* **Less CPU per note:** the Rhodes skips its strike operators once they have died away (most of each note) and the bark operator when its index is zero; every ENO voice skips the tremolo sine when Tremolo is off.
-
-## 1.22 beta 2 (FM-1_885, local hardware test)
-
-* **No more crackle from the fourth note** in ENO, RILEY, RADIGUE and STOCKHAUSEN: when the CPU passes 90 % the load governor now fades the oldest voice out in about 3 ms instead of stopping it dead, and a stolen voice fades over about 1.5 ms under the new note. FRIPP behaves as before.
-* The FM Rhodes computes its envelopes once every 16 samples: the same sound, less CPU.
-
-## 1.22 beta 1 (FM-1_884, local hardware test)
-
-* **Rhodes in FM, after the DX7's classic electric piano:** three two-operator stacks. A 14:1 pair gives the metallic strike, its index falling within tenths of a second; two 1:1 pairs a few cents apart give the round, chorused body, one with a bark that grows with velocity, one with self-feedback for warmth. Tine sets the strike, Pickup the bark; up the keyboard the notes decay faster and the bark thins out.
-* **PLAY's green LED** (the second LED under PLAY, as other FM-1 firmwares use it): green while the tape moves, yellow (green and red) when stopped. REC stays red.
+* **SAMPLED** (ENO, where the Rhodes was): plays the sample bank loaded from the editor, a Rhodes for instance. PIANO always keeps the firmware's piano; with no bank loaded SAMPLED plays it too. The FM Rhodes is gone; programs that used it play SAMPLED.
+* **Editor, Samples:** each slot takes its sampled note from the file name (A2, C#3, Db4, 60…) and it can be changed; layout 6 notes × 2 velocities or 12 notes × 1. Read from FM-1 reads the recordings back; **Save bank…** and **Load bank…** keep the whole bank (recordings, notes, layout, file names) in a .mtsamples file.
+* **TOUCH**, the second ENV page, in every engine: Velocity → tone, Velocity → level, Tremolo and its rate (1–10 Hz).
+* **One place per modulation** (every engine but FRIPP): vibrato on LFO; tremolo on TOUCH; MOTION only where it is not a tremolo (body for the piano and SAMPLED, shimmer for the glass voices, chorus for the choir). **MATRIX** takes in LFO 2 and ROUTING: six slots, amounts -63..63, new targets Bend (±7 semitones), Arp density, Gate and Scale note, MATRIX LFO A up to 20 Hz. The LFO button: LFO, MATRIX, MATRIX LFO, SOURCE. Earlier programs move their LFO 2, Wi-Fi routes and MOTION tremolo into free MATRIX slots; no factory program loses one. FRIPP keeps LFO 2 and ROUTING.
+* **PHRASING** (every engine but FRIPP): Bend sets the range of MIDI pitch bend (new, off to 12 semitones); Glide LEGATO slides only between joined notes, ALWAYS also from the last note.
+* **Pedal** (NOTE FX K4, or CC 64) holds every ENO voice, like a sustain pedal.
+* **EQ removed** (the factory programs all had it flat). **Phaser:** six stages, a sweep of about three octaves, more feedback.
+* **No crackle from the fourth note:** above 90 % CPU the load governor fades the oldest voice in about 3 ms instead of cutting it, and a stolen voice fades under the new note. The audio code no longer uses the hardware divider for constant divisions (331 became 98 in the sample loop), with exactly the same sound.
+* **PLAY's green LED:** green while the tape moves, yellow (green and red) when stopped. REC stays red.
 
 ## 1.21 (FM-1_883)
 
