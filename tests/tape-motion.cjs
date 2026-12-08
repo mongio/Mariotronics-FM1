@@ -21,7 +21,7 @@ function pitch(a){let best=0,score=-1;for(let p=150;p<195;p++){let xx=0,xy=0,yy=
   goPage(w,tick,21);assert.equal(w.page(),21);
   w.set_param(0,1);w.set_param(1,1);w.button(13,1);
   const monitored=rms(run(60));w.button(13,0);tick();
-  assert.equal(w.param(1),0);assert.equal(w.state()>>4&3,3);
+  assert.equal(w.param(1),1);assert.equal(w.state()>>4&3,3);   // 1.23: ARM stays on until K2
   run(632);let gap=rms(run(35));assert(monitored>100 && gap<monitored*.1);
   run(40);assert(rms(run(18))>100);
  }
@@ -30,6 +30,6 @@ function pitch(a){let best=0,score=-1;for(let p=150;p<195;p++){let xx=0,xy=0,yy=
  run(75);w.set_param(0,42);run(1);const up=pitch(run(7));assert(down<start*.986 && up>start*1.014);
  button(12);w.set_param(0,40);tick();assert.equal(rms(run(8)),0);
  button(12);assert(Math.abs(pitch(run(7))-start)<3);
- w.button(13,1);run(220);w.button(13,0);tick();assert.equal(w.state()>>4&3,0);
- console.log('Tape return Hz (steady / farther / closer):',start,down,up,'; forward and reverse range erase, stop and whole erase verified.');
+ w.button(13,1);run(220);w.button(13,0);tick();assert.equal(w.state()>>4&3,1);   // 1.23: ERASE ALL keeps recording on the empty tape
+ console.log('Tape return Hz (steady / farther / closer):',start,down,up,'; forward and reverse range erase, stop and whole erase (recording goes on) verified.');
 })().catch(e=>{console.error(e);process.exitCode=1});

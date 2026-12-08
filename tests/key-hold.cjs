@@ -39,7 +39,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
   w.keys(0);tick();assert.deepEqual(messages(),[128]);
 
   // KEYS Hold Key RELEASE (as GRANA): a held note pressed again ends; a new one joins.
-  for(let i=0;i<8 && w.page()!==15;i++){w.button(7,1);tick();w.button(7,0);tick();}   // GLO up to KEYS
+  for(let i=0;i<12 && w.page()!==15;i++){w.button(7,1);tick();w.button(7,0);tick();}   // GLO up to KEYS
   assert.equal(w.page(),15);w.set_param(1,1);tick();
   press(HOME,LONG);
   w.keys(1);tick();w.keys(0);tick();w.keys(2);tick();w.keys(0);tick();assert.deepEqual(messages(),[144,144]);

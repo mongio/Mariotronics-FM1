@@ -398,3 +398,35 @@ static void touch_view(void){
   }
   lettering(178,120,depth?"TREMOLO":"TREMOLO OFF",metal,0);
 }
+
+/* 1.23 GUITAR (FRIPP): where each note lands around the true pitch, and the settle at the pluck */
+static void guitar_view(void){
+  int drift=knob[GUITAR][0],settle=knob[GUITAR][1];
+  lettering(120,4,"GUITAR  /  FRIPP",silver,0);
+  cv_rect(14,30,212,44,RGB(18,24,22));
+  cv_rect(119,32,2,40,metal);                     /* the true pitch */
+  static unsigned seed=12345u;unsigned r=seed;
+  for(int i=0;i<12;i++){r=r*1103515245u+12345u;int c=drift?(int)((r>>16)%(unsigned)(2*drift+1))-drift:0;
+    cv_rect(119+c*4,36+i*3,3,3,gold);}             /* twelve notes, 4 px per cent */
+  if((fm1_ms&2047u)<16u)seed+=7919u;
+  lettering(120,78,drift?"EVERY NOTE A LITTLE OFF":"IN TUNE",metal,0);
+  for(int x=0;x<96;x++){int y=settle?settle*20*(96-x)/(96*20):0;cv_rect(70+x,114-y,1,2,settle?gold:metal);}
+  lettering(120,120,settle?"SETTLES AFTER THE PICK":"NO SETTLE",metal,0);
+}
+/* 1.23 TAPE CHAR 2: the low end of the tape (loss per pass, head bump), hiss and dropouts */
+static void char2_view(void){
+  int lf=knob[CHAR2][0],bump=knob[CHAR2][1],hiss=knob[CHAR2][2],drop=knob[CHAR2][3];
+  lettering(120,4,"TAPE CHARACTER 2",silver,0);
+  cv_rect(14,28,212,60,RGB(18,24,22));
+  for(int x=0;x<210;x++){                          /* response from 20 Hz (left) to 20 kHz (right), log */
+    int f=x*30/209;                                 /* 0..30 ~ 20 Hz .. 20 kHz in thirds of an octave */
+    int y=0;
+    if(lf){int fc=lf*6;int fhz=20<<(f/3);y-=fhz<fc?(fc-fhz)*24/(fc+1):0;}
+    if(bump){int d=f-6;if(d<0)d=-d;y+=d<4?bump*(4-d)/10:0;}
+    cv_rect(15+x,58-bound(y,-28,28),1,2,(lf||bump)?gold:metal);
+  }
+  lettering(64,92,"LOW END",metal,0);
+  for(int i=0;i<hiss*3;i++){unsigned r=(unsigned)i*2654435761u+fm1_ms*40503u;cv_rect(132+(int)(r%94u),100+(int)((r>>8)%14u),1,1,silver);}
+  for(int x=0;x<94;x++){int g=drop && ((x*7+(int)(fm1_ms/40))%97)<drop/3+1?6:0;cv_rect(132+x,114+g,1,2,drop?gold:metal);}
+  lettering(178,120,"HISS  DROPOUT",metal,0);
+}

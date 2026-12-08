@@ -1,5 +1,16 @@
 # Mariotronics release notes
 
+## 1.23 beta 1 (FM-1_890, local hardware test)
+
+* **TAPE CHARACTER 2** (GLO twice): LF Loss (each pass loses some bass), Head Bump (the playback head's low resonance, ~75 Hz), Hiss and Dropout. All at zero: the tape as before. Kept with the global settings.
+* **FRIPP GUITAR** (EDIT twice in FRIPP): Drift puts every note a little off pitch, a different amount each time (up to ±25 cents), so layered passes beat; Settle starts the note a little sharp and lets it settle; Bend (pitch bend range, FRIPP now follows pitch bend); Wheel (how much vibrato the modulation wheel adds). At zero FRIPP sounds exactly as before.
+* **Modulation wheel** adds vibrato in every engine, also with the vibrato off (it used to set the LFO depth, heard only with the vibrato on).
+* **ERASE HEAD:** in ALL, holding REC erases the tape and recording goes on, on the empty tape. In RANGE the arm stays on until K2 turns it off.
+* **FILTER:** Band-pass (BP and BP POST); Resonance narrows the band.
+* **Engine levels:** ENO, RILEY, RADIGUE and STOCKHAUSEN raised (+9.9, +5.9, +3.3, +12.5 dB) with a soft knee above -2.7 dBFS; the factory programs P17–P64 get their own volume (AMP K4) so that their peaks sit near FRIPP's. FRIPP unchanged.
+* **PLAY light:** dark while nothing is recorded on the tape.
+* **MATRIX fixes (1.22):** Timbre now acts on the piano voices at the strike, and Color on STOCKHAUSEN, as the Wi-Fi routes did before they moved into the matrix.
+
 ## 1.22 (FM-1_889)
 
 Five test builds (1.22 beta 1–5) lead to this release. FRIPP sounds as before.

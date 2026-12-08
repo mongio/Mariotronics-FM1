@@ -97,10 +97,10 @@ static void capture_tone(TonePatch *t) {
   packed=(packed<<4)|knob[UNCERT][2];
   packed=(packed<<2)|knob[UNCERT][1];
   packed=(packed<<1)|knob[UNCERT][0];
-  packed|=(unsigned)(knob[FILTER][0]>2)<<21;      /* 1.20: EQ and FILTER after the tape */
+  packed|=(unsigned)(knob[FILTER][0]>3)<<21;      /* 1.20: EQ and FILTER after the tape */
   for(int i=0;i<8;i++){
     unsigned n=tone_bits[i];
-    ((unsigned char *)t)[i]=(i==4?knob[FILTER][0]%3:knob[i<4?EQ:FILTER][i%4])|(packed<<n);
+    ((unsigned char *)t)[i]=(i==4?knob[FILTER][0]&3:knob[i<4?EQ:FILTER][i%4])|(packed<<n);
     packed>>=8-n;
   }
 }
@@ -115,7 +115,7 @@ static void apply_tone(const TonePatch *t) {
   knob[UNCERT][0]=packed&1;knob[UNCERT][1]=bound((packed>>1)&3,0,2);
   knob[UNCERT][2]=bound((packed>>3)&15,0,8);knob[UNCERT][3]=bound((packed>>7)&15,0,8);
   knob[ROUTE][0]=(packed>>11)&3;
-  knob[FILTER][0]=bound(knob[FILTER][0],0,2)+3*((packed>>21)&1);
+  knob[FILTER][0]=bound(knob[FILTER][0]&3,0,3)+4*((packed>>21)&1);   /* 1.23: BP = 3 */
   int z=bound((packed>>13)&255,0,200);knob[ROUTE][1]=(z&1)?-(z+1)/2:z/2;
   knob[TOUCH][0]=bound(knob[EQ][0]-2,0,20);knob[TOUCH][1]=bound(knob[EQ][1]-2,0,20);
   knob[TOUCH][3]=bound(knob[EQ][2],0,8);knob[TOUCH][2]=bound(knob[EQ][3]-12,0,16);   /* 1.22: TOUCH from the old EQ bytes */
@@ -129,6 +129,7 @@ static void capture_more(signed char *m){
   m[2]=100-knob[OFF_TAPE][1];m[3]=knob[OFF_TAPE][2]-50;m[4]=180-knob[OFF_TAPE][3];
   m[5]=100-knob[HEAD2][1];m[6]=knob[HEAD2][2]-73;m[7]=knob[HEAD2][3];
   if(air){m[8]=knob[RING][0];m[9]=knob[RING][1]-2;m[10]=knob[RING][2];m[11]=knob[RING][3];}
+  else if(!knob[SOUND][2]){m[8]=knob[GUITAR][0];m[9]=knob[GUITAR][1];m[10]=knob[GUITAR][2]-2;m[11]=knob[GUITAR][3]-50;}   /* 1.23 FRIPP GUITAR (MOTION has no page here) */
   else{m[8]=new_timbre_kind(voice_kind())?knob[TIMBRE][2]:0;m[9]=new_timbre_kind(voice_kind())?knob[TIMBRE][3]:0;m[10]=knob[MOTION][2];m[11]=knob[MOTION][3];}
   m[12]=knob[LFO2][0]-12;m[13]=knob[LFO2][1];m[14]=knob[LFO2][2]-4;m[15]=knob[LFO2][3];
   m[16]=knob[MODFX][0];m[17]=knob[MODFX][1]-30;m[18]=knob[MODFX][2]-50;m[19]=knob[MODFX][3]-50;
@@ -146,6 +147,9 @@ static void apply_more(const signed char *m){
     if(new_timbre_kind(kind)){knob[TIMBRE][2]=bound(m[8],0,8);knob[TIMBRE][3]=bound(m[9],0,8);}
     knob[MOTION][2]=bound(m[10],0,3);knob[MOTION][3]=bound(m[11],0,8);
     knob[RING][0]=0;knob[RING][1]=2;knob[RING][2]=knob[RING][3]=0;
+  }
+  if(!knob[SOUND][2] && kind<PIANO){             /* 1.23 FRIPP GUITAR: older records give Drift and Settle 0 (FRIPP as before) */
+    knob[GUITAR][0]=bound(m[8],0,25);knob[GUITAR][1]=bound(m[9],0,20);knob[GUITAR][2]=bound(2+m[10],0,12);knob[GUITAR][3]=bound(50+m[11],0,100);
   }
   knob[LFO2][0]=bound(12+m[12],0,40);knob[LFO2][1]=bound(m[13],0,6);knob[LFO2][2]=bound(4+m[14],0,10);knob[LFO2][3]=bound(m[15],-100,100);
   knob[MODFX][0]=bound(m[16],0,8);knob[MODFX][1]=bound(30+m[17],0,100);knob[MODFX][2]=bound(50+m[18],0,100);knob[MODFX][3]=bound(50+m[19],0,100);
@@ -297,7 +301,7 @@ static void switch_engine(int next) {
   /* 1.20: what follows the tape stays as it is when the engine changes: plate, tape delay, feedback and
      return, the second head, and the ensemble, EQ and filter when they are set to POST. */
   int keep_plate[4],keep_home[4],keep_head2[4],keep_fx[4],keep_eq[4],keep_filter[4];
-  int fx_post_was=knob[MODFX][0]>4,tone_post_was=knob[FILTER][0]>2;
+  int fx_post_was=knob[MODFX][0]>4,tone_post_was=knob[FILTER][0]>3;
   for(int i=0;i<4;i++){keep_plate[i]=knob[PLATE][i];keep_home[i]=knob[HOME][i];keep_head2[i]=knob[HEAD2][i];
     keep_fx[i]=knob[MODFX][i];keep_eq[i]=knob[EQ][i];keep_filter[i]=knob[FILTER][i];}
   capture_patch(&working[current]);capture_tone(&tone_working[current]);capture_extra(&extra_working[current]);
@@ -322,7 +326,7 @@ static void switch_engine(int next) {
   knob[SOUND][2]=next;
   modernize_program();
   if(!working_valid[next] && new_timbre_kind(voice_kind()))knob[TIMBRE][2]=knob[TIMBRE][3]=0;   /* Lab 8 extras start off */
-  { int fx_post_now=knob[MODFX][0]>4,tone_post_now=knob[FILTER][0]>2;
+  { int fx_post_now=knob[MODFX][0]>4,tone_post_now=knob[FILTER][0]>3;
     for(int i=0;i<4;i++){knob[PLATE][i]=keep_plate[i];knob[HEAD2][i]=keep_head2[i];if(i!=2)knob[HOME][i]=keep_home[i];
       if(fx_post_was || fx_post_now)knob[MODFX][i]=keep_fx[i];
       if(tone_post_was || tone_post_now){knob[EQ][i]=keep_eq[i];knob[FILTER][i]=keep_filter[i];}} }

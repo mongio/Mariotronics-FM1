@@ -37,17 +37,19 @@ const load=f=>WebAssembly.compile(Buffer.from(fs.readFileSync(f,'utf8').match(/w
   e.w.midi(128,60,0);e.tick();
 
   // Two routes.
-  for(let i=0;i<8 && e.w.page()!==27;i++)e.press(5);                           // LFO -> (MATRIX) -> SOURCE -> ROUTING
-  e.w.set_param(0,3);e.w.set_param(1,80);e.w.set_param(2,7);e.w.set_param(3,-60);e.tick();
-  assert.deepEqual([0,1,2,3].map(k=>e.w.param(k)),[3,80,7,-60]);
+  for(let i=0;i<8 && e.w.page()!==32;i++)e.press(5);                           // 1.22 b5: outside FRIPP the routes are MATRIX slots
+  e.w.set_param(0,0);e.w.set_param(1,2);e.w.set_param(2,15);e.w.set_param(3,50);   // Wi-Fi to Bend
+  e.w.set_param(0,1);e.w.set_param(1,2);e.w.set_param(2,14);e.w.set_param(3,-38);e.tick();   // Wi-Fi to Arp rate
+  assert.deepEqual([0,1,2,3].map(k=>e.w.param(k)),[1,2,14,-38]);
   e.save();
 
   // Reboot: everything returns with the program.
   e=await boot(e.store.slice());e.select(5);
   e.press(10);e.press(10);
   assert.deepEqual([0,1,2,3].map(k=>e.w.param(k)),[50,3,40,3],'ARP FEEL recalled');
-  for(let i=0;i<8 && e.w.page()!==27;i++)e.press(5);
-  assert.deepEqual([0,1,2,3].map(k=>e.w.param(k)),[3,80,7,-60],'both routes recalled');
+  for(let i=0;i<8 && e.w.page()!==32;i++)e.press(5);
+  e.w.set_param(0,0);assert.deepEqual([0,1,2,3].map(k=>e.w.param(k)),[0,2,15,50],'both routes recalled');
+  e.w.set_param(0,1);assert.deepEqual([0,1,2,3].map(k=>e.w.param(k)),[1,2,14,-38]);
 
   // A bank written by Lab 6 loads with the defaults.
   if(process.argv[3]){

@@ -6,14 +6,17 @@ typedef struct { int low, mid, frequency, high, mode, cutoff, resonance, mix; } 
 
 static ToneControls tone_controls(void) {
   return (ToneControls){12,12,4,12,                    /* 1.22: no EQ, the filter alone */
-                        knob[FILTER][0]%3,knob[FILTER][1],knob[FILTER][2],knob[FILTER][3]};   /* 1.20: Type 3-5 = POST */
+                        knob[FILTER][0]&3,knob[FILTER][1],knob[FILTER][2],knob[FILTER][3]};   /* 1.23: Type 0-3 PRE (off, LP, HP, BP), 4-7 POST */
 }
 static ToneCoefficients tone_coeff(ToneControls t,int i) {
   float a0,a1,a2,b0,b1,b2;
   if(i==3) {
     float c=cut_cos[t.cutoff], alpha=cut_sin[t.cutoff]/(2*(0.7071f+0.043f*t.resonance));
+    if(t.mode==3){b0=alpha;b1=0;b2=-alpha;}       /* 1.23 band-pass (0 dB at the centre; Res narrows it) */
+    else{
     b0=b2=t.mode==2?(1+c)/2:(1-c)/2;
     b1=t.mode==2?-2*b0:2*b0;
+    }
     a0=1+alpha;a1=-2*c;a2=1-alpha;
   } else {
     int gain=i==0?t.low:i==1?t.mid:t.high;

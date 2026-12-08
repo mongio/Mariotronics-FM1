@@ -47,11 +47,11 @@ async function boot(saved){
   { const run=async pan=>{const x=await boot();x.w.enc(1,1);x.tick();x.go(7,P.OFF_TAPE);x.w.set_param(0,100);x.w.set_param(2,pan);x.tick();
       x.press(13);return x.listen([60,64],500).diff;};
     const centre=await run(50),left=await run(0);assert(left>centre*1.3,'off-tape pan '+centre+' '+left); }
-  // LFO 2 on pitch adds to the vibrato.
+  // LFO A on Bend (LFO 2's pitch outside FRIPP) adds to the vibrato.
   { const a=await boot(),b=await boot();
     for(const x of [a,b]){x.w.enc(1,2);x.tick();}
-    b.go(5,P.LFO2);b.w.set_param(0,30);b.w.set_param(2,3);b.w.set_param(3,80);b.tick();
-    assert.notEqual(a.listen([60]).h,b.listen([60]).h,'LFO 2 to pitch'); }
+    b.go(5,32);b.w.set_param(0,0);b.w.set_param(1,0);b.w.set_param(2,15);b.w.set_param(3,50);b.tick();   /* 1.22 b5: outside FRIPP LFO 2 is a MATRIX slot (LFO A to Bend) */
+    assert.notEqual(a.listen([60]).h,b.listen([60]).h,'LFO A to bend'); }
   // Slow arpeggio: the slowest rate is one step every 20 seconds.
   { const steps=async rate=>{const x=await boot();x.w.enc(1,1);x.tick();x.go(10,P.ARP);x.w.set_param(0,1);x.w.set_param(1,rate);x.tick();
       assert.equal(x.w.param(1),rate);x.w.midi(144,60,100);x.w.midi(144,64,100);x.tick();let last=x.w.arp()&255,count=0;
@@ -62,7 +62,7 @@ async function boot(saved){
   e=await boot();e.w.midi(192,6,0);e.tick();e.w.enc(1,2);e.tick();
   e.go(6,1);e.w.set_param(0,1);e.go(6,P.TIMBRE);e.w.set_param(2,5);e.w.set_param(3,6);
   e.go(2,P.MODFX);e.w.set_param(0,1);e.w.set_param(1,44);e.w.set_param(2,77);e.w.set_param(3,61);
-  e.go(5,P.LFO2);e.w.set_param(0,20);e.w.set_param(1,5);e.w.set_param(2,6);e.w.set_param(3,-40);
+  e.go(5,33);e.w.set_param(0,12);e.w.set_param(1,9);e.w.set_param(2,5);e.w.set_param(3,1);   /* 1.22 b5: MATRIX LFO (LFO 2 lives in FRIPP only) */
   e.go(3,P.SCALE);e.w.set_param(2,-3);e.w.set_param(3,12);
   e.go(10,P.ARP);e.w.set_param(1,-4);
   e.go(7,P.KEYS);e.w.set_param(1,1);e.w.set_param(2,90);e.w.set_param(3,15);
@@ -74,7 +74,7 @@ async function boot(saved){
   const read=(button,page)=>{x.go(button,page);return [0,1,2,3].map(k=>x.w.param(k));};
   assert.deepEqual(read(6,P.TIMBRE).slice(2),[5,6]);
   assert.deepEqual(read(2,P.MODFX),[1,44,77,61]);
-  assert.deepEqual(read(5,P.LFO2),[20,5,6,-40]);
+  assert.deepEqual(read(5,33),[12,9,5,1]);
   assert.deepEqual(read(3,P.SCALE).slice(2),[-3,12]);
   assert.equal(read(10,P.ARP)[1],-4);
   assert.deepEqual(read(7,P.KEYS).slice(1),[1,90,15]);

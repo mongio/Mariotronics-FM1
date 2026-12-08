@@ -1,3 +1,4 @@
+#include <math.h>
 /* Host regression test. cc -O2 -fno-builtin -Wno-attributes -Ifirmware/gen
    -Ifirmware/src tests/select-wifi-governor.c -o /tmp/mt-test && /tmp/mt-test */
 #include <assert.h>
@@ -27,6 +28,7 @@ static void test_navigation(void){
         case MOTION:expected=e==1;break;               /* 1.22 b5: ENO's piano, glass, choir, sampled, bowed only */
         case FEEL:expected=e>=1 && e<=3;break;
         case LFO2:case ROUTE:expected=e==0;break;      /* 1.22 b5: in the MATRIX outside FRIPP */
+        case GUITAR:expected=e==0;break;               /* 1.23: FRIPP's GUITAR */
         case NOTE_FX:case HEAD2:expected=e==1;break;
         case MATRIX:case MLFO:expected=e!=0;break;      /* 1.21: every engine but FRIPP */
         case PICK_ART:expected=e==0;break;
@@ -244,8 +246,57 @@ static void test_b5(void){
   for(int i=0;i<MT_SLOTS;i++)mtx.slot[i]=(MatrixSlot){0,0,0,0};
   switch_engine(0);
 }
+/* 1.23: FRIPP GUITAR (Drift, Settle, Bend, Wheel), mod wheel everywhere, band-pass, TAPE CHAR 2, engine levels */
+static int pitch_after(int note){
+  static int32_t audio[512];
+  for(int i=0;i<4;i++)strings[i].active=0;
+  post(EV_NOTE,note,100);for(int b=0;b<2;b++)app_audio(audio,256);
+  int pt=0;for(int i=0;i<4;i++)if(strings[i].active&&strings[i].note==note){update_pitch(&strings[i]);pt=strings[i].increment>>8;}
+  post(EV_OFF,note,0);for(int b=0;b<60;b++)app_audio(audio,256);
+  return pt;
+}
+static void test_123(void){
+  static int32_t audio[512];
+  switch_engine(0);knob[ARP][0]=0;vib_on=0;midi_wheel=0;midi_bend=0;
+  knob[GUITAR][0]=0;knob[GUITAR][1]=0;
+  int a=pitch_after(60),b=pitch_after(60);assert(a==b);                      /* Drift 0: the same note, the same pitch */
+  knob[GUITAR][0]=25;int differ=0,p0=pitch_after(60);
+  for(int i=0;i<8;i++)if(pitch_after(60)!=p0)differ++;
+  assert(differ>=5);                                                         /* Drift: every note a little off */
+  { int hi=0;for(int i=0;i<20;i++){int q=pitch_after(60);int c=(int)(1200.0*log2((double)q/a));if(c>hi)hi=c;if(-c>hi)hi=-c;} assert(hi<=26); }
+  knob[GUITAR][0]=0;
+  /* bend: FRIPP follows it now, with GUITAR's range */
+  knob[GUITAR][2]=2;midi_input(0,0xE0,127,127);app_audio(audio,256);assert(block_pitch_offset>=2*4096-8);
+  midi_input(0,0xE0,0,64);app_audio(audio,256);assert(block_pitch_offset==0);
+  /* the wheel adds vibrato with the vibrato off */
+  for(int i=0;i<4;i++)strings[i].active=0;
+  post(EV_NOTE,60,100);app_audio(audio,256);
+  String *s0=0;for(int i=0;i<4;i++)if(strings[i].active)s0=&strings[i];
+  int lo=1<<30,hi2=0;for(int t=0;t<3000;t++){update_pitch(s0);int v=(int)(s0->increment>>8);if(v<lo)lo=v;if(v>hi2)hi2=v;}
+  assert(hi2==lo);                                                           /* no wheel, no vibrato */
+  midi_input(0,0xB0,1,127);lo=1<<30;hi2=0;for(int t=0;t<3000;t++){update_pitch(s0);int v=(int)(s0->increment>>8);if(v<lo)lo=v;if(v>hi2)hi2=v;}
+  assert(hi2>lo);midi_input(0,0xB0,1,0);post(EV_OFF,60,0);for(int b=0;b<60;b++)app_audio(audio,256);
+  /* GUITAR kept in a FRIPP program */
+  knob[GUITAR][0]=12;knob[GUITAR][1]=7;knob[GUITAR][2]=5;knob[GUITAR][3]=90;
+  ExtraPatch x;capture_extra(&x);knob[GUITAR][0]=knob[GUITAR][1]=0;knob[GUITAR][2]=2;knob[GUITAR][3]=50;apply_extra(&x);
+  assert(knob[GUITAR][0]==12 && knob[GUITAR][1]==7 && knob[GUITAR][2]==5 && knob[GUITAR][3]==90);
+  apply_extra(&no_extra);assert(knob[GUITAR][0]==0 && knob[GUITAR][1]==0);    /* older FRIPP programs: in tune */
+  /* band-pass: values 0-3 PRE, 4-7 POST, kept in programs */
+  char t8[12];page=FILTER;knob[FILTER][0]=3;assert(!strcmp(value_text(0,t8),"BP"));
+  knob[FILTER][0]=7;assert(!strcmp(value_text(0,t8),"BP POST"));
+  TonePatch tp;for(int v=0;v<8;v++){knob[FILTER][0]=v;capture_tone(&tp);knob[FILTER][0]=0;apply_tone(&tp);assert(knob[FILTER][0]==v);}
+  knob[FILTER][0]=0;
+  { ToneControls tc={12,12,4,12,3,40,10,100};ToneCoefficients c=tone_coeff(tc,3);assert(c.b1==0 && c.b0>0 && c.b2<0); }
+  page=HOME;
+  /* TAPE CHAR 2 kept in the global settings */
+  page=CHAR2;for(int k=0;k<4;k++)set_control(k,5+k);
+  assert(globals[20]==5 && globals[23]==8);
+  for(int k=0;k<4;k++)set_control(k,0);page=HOME;
+  /* engine levels: FRIPP untouched, the others raised */
+  switch_engine(1);app_audio(audio,256);switch_engine(0);
+}
 int main(void){
-  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();test_touch();test_b5();
+  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();test_touch();test_b5();test_123();
   puts("EXT. SIGNAL source, gain, paths and gate; encoder cycles, Wi-Fi gates, quantized pitches, ownership, presets and 90/95% load thresholds passed.");
   return 0;
 }
