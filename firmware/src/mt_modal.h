@@ -33,16 +33,26 @@ static AUDIO_FAST int modal_sine(unsigned phase) {
 
 static AUDIO_FAST void tune_body(AirBody *body, String *s) {
     static const int plate16[] = { 65536, 104202, 153354, 190710, 270664, 364380 }; /* 1, 1.59, 2.34, 2.91, 4.13, 5.56 */
+    /* 1.23 b2: STOCKHAUSEN voices. TAM-TAM (Mikrophonie I): dense inharmonic partials, very long.
+       BELLS (Kontakte): hum, prime, minor third, fifth, nominal, 2.5. STUDIE II: steps of the 25th root of 5.
+       WOOD (Zyklus): free bar 1, 2.76, 3.93, 5.40, 8.93, 9.54, short. */
+    static const int voice16[4][MODE_COUNT] = {
+        { 65536, 96338, 119931, 149422, 189399, 230031 },
+        { 32768, 65536, 78643, 98304, 131072, 163840 },
+        { 65536, 84737, 109574, 141754, 183305, 237502 },
+        { 65536, 180879, 257556, 353894, 585236, 625213 } };
+    static const unsigned char length4[5] = { 4, 16, 8, 6, 1 };          /* decay time, x/4 */
+    int voice = bound(knob[SOUND][0], 0, 4);
     int material = rf_timbre(knob[TIMBRE][2]), ring = knob[TIMBRE][3];
-    if (body->tuned_pitch == s->increment && body->material == material && body->ring == ring) return;
+    if (body->tuned_pitch == s->increment && body->material == (material | voice << 8) && body->ring == ring) return;
     body->tuned_pitch = s->increment;
-    body->material = material;
+    body->material = material | voice << 8;
     body->ring = ring;
     int gain_sum = 0;
     for (int i = 0; i < MODE_COUNT; ++i) {
         AirMode *m = &body->mode[i];
         int harmonic16 = (i + 1) * 65536;
-        int ratio16 = harmonic16 + material * (plate16[i] - harmonic16) / 8;
+        int ratio16 = voice ? voice16[voice - 1][i] : harmonic16 + material * (plate16[i] - harmonic16) / 8;
         unsigned long long freq = ((unsigned long long)s->increment * (unsigned)ratio16) >> 16;
         if (freq >= 2000000000ull) {
             m->gain = m->x = m->y = m->cosine = m->sine = 0;
@@ -55,7 +65,7 @@ static AUDIO_FAST void tune_body(AirBody *body, String *s) {
         int scale = (int)((3ll * (1 << 30) - norm) / 2);
         /* Amplitude e-fold time varies by material, mode and ring setting. */
         int k16 = 65536 + i * (24904 - 1884 * material);               /* 1 + i*(0.38 - 0.23*material/8) */
-        int decay = (1 << 30) - (int)(((unsigned)k16 << 14) / (unsigned)(2400 + 1000 * ring * ring));
+        int decay = (1 << 30) - (int)(((unsigned)k16 << 14) / ((unsigned)(2400 + 1000 * ring * ring) * length4[voice] / 4u));
         scale = modal_mul(scale, decay);
         m->cosine = modal_mul(a, scale);
         m->sine = modal_mul(b, scale);
@@ -82,7 +92,9 @@ static AUDIO_FAST int air_modal_tick(String *s) {
     if (!(clock & 63)) tune_body(body, s);
     int force = 0;
     int excite = knob[RING][2];                     /* RING MOD Excite: 0 strike, 1 bow, 2 scrape */
-    if (s->gate && body->room > 0) {
+    if (s->gate && knob[SOUND][0] == 3) {           /* 1.23 b2 STUDIE II: one clean onset, pure tones, no noise */
+        if (!clock) { force = 3800; int cap = (body->room << 15) / body->gain_sum; if (force > cap) force = cap; }
+    } else if (s->gate && body->room > 0) {
         int noise = rnd();
         if (excite == 1) body->next_hit = 1;        /* bowed: no strikes, only friction */
         if (!body->next_hit) {
@@ -115,5 +127,6 @@ static AUDIO_FAST int air_modal_tick(String *s) {
         body->ring_phase += (s->increment >> 8) * ratio_q8[knob[RING][1]];
         out += (out * sinus(body->ring_phase) / 127 - out) * knob[RING][0] / 8;
     }
+    if (knob[SOUND][0]) { static const short level8[5] = { 256, 130, 170, 225, 480 }; out = out * level8[bound(knob[SOUND][0], 0, 4)] >> 8; }   /* 1.23 b2: the voices near FIELD's level */
     return out * (s->strength * 9 / 64) / 1000;                   /* strength*9/64000, in 32 bits */
 }

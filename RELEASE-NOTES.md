@@ -1,5 +1,11 @@
 # Mariotronics release notes
 
+## 1.23 beta 2 (FM-1_891, local hardware test)
+
+* **STOCKHAUSEN has five voices** (INSTRUMENT K1): FIELD as before, TAM-TAM (dense inharmonic partials, very long, scraped; after Mikrophonie I), BELLS (hum, prime, minor third, fifth, nominal; after Kontakte), STUDIE II (pure tone mixtures in steps of the 25th root of 5, one clean onset) and WOOD (free-bar partials, short; after Zyklus). TIMBRE and RING MOD act on all of them; saved programs stay on FIELD.
+* **EDIT always starts on INSTRUMENT.** In STOCKHAUSEN: INSTRUMENT, TIMBRE, RING MOD; its INSTRUMENT page (Drive and loop Mode) is back in EDIT and SELECT.
+* **GUITAR** no longer stays on screen when leaving FRIPP.
+
 ## 1.23 beta 1 (FM-1_890, local hardware test)
 
 * **TAPE CHARACTER 2** (GLO twice): LF Loss (each pass loses some bass), Head Bump (the playback head's low resonance, ~75 Hz), Hiss and Dropout. All at zero: the tape as before. Kept with the global settings.

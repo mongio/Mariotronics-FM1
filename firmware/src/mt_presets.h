@@ -336,6 +336,7 @@ static void switch_engine(int next) {
   if((page==MATRIX || page==MLFO) && !next)page=LFO2;
   if((page==LFO2 || page==ROUTE) && next)page=LFO;
   if(page==MOTION && !page_available(MOTION,next))page=TIMBRE;
+  if(page==GUITAR && next)page=SOUND;              /* 1.23 b2: GUITAR is FRIPP's */
   if(page==PICK_ART && next!=0)page=next==4?TIMBRE:ARP;
   if(page==FEEL && (next==0 || next==4))page=ARP;
   if((page==NOTE_FX || page==HEAD2) && next!=1)page=SOUND;
@@ -427,6 +428,7 @@ static void recall_program(int slot) {
   if((page==MATRIX || page==MLFO) && !knob[SOUND][2])page=LFO2;
   if((page==LFO2 || page==ROUTE) && knob[SOUND][2])page=LFO;
   if(page==MOTION && !page_available(MOTION,knob[SOUND][2]))page=knob[SOUND][2]?TIMBRE:SOUND;
+  if(page==GUITAR && knob[SOUND][2])page=SOUND;
   if((page==NOTE_FX || page==HEAD2) && knob[SOUND][2]!=1)page=SOUND;
   if((page==TIMBRE || page==MOTION) && !knob[SOUND][2])page=SOUND;
   global_offtape();

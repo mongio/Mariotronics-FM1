@@ -33,7 +33,7 @@ static void test_navigation(void){
         case MATRIX:case MLFO:expected=e!=0;break;      /* 1.21: every engine but FRIPP */
         case PICK_ART:expected=e==0;break;
         case ARP:expected=e!=4;break;
-        case SOUND:expected=e!=4;break;
+        case SOUND:expected=1;break;                  /* 1.23 b2: STOCKHAUSEN too */
         case EQ:expected=0;break;                     /* 1.22: no EQ */               /* STOCKHAUSEN: EDIT opens TIMBRE and RING */
       }
       assert(seen[p]==expected);
@@ -48,7 +48,7 @@ static void test_navigation(void){
     for(unsigned f=0;f<sizeof firsts/sizeof*firsts;f++){
       int at=-1;
       for(int i=0;i<n;i++)if(cycle[i]==firsts[f])at=i;
-      if(firsts[f]==SOUND && e==4)continue;
+      /* 1.23 b2: STOCKHAUSEN opens INSTRUMENT too */
       assert(at>last);last=at;
     }
   }
@@ -295,8 +295,25 @@ static void test_123(void){
   /* engine levels: FRIPP untouched, the others raised */
   switch_engine(1);app_audio(audio,256);switch_engine(0);
 }
+/* 1.23 b2: five STOCKHAUSEN voices, all sounding and all different; GUITAR leaves with FRIPP */
+static void test_123b2(void){
+  static int32_t audio[512];
+  switch_engine(0);page=GUITAR;switch_engine(4);assert(page==SOUND);
+  page=SOUND;unsigned hashes[5];
+  for(int v=0;v<5;v++){
+    for(int i=0;i<4;i++)strings[i].active=0;
+    set_control(0,v);assert(knob[SOUND][0]==v);if(v==1)assert(knob[RING][2]==2);
+    post(EV_NOTE,57,110);unsigned h=0;long e=0;
+    for(int b=0;b<200;b++){app_audio(audio,256);for(int i=0;i<512;i++){h=h*31u+(unsigned)audio[i];e+=audio[i]<0?-audio[i]:audio[i];}}
+    post(EV_OFF,57,0);for(int b=0;b<300;b++)app_audio(audio,256);
+    assert(e>200000);hashes[v]=h;
+    for(int w=0;w<v;w++)assert(hashes[w]!=h);
+  }
+  char t[16];assert(!strcmp(value_text(0,t),"WOOD"));
+  set_control(0,0);switch_engine(0);page=HOME;
+}
 int main(void){
-  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();test_touch();test_b5();test_123();
+  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();test_touch();test_b5();test_123();test_123b2();
   puts("EXT. SIGNAL source, gain, paths and gate; encoder cycles, Wi-Fi gates, quantized pitches, ownership, presets and 90/95% load thresholds passed.");
   return 0;
 }

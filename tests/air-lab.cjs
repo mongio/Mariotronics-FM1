@@ -12,7 +12,7 @@ const source = fs.readFileSync(process.argv[2], 'utf8');
   function press(id) { w.button(id,1); tick(); w.button(id,0); tick(); }
   function run(n) { while(n--) tick(); }
   press(13); w.midi(144,57,110); run(710); w.midi(128,57,0); press(13);
-  w.enc(1,4); tick(); press(6); assert.equal(w.state()>>12&7,4);
+  w.enc(1,4); tick(); press(6); assert.equal(w.state()>>12&7,4); assert.equal(w.page(),1); press(6);   // 1.23 b2: EDIT opens INSTRUMENT first
   assert.equal(w.voice(),26); assert.equal(w.page(),23); assert.equal(w.param(0),0);
   run(560); assert.equal(w.rf_count(),3); assert(w.rf_meter()>0);
   w.set_param(0,1); w.set_param(1,0); run(8);

@@ -23,7 +23,7 @@
 #include "mt_art.h"
 #include "platform.c"
 #include "mt_ble.h"
-#define MT_BUILD "1.23 b1"   /* shown at start-up and on the MIDI page */
+#define MT_BUILD "1.23 b2"   /* shown at start-up and on the MIDI page */
 #include "mt_intro.h"
 #include "mt_piano.h"
 #include "mt_eno_bank.h"
@@ -57,6 +57,7 @@ static const int maximum[][4] = {{80, 100, 100, 100},
                                  {1, 100, 80, 9}, {100, 100, 100, 100}, {2, 11, 12, 50},{100,100,100,100},{100,100,100,100},{100,100,100,80},{100,100,100,100},{100,8,100,100},{9,80,100,100},{16,1,1,16},{1,8,1,1},{1,16,95,100},{100,100,100,180},{2,1,127,20},{100,100,100,100},{31,31,15,31},{7,100,100,100},{1,100,95,1},{100,100,1,24},{1,1,100,100},{96,1,100,50},{8,8,8,8},{1,16,95,1},{2,7,3,8},{1,2,8,8},{12,100,12,100},{50,3,100,4},{40,6,10,100},{8,100,100,100},{8,8,2,8},{3,3,14,7},{7,7,7,1},{2,100,3,100},{20,20,16,8},{25,20,12,100},{31,31,31,31}};
 static const int minimum[][4] = {{40}, {0}, {0, 1, 0, 2}, {0}, {0,0,-12,-50},{0},{0},{0},{0},{0,1,0,0},{2,0,0,0},{0,0,0,1},{0},{0,-9,20,0},{0,0,0,20},{0,0,1,5},{0},{0},{0},{0,0,50,0},{0},{0},{0,0,0,-50},{0},{0,3,20,0},{0},{0},{0,-100,0,-100},{0,0,0,1},{0,0,0,-100},{0},{0},{0,0,0,-7},{0},{0},{0},{0},{0}};
 static int knob_lo(int p,int k), knob_hi(int p,int k), page_available(int p,int engine);
+static const char *const air_voices[]={"FIELD","TAM-TAM","BELLS","STUDIE II","WOOD"};   /* 1.23 b2: STOCKHAUSEN */
 static const char *const riley_voices[]={"ORGAN","REED","REED ORG","HARMON."};
 static const char *const ambient_voices[]={"PIANO","PIANO","GLASS","CHOIR","SAMPLED","BOW GL.","E.GLASS","D.CHOIR","T.HAZE","ABYSS","NOCTURNE","UMBRA"};
 /* 1.20: the ENO voice menu. Stored numbers stay as they were (presets keep their voice); 1 was
@@ -1476,7 +1477,7 @@ static const char *value_text(int k, char *s) {
   }
   if (page == SOUND) {
     if (k == 0)
-      return knob[SOUND][2]==4 ? "FIELD" : knob[SOUND][2]==3 ? drones[v] : knob[SOUND][2]==2 ? riley_voices[v] : knob[SOUND][2]==1 ? ambient_voices[v] : voices[v];
+      return knob[SOUND][2]==4 ? air_voices[bound(v,0,4)] : knob[SOUND][2]==3 ? drones[v] : knob[SOUND][2]==2 ? riley_voices[v] : knob[SOUND][2]==1 ? ambient_voices[v] : voices[v];
     if (k == 3)
       return v ? "LOOP" : "TAPE";
     if (k == 2)
@@ -2348,6 +2349,7 @@ static void set_control(int k,int v) {
   
   int old_kind=voice_kind();
   knob[page][k]=bound(v,knob_lo(page,k),page==SOUND && !k && knob[SOUND][2]==1?11:knob_hi(page,k));
+  if(page==SOUND && !k && knob[SOUND][2]==4){static const unsigned char excite[5]={0,2,0,0,0};knob[RING][2]=excite[bound(knob[SOUND][0],0,4)];}   /* 1.23 b2: each STOCKHAUSEN voice starts with its excitation */
   if(page==SOUND && !k && voice_kind()!=old_kind){  /* a different voice: its extra TIMBRE knobs start from their defaults */
     if(new_timbre_kind(voice_kind()))knob[TIMBRE][2]=knob[TIMBRE][3]=0;
     else if(new_timbre_kind(old_kind))knob[TIMBRE][2]=knob[TIMBRE][3]=4;
@@ -2465,7 +2467,7 @@ static int knob_lo(int p,int k){
 static int knob_hi(int p,int k){
   int e=knob[SOUND][2];
   if(p==ARP && !k && e)return 4;
-  if(p==SOUND && !k && e)return e==1?ENO_VOICES-1:e==4?0:3;
+  if(p==SOUND && !k && e)return e==1?ENO_VOICES-1:e==4?4:3;   /* 1.23 b2: five STOCKHAUSEN voices */
   if(p==ART && k>=2 && e)return k==2?12:1;
   if(p==MATRIX)return k==0?MT_SLOTS-1:k==1?3:k==2?MT_COUNT-1:63;
   if(p==MLFO && k<2)return 15;
@@ -2508,7 +2510,6 @@ static void turn_select(int delta){
   for(unsigned i=0;i<sizeof order;i++){
     int p=order[i];
     if(p!=SAVE_SCREEN && !page_available(p,engine))continue;
-    if(engine==4 && p==SOUND)continue;               /* STOCKHAUSEN's EDIT opens TIMBRE and RING MOD */
     if(p==here)current=count;
     available[count++]=(unsigned char)p;
   }
@@ -2556,7 +2557,7 @@ static void app_step(void) {
     if(!knob[SOUND][2])page=page==LFO?LFO2:page==LFO2?UNCERT:page==UNCERT?ROUTE:LFO;
     else page=page==LFO?MATRIX:page==MATRIX?MLFO:page==MLFO?UNCERT:LFO; }
   if (edge & (1u << BTN_EDIT))
-    page = knob[SOUND][2]==4 ? (page==TIMBRE ? RING : TIMBRE) : knob[SOUND][2] && page==SOUND ? TIMBRE :
+    page = knob[SOUND][2]==4 ? (page==SOUND ? TIMBRE : page==TIMBRE ? RING : SOUND) :   /* 1.23 b2: INSTRUMENT first, as elsewhere */ knob[SOUND][2] && page==SOUND ? TIMBRE :
            knob[SOUND][2] && page==TIMBRE ? (page_available(MOTION,knob[SOUND][2])?MOTION:knob[SOUND][2]==1?NOTE_FX:SOUND) :
            knob[SOUND][2]==1 && page==MOTION ? NOTE_FX :
            knob[SOUND][2]==1 && page==NOTE_FX ? HEAD2 :
