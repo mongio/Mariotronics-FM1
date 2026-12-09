@@ -656,7 +656,7 @@ crash_screen:
  2000820:    46 20             	r6 = 0
  2000822:    bf ea 24 ff       	call -440 <draw_text_box : 200066e >
  2000826:    f8 e8 04 a0       	r10 = sp + 4
- 200082a:    c4 ff 7d 63 08 02 	r4 = 34104189 <alphabet+0x9C : 208637c >
+ 200082a:    c4 ff 7a 63 08 02 	r4 = 34104186 <gap_name.HEX : 208637a >
  2000830:    c9 ff 1c b5 04 02 	r9 = 33862940 <crash_screen.label : 204b51c >
  2000836:    47 20             	r7 = 0
  2000838:    04 83             	goto 6 <crash_screen+0x80 : 2000840 >
@@ -3227,7 +3227,7 @@ fm1_enter_uboot:
 fm1_input_init:
  2002638:    78 04             	[--sp] = {rets, r8-r4}
  200263a:    40 20             	r0 = 0
- 200263c:    c8 ff c8 63 08 02 	r8 = 34104264 <fm1_input_init.LEDP : 20863c8 >
+ 200263c:    c8 ff c6 63 08 02 	r8 = 34104262 <fm1_input_init.LEDP : 20863c6 >
  2002642:    c1 ff 0c 00 05 00 	r1 = 327692 <subsf3.c+0x5000C : 5000c >
  2002648:    33 e1 fc 1f       	r3 = r1 + -4
  200264c:    1c 8c             	r4 = r1 + 12
@@ -3820,8 +3820,8 @@ ota_show:
  2002cc2:    04 89             	goto 18 <ota_show+0x56 : 2002cd6 >
  2002cc4:    86 20             	[sp] = r6
  2002cc6:    b5 e8 01 10       	if (r5 != 1) {
- 2002cca:    c3 ff b4 62 08 02 		r3 = 34103988
-                               	} else { <fm1_enter_uboot.k+0x13E8 : 20862b4 >
+ 2002cca:    c3 ff b1 62 08 02 		r3 = 34103985
+                               	} else { <fm1_enter_uboot.k+0x13E4 : 20862b0 >
  2002cd0:    c3 ff 94 4f 08 02 		r3 = 34099092
                                	} <fm1_enter_uboot.k+0xC8 : 2084f94 >
  2002cd6:    40 20             	r0 = 0
@@ -5363,7 +5363,7 @@ apply_patch:
  2003e34:    08 e1 0a 00       	r8 = r0 + 10
  2003e38:    77 e1 bf a0       	r7 = r10 & 0xFFFFFF40
  2003e3c:    bb e1 21 a0       	r11 = sextra(r10, p:0, l:8)
- 2003e40:    c4 ff e0 63 08 02 	r4 = 34104288 <apply_patch.defaults : 20863e0 >
+ 2003e40:    c4 ff de 63 08 02 	r4 = 34104286 <apply_patch.defaults : 20863de >
  2003e46:    42 22             	r2 = 2
  2003e48:    c5 ff 04 dc 04 02 	r5 = 33872900 <maximum+0x140 : 204dc04 >
  2003e4e:    87 43             	if (r7 != 0) goto 6 <apply_patch+0x6C : 2003e56 >
@@ -5521,7 +5521,7 @@ apply_tone:
  2004008:    43 27             	r3 = 7
  200400a:    42 20             	r2 = 0
  200400c:    c9 ff c4 da 04 02 	r9 = 33872580 <maximum : 204dac4 >
- 2004012:    ca ff d0 63 08 02 	r10 = 34104272 <tone_bits : 20863d0 >
+ 2004012:    ca ff ce 63 08 02 	r10 = 34104270 <tone_bits : 20863ce >
  2004018:    4b e0 01 00       	r11 = 1 <subsf3.c : 0 >
  200401c:    c8 ff 4c 89 c0 01 	r8 = 29395276 <knob : 1c0894c >
  2004022:    47 31             	r7 = 17
@@ -6328,7 +6328,7 @@ capture_tone:
  2004830:    90 e1 40 48       	r4 = r4 | r8
  2004834:    44 a1             	r4 = r4 << 1
  2004836:    43 19             	r3 |= r4
- 2004838:    c4 ff d0 63 08 02 	r4 = 34104272 <tone_bits : 20863d0 >
+ 2004838:    c4 ff ce 63 08 02 	r4 = 34104270 <tone_bits : 20863ce >
  200483e:    48 e0 04 00       	r8 = 4 <subsf3.c+0x4 : 4 >
  2004842:    d8 ee 20 64       	r6 = b[r2+r4] (u)
  2004846:    82 f8 05 08       	if (r2 != 4) goto 10 <capture_tone+0x90 : 2004854 >
@@ -8262,38 +8262,38 @@ rf_target_name:
  2005cd2:    10 04             	[--sp] = rets
  2005cd4:    e2 93             	sp += -52
  2005cd6:    10 58             	if (r0 == 0) goto 112 <rf_target_name+0x76 : 2005d48 >
- 2005cd8:    c1 ff c7 63 08 02 	r1 = 34104263 <gap_name.HEX+0x49 : 20863c6 >
+ 2005cd8:    c1 ff c4 63 08 02 	r1 = 34104260 <gap_name.HEX+0x4A : 20863c4 >
  2005cde:    81 20             	[sp] = r1
- 2005ce0:    c1 ff 2c 58 08 02 	r1 = 34101292 <fm1_enter_uboot.k+0x960 : 208582c >
+ 2005ce0:    c1 ff 29 58 08 02 	r1 = 34101289 <fm1_enter_uboot.k+0x95C : 2085828 >
  2005ce6:    81 21             	[sp+4] = r1
- 2005ce8:    c1 ff 32 58 08 02 	r1 = 34101298 <fm1_enter_uboot.k+0x966 : 2085832 >
+ 2005ce8:    c1 ff 2f 58 08 02 	r1 = 34101295 <fm1_enter_uboot.k+0x962 : 208582e >
  2005cee:    81 22             	[sp+8] = r1
  2005cf0:    c1 ff 37 51 08 02 	r1 = 34099511 <fm1_enter_uboot.k+0x26A : 2085136 >
  2005cf6:    81 23             	[sp+12] = r1
  2005cf8:    c1 ff 52 51 08 02 	r1 = 34099538 <fm1_enter_uboot.k+0x286 : 2085152 >
  2005cfe:    81 24             	[sp+16] = r1
- 2005d00:    c1 ff db 62 08 02 	r1 = 34104027 <fm1_enter_uboot.k+0x140E : 20862da >
+ 2005d00:    c1 ff d8 62 08 02 	r1 = 34104024 <fm1_enter_uboot.k+0x140C : 20862d8 >
  2005d06:    81 25             	[sp+20] = r1
- 2005d08:    c1 ff 38 58 08 02 	r1 = 34101304 <fm1_enter_uboot.k+0x96C : 2085838 >
+ 2005d08:    c1 ff 35 58 08 02 	r1 = 34101301 <fm1_enter_uboot.k+0x968 : 2085834 >
  2005d0e:    81 26             	[sp+24] = r1
- 2005d10:    c1 ff 3e 58 08 02 	r1 = 34101310 <fm1_enter_uboot.k+0x972 : 208583e >
+ 2005d10:    c1 ff 3b 58 08 02 	r1 = 34101307 <fm1_enter_uboot.k+0x96E : 208583a >
  2005d16:    81 27             	[sp+28] = r1
- 2005d18:    c1 ff 47 58 08 02 	r1 = 34101319 <fm1_enter_uboot.k+0x97A : 2085846 >
+ 2005d18:    c1 ff 44 58 08 02 	r1 = 34101316 <fm1_enter_uboot.k+0x978 : 2085844 >
  2005d1e:    81 28             	[sp+32] = r1
- 2005d20:    c1 ff 4f 58 08 02 	r1 = 34101327 <fm1_enter_uboot.k+0x982 : 208584e >
+ 2005d20:    c1 ff 4c 58 08 02 	r1 = 34101324 <fm1_enter_uboot.k+0x980 : 208584c >
  2005d26:    81 29             	[sp+36] = r1
- 2005d28:    c1 ff 57 58 08 02 	r1 = 34101335 <fm1_enter_uboot.k+0x98A : 2085856 >
+ 2005d28:    c1 ff 54 58 08 02 	r1 = 34101332 <fm1_enter_uboot.k+0x988 : 2085854 >
  2005d2e:    81 2a             	[sp+40] = r1
- 2005d30:    c1 ff 60 58 08 02 	r1 = 34101344 <fm1_enter_uboot.k+0x994 : 2085860 >
+ 2005d30:    c1 ff 5d 58 08 02 	r1 = 34101341 <fm1_enter_uboot.k+0x990 : 208585c >
  2005d36:    81 2b             	[sp+44] = r1
- 2005d38:    c1 ff 65 58 08 02 	r1 = 34101349 <fm1_enter_uboot.k+0x998 : 2085864 >
+ 2005d38:    c1 ff 62 58 08 02 	r1 = 34101346 <fm1_enter_uboot.k+0x996 : 2085862 >
  2005d3e:    81 2c             	[sp+48] = r1
  2005d40:    89 80             	r1 = sp + 0
  2005d42:    d8 ec 1a 00       	r0 = [r1+r0<<2]
  2005d46:    04 9c             	goto 56 <rf_target_name+0xAE : 2005d80 >
  2005d48:    bf ea 56 ee       	call -9044 <voice_kind : 20039f8 >
  2005d4c:    80 f8 04 34       	if (r0 != 26) goto 8 <rf_target_name+0x86 : 2005d58 >
- 2005d50:    c0 ff 70 58 08 02 	r0 = 34101360 <fm1_enter_uboot.k+0x9A4 : 2085870 >
+ 2005d50:    c0 ff 6d 58 08 02 	r0 = 34101357 <fm1_enter_uboot.k+0x9A0 : 208586c >
  2005d56:    04 94             	goto 40 <rf_target_name+0xAE : 2005d80 >
  2005d58:    c1 ff 98 62 06 02 	r1 = 33972888 <timbre_labels : 2066298 >
  2005d5e:    00 fd 02 28       	ifs (r0 >= 20) goto 4 <rf_target_name+0x94 : 2005d66 >
@@ -8303,10 +8303,10 @@ rf_target_name:
  2005d6a:    d7 ec 00 0a       	r0 = [r0+-96]
  2005d6e:    04 88             	goto 16 <rf_target_name+0xAE : 2005d80 >
  2005d70:    30 ed 06 10       	ifs (r0 >= 6) {
- 2005d74:    c0 ff 7e 58 08 02 		r0 = 34101374
-                               	} else { <fm1_enter_uboot.k+0x9B2 : 208587e >
- 2005d7a:    c0 ff 79 58 08 02 		r0 = 34101369
-                               	} <fm1_enter_uboot.k+0x9AC : 2085878 >
+ 2005d74:    c0 ff 7b 58 08 02 		r0 = 34101371
+                               	} else { <fm1_enter_uboot.k+0x9AE : 208587a >
+ 2005d7a:    c0 ff 76 58 08 02 		r0 = 34101366
+                               	} <fm1_enter_uboot.k+0x9AA : 2085876 >
  2005d80:    02 8d             	sp += 52
  2005d82:    00 04             	pc = [sp++]
 
@@ -9163,7 +9163,7 @@ slot_name:
  20066ac:    d8 ee 00 22       	r2 = b[r0+r2] (u)
  20066b0:    82 f8 0d 04       	if (r2 != 2) goto 26 <slot_name+0x58 : 20066ce >
  20066b4:    40 20             	r0 = 0
- 20066b6:    c2 ff 67 5c 08 02 	r2 = 34102375 <fm1_enter_uboot.k+0xD9A : 2085c66 >
+ 20066b6:    c2 ff 64 5c 08 02 	r2 = 34102372 <fm1_enter_uboot.k+0xD98 : 2085c64 >
  20066bc:    d8 ee 00 32       	r3 = b[r0+r2] (u)
  20066c0:    d8 ee 11 30       	b[r1+r0] = r3
  20066c4:    c0 21             	r0 += 1
@@ -9467,7 +9467,7 @@ draw:
  20069cc:    40 20             	r0 = 0
  20069ce:    80 21             	[sp+4] = r0
  20069d0:    7b 30             	r3 = 240
- 20069d2:    c2 ff ba 54 08 02 	r2 = 34100410 <fm1_enter_uboot.k+0x5EE : 20854ba >
+ 20069d2:    c2 ff b7 54 08 02 	r2 = 34100407 <fm1_enter_uboot.k+0x5EA : 20854b6 >
  20069d8:    c4 ff cb f5 00 00 	r4 = 62923 <subsf3.c+0xF5CA : f5ca >
  20069de:    58 38             	r0 = 120
  20069e0:    41 3e             	r1 = 30
@@ -9510,7 +9510,7 @@ draw:
  2006a40:    bf ea a2 f6       	call -4796 <panel_text : 2005788 >
  2006a44:    43 d6             	r3 = r4  #
  2006a46:    85 21             		 [sp+4] = r5
- 2006a48:    c2 ff cc 54 08 02 	r2 = 34100428 <fm1_enter_uboot.k+0x600 : 20854cc >
+ 2006a48:    c2 ff c9 54 08 02 	r2 = 34100425 <fm1_enter_uboot.k+0x5FC : 20854c8 >
  2006a4e:    58 38             	r0 = 120
  2006a50:    59 36             	r1 = 118
  2006a52:    86 20             	[sp] = r6
@@ -9573,11 +9573,11 @@ draw:
  2006afa:    d0 ec d8 0d       	r0 = [r13+216]
  2006afe:    b0 ee 00 60       	ifs (r0 <= 0) {
  2006b02:    c3 ff c8 e2 00 00 		r3 = 58056 <subsf3.c+0xE2C8 : e2c8 >
- 2006b08:    c2 ff f4 54 08 02 		r2 = 34100468
-                               	} else { <fm1_enter_uboot.k+0x628 : 20854f4 >
+ 2006b08:    c2 ff f1 54 08 02 		r2 = 34100465
+                               	} else { <fm1_enter_uboot.k+0x624 : 20854f0 >
  2006b0e:    c3 ff cb f5 00 00 		r3 = 62923 <subsf3.c+0xF5CA : f5ca >
- 2006b14:    c2 ff e2 54 08 02 		r2 = 34100450
-                               	} <fm1_enter_uboot.k+0x616 : 20854e2 >
+ 2006b14:    c2 ff df 54 08 02 		r2 = 34100447
+                               	} <fm1_enter_uboot.k+0x612 : 20854de >
  2006b1a:    44 20             	r4 = 0
  2006b1c:    84 21             	[sp+4] = r4
  2006b1e:    7d 30             	r5 = 240
@@ -9589,10 +9589,10 @@ draw:
  2006b2e:    84 21             	[sp+4] = r4
  2006b30:    85 20             	[sp] = r5
  2006b32:    b0 ee 00 10       	ifs (r0 <= 0) {
- 2006b36:    c2 ff 0f 55 08 02 		r2 = 34100495
-                               	} else { <fm1_enter_uboot.k+0x642 : 208550e >
- 2006b3c:    c2 ff 06 55 08 02 		r2 = 34100486
-                               	} <fm1_enter_uboot.k+0x63A : 2085506 >
+ 2006b36:    c2 ff 0c 55 08 02 		r2 = 34100492
+                               	} else { <fm1_enter_uboot.k+0x640 : 208550c >
+ 2006b3c:    c2 ff 03 55 08 02 		r2 = 34100483
+                               	} <fm1_enter_uboot.k+0x636 : 2085502 >
  2006b42:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  2006b48:    58 38             	r0 = 120
  2006b4a:    51 3a             	r1 = 90
@@ -9819,7 +9819,7 @@ draw:
                                	}
  2006e08:    80 21             	[sp+4] = r0
  2006e0a:    7b 30             	r3 = 240
- 2006e0c:    c2 ff e1 57 08 02 	r2 = 34101217 <fm1_enter_uboot.k+0x914 : 20857e0 >
+ 2006e0c:    c2 ff de 57 08 02 	r2 = 34101214 <fm1_enter_uboot.k+0x912 : 20857de >
  2006e12:    c9 ff 16 be 00 00 	r9 = 48662 <subsf3.c+0xBE16 : be16 >
  2006e18:    58 38             	r0 = 120
  2006e1a:    41 24             	r1 = 4
@@ -9892,7 +9892,7 @@ draw:
  2006ed2:    43 f0 0f 7c       	r3 = 31759  # <subsf3.c+0x7C0E : 7c0e >
  2006ed6:    84 21             		 [sp+4] = r4
  2006ed8:    7d 30             	r5 = 240
- 2006eda:    c2 ff f2 57 08 02 	r2 = 34101234 <fm1_enter_uboot.k+0x926 : 20857f2 >
+ 2006eda:    c2 ff ef 57 08 02 	r2 = 34101231 <fm1_enter_uboot.k+0x922 : 20857ee >
  2006ee0:    50 20             	r0 = 64
  2006ee2:    51 3c             	r1 = 92
  2006ee4:    85 20             	[sp] = r5
@@ -9959,7 +9959,7 @@ draw:
  2006fa4:    43 f0 0f 7c       	r3 = 31759  # <subsf3.c+0x7C0E : 7c0e >
  2006fa8:    80 21             		 [sp+4] = r0
  2006faa:    7c 30             	r4 = 240
- 2006fac:    c2 ff fa 57 08 02 	r2 = 34101242 <fm1_enter_uboot.k+0x92E : 20857fa >
+ 2006fac:    c2 ff f7 57 08 02 	r2 = 34101239 <fm1_enter_uboot.k+0x92A : 20857f6 >
  2006fb2:    68 32             	r0 = 178
  2006fb4:    59 38             	r1 = 120
  2006fb6:    c0 ea 13 0c       	goto 6182 <.GJTIE127_4_4_+0x1DE : 20087e0 >
@@ -10088,10 +10088,10 @@ draw:
  2007126:    ce ff 4c 89 c0 01 	r14 = 29395276 <knob : 1c0894c >
  200712c:    00 3f             	r0 = [sp+124]
  200712e:    b0 ee 04 10       	ifs (r0 <= 4) {
- 2007132:    c2 ff e1 58 08 02 		r2 = 34101473
-                               	} else { <fm1_enter_uboot.k+0xA14 : 20858e0 >
- 2007138:    c2 ff c9 58 08 02 		r2 = 34101449
-                               	} <fm1_enter_uboot.k+0x9FC : 20858c8 >
+ 2007132:    c2 ff de 58 08 02 		r2 = 34101470
+                               	} else { <fm1_enter_uboot.k+0xA12 : 20858de >
+ 2007138:    c2 ff c6 58 08 02 		r2 = 34101446
+                               	} <fm1_enter_uboot.k+0x9FA : 20858c6 >
  200713e:    c0 ea f8 09       	goto 5104 <.GJTIE127_2_2_+0x15A : 2008532 >
  2007142:    c0 ff 4c 89 c0 01 	r0 = 29395276 <knob : 1c0894c >
  2007148:    d2 ec 02 73       	r7 = [++r0=560]
@@ -10107,7 +10107,7 @@ draw:
                                	}
  2007164:    80 21             	[sp+4] = r0
  2007166:    7e 30             	r6 = 240
- 2007168:    c2 ff 5b 57 08 02 	r2 = 34101083 <fm1_enter_uboot.k+0x88E : 208575a >
+ 2007168:    c2 ff 58 57 08 02 	r2 = 34101080 <fm1_enter_uboot.k+0x88C : 2085758 >
  200716e:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  2007174:    58 38             	r0 = 120
  2007176:    41 24             	r1 = 4
@@ -10191,7 +10191,7 @@ draw:
  2007254:    85 f8 b2 dd       	if (r5 != 110) goto -156 <.GJTIE127_0_0_+0x70A : 20071bc >
  2007258:    45 20             	r5 = 0
  200725a:    7c 30             	r4 = 240
- 200725c:    c2 ff 72 57 08 02 	r2 = 34101106 <fm1_enter_uboot.k+0x8A6 : 2085772 >
+ 200725c:    c2 ff 6f 57 08 02 	r2 = 34101103 <fm1_enter_uboot.k+0x8A2 : 208576e >
  2007262:    48 3e             	r0 = 62
  2007264:    59 38             	r1 = 120
  2007266:    43 e0 0f 7c       	r3 = 31759 <subsf3.c+0x7C0E : 7c0e >
@@ -10258,10 +10258,10 @@ draw:
  200731e:    78 30             	r0 = 240
  2007320:    80 20             	[sp] = r0
  2007322:    3a e8 00 10       	if (r10 == 0) {
- 2007326:    c2 ff 83 57 08 02 		r2 = 34101123
-                               	} else { <fm1_enter_uboot.k+0x8B6 : 2085782 >
- 200732c:    c2 ff 7b 57 08 02 		r2 = 34101115
-                               	} <fm1_enter_uboot.k+0x8AE : 208577a >
+ 2007326:    c2 ff 80 57 08 02 		r2 = 34101120
+                               	} else { <fm1_enter_uboot.k+0x8B4 : 2085780 >
+ 200732c:    c2 ff 78 57 08 02 		r2 = 34101112
+                               	} <fm1_enter_uboot.k+0x8AC : 2085778 >
  2007332:    68 32             	r0 = 178
  2007334:    c0 ea 75 05       	goto 2794 <.GJTIE127_1_1_+0x8BE : 2007e22 >
  2007338:    c0 ff 4c 89 c0 01 	r0 = 29395276 <knob : 1c0894c >
@@ -10293,7 +10293,7 @@ draw:
                                	}
  2007382:    80 21             	[sp+4] = r0
  2007384:    7c 30             	r4 = 240
- 2007386:    c2 ff 08 58 08 02 	r2 = 34101256 <fm1_enter_uboot.k+0x93C : 2085808 >
+ 2007386:    c2 ff 05 58 08 02 	r2 = 34101253 <fm1_enter_uboot.k+0x938 : 2085804 >
  200738c:    c3 ff cb f5 00 00 	r3 = 62923 <subsf3.c+0xF5CA : f5ca >
  2007392:    58 38             	r0 = 120
  2007394:    41 24             	r1 = 4
@@ -10403,10 +10403,10 @@ draw:
  20074b2:    ce ff 4c 89 c0 01 	r14 = 29395276 <knob : 1c0894c >
  20074b8:    00 3e             	r0 = [sp+120]
  20074ba:    30 e8 00 10       	if (r0 == 0) {
- 20074be:    c2 ff 1d 58 08 02 		r2 = 34101277
-                               	} else { <fm1_enter_uboot.k+0x950 : 208581c >
- 20074c4:    c2 ff 11 58 08 02 		r2 = 34101265
-                               	} <fm1_enter_uboot.k+0x944 : 2085810 >
+ 20074be:    c2 ff 1a 58 08 02 		r2 = 34101274
+                               	} else { <fm1_enter_uboot.k+0x94E : 208581a >
+ 20074c4:    c2 ff 0e 58 08 02 		r2 = 34101262
+                               	} <fm1_enter_uboot.k+0x942 : 208580e >
  20074ca:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  20074d0:    58 38             	r0 = 120
  20074d2:    59 34             	r1 = 116
@@ -10419,7 +10419,7 @@ draw:
                                	}
  20074e6:    80 21             	[sp+4] = r0
  20074e8:    7c 30             	r4 = 240
- 20074ea:    c2 ff 26 58 08 02 	r2 = 34101286 <fm1_enter_uboot.k+0x95A : 2085826 >
+ 20074ea:    c2 ff 23 58 08 02 	r2 = 34101283 <fm1_enter_uboot.k+0x956 : 2085822 >
  20074f0:    c3 ff cb f5 00 00 	r3 = 62923 <subsf3.c+0xF5CA : f5ca >
  20074f6:    58 38             	r0 = 120
  20074f8:    41 24             	r1 = 4
@@ -10571,7 +10571,7 @@ draw:
                                	}
  200769a:    80 21             	[sp+4] = r0
  200769c:    7c 30             	r4 = 240
- 200769e:    c2 ff a9 59 08 02 	r2 = 34101673 <fm1_enter_uboot.k+0xADC : 20859a8 >
+ 200769e:    c2 ff a6 59 08 02 	r2 = 34101670 <fm1_enter_uboot.k+0xADA : 20859a6 >
  20076a4:    c3 ff cb f5 00 00 	r3 = 62923 <subsf3.c+0xF5CA : f5ca >
  20076aa:    58 38             	r0 = 120
  20076ac:    41 24             	r1 = 4
@@ -10732,7 +10732,7 @@ draw:
  2007878:    40 20             	r0 = 0
  200787a:    80 21             	[sp+4] = r0
  200787c:    7c 30             	r4 = 240
- 200787e:    c2 ff b4 59 08 02 	r2 = 34101684 <fm1_enter_uboot.k+0xAE8 : 20859b4 >
+ 200787e:    c2 ff b1 59 08 02 	r2 = 34101681 <fm1_enter_uboot.k+0xAE4 : 20859b0 >
  2007884:    a4 8b             	goto 662 <.GJTIE127_1_1_+0x5B8 : 2007b1c >
  2007886:    d0 ec d8 16       	r1 = [r13+104]
  200788a:    50 3f             	r0 = 95
@@ -10766,10 +10766,10 @@ draw:
  20078e4:    42 34             	r2 = 20
  20078e6:    bf ea d8 c8       	call -28240 <memcpy : 2000a9a >
  20078ea:    b4 e8 00 10       	if (r4 != 0) {
- 20078ee:    c4 ff dc 59 08 02 		r4 = 34101724
-                               	} else { <fm1_enter_uboot.k+0xB10 : 20859dc >
- 20078f4:    c4 ff d1 59 08 02 		r4 = 34101713
-                               	} <fm1_enter_uboot.k+0xB04 : 20859d0 >
+ 20078ee:    c4 ff d9 59 08 02 		r4 = 34101721
+                               	} else { <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 20078f4:    c4 ff ce 59 08 02 		r4 = 34101710
+                               	} <fm1_enter_uboot.k+0xB02 : 20859ce >
  20078fa:    50 60             	r0 = [r5+0] 
  20078fc:    00 ff 00 00 ab 08 	if (r0 == 0) goto 4438 <.GJTIE127_4_4_+0x456 : 2008a58 >
  2007902:    40 2b             	r0 = 11
@@ -10777,10 +10777,10 @@ draw:
  2007908:    00 ff 00 00 a5 08 	if (r0 == 0) goto 4426 <.GJTIE127_4_4_+0x456 : 2008a58 >
  200790e:    d0 ec 64 08       	r0 = [r6+132]
  2007912:    30 e8 00 10       	if (r0 == 0) {
- 2007916:    c4 ff f0 59 08 02 		r4 = 34101744
-                               	} else { <fm1_enter_uboot.k+0xB24 : 20859f0 >
- 200791c:    c4 ff e7 59 08 02 		r4 = 34101735
-                               	} <fm1_enter_uboot.k+0xB1A : 20859e6 >
+ 2007916:    c4 ff ed 59 08 02 		r4 = 34101741
+                               	} else { <fm1_enter_uboot.k+0xB20 : 20859ec >
+ 200791c:    c4 ff e4 59 08 02 		r4 = 34101732
+                               	} <fm1_enter_uboot.k+0xB18 : 20859e4 >
  2007922:    c0 ff b0 8b c0 01 	r0 = 29395888 <app_audio_p : 1c08bb0 >
  2007928:    00 68             	r0 = [r0+32] 
  200792a:    0b ff 00 00 94 08 	ifs (r0 < 0) goto 4392 <.GJTIE127_4_4_+0x456 : 2008a58 >
@@ -10831,7 +10831,7 @@ draw:
                                	}
  20079a8:    80 21             	[sp+4] = r0
  20079aa:    7c 30             	r4 = 240
- 20079ac:    c2 ff 0b 59 08 02 	r2 = 34101515 <fm1_enter_uboot.k+0xA3E : 208590a >
+ 20079ac:    c2 ff 08 59 08 02 	r2 = 34101512 <fm1_enter_uboot.k+0xA3C : 2085908 >
  20079b2:    c3 ff cb f5 00 00 	r3 = 62923 <subsf3.c+0xF5CA : f5ca >
  20079b8:    58 38             	r0 = 120
  20079ba:    41 24             	r1 = 4
@@ -10963,7 +10963,7 @@ draw:
  2007b38:    4b f0 f0 00       	r11 = 240  # <subsf3.c+0xF0 : f0 >
  2007b3c:    80 21             		 [sp+4] = r0
  2007b3e:    7c 30             	r4 = 240
- 2007b40:    c2 ff 1a 59 08 02 	r2 = 34101530 <fm1_enter_uboot.k+0xA4E : 208591a >
+ 2007b40:    c2 ff 17 59 08 02 	r2 = 34101527 <fm1_enter_uboot.k+0xA4A : 2085916 >
  2007b46:    c3 ff cb f5 00 00 	r3 = 62923 <subsf3.c+0xF5CA : f5ca >
  2007b4c:    58 38             	r0 = 120
  2007b4e:    41 24             	r1 = 4
@@ -11018,7 +11018,7 @@ draw:
  2007be8:    40 20             		r0 = 0
                                	}
  2007bea:    90 e1 00 0c       	r0 = r0 | r12
- 2007bee:    c2 ff 2c 59 08 02 	r2 = 34101548 <fm1_enter_uboot.k+0xA60 : 208592c >
+ 2007bee:    c2 ff 29 59 08 02 	r2 = 34101545 <fm1_enter_uboot.k+0xA5C : 2085928 >
  2007bf4:    30 e8 01 c0       	if (r0 == 1) {
  2007bf8:    d8 ee 50 09       		r0 = b[r5+r9] (u)
  2007bfc:    70 e1 fc 00       		r0 = r0 & 0xFFFFFF03
@@ -11105,7 +11105,7 @@ draw:
                                	}
  2007cf4:    80 21             	[sp+4] = r0
  2007cf6:    7c 30             	r4 = 240
- 2007cf8:    c2 ff 8f 57 08 02 	r2 = 34101135 <fm1_enter_uboot.k+0x8C2 : 208578e >
+ 2007cf8:    c2 ff 8c 57 08 02 	r2 = 34101132 <fm1_enter_uboot.k+0x8C0 : 208578c >
  2007cfe:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  2007d04:    58 38             	r0 = 120
  2007d06:    41 24             	r1 = 4
@@ -11165,10 +11165,10 @@ draw:
  2007daa:    78 30             	r0 = 240
  2007dac:    80 20             	[sp] = r0
  2007dae:    36 e8 00 10       	if (r6 == 0) {
- 2007db2:    c2 ff b8 57 08 02 		r2 = 34101176
-                               	} else { <fm1_enter_uboot.k+0x8EC : 20857b8 >
- 2007db8:    c2 ff a0 57 08 02 		r2 = 34101152
-                               	} <fm1_enter_uboot.k+0x8D4 : 20857a0 >
+ 2007db2:    c2 ff b5 57 08 02 		r2 = 34101173
+                               	} else { <fm1_enter_uboot.k+0x8E8 : 20857b4 >
+ 2007db8:    c2 ff 9d 57 08 02 		r2 = 34101149
+                               	} <fm1_enter_uboot.k+0x8D0 : 208579c >
  2007dbe:    58 38             	r0 = 120
  2007dc0:    51 2e             	r1 = 78
  2007dc2:    43 e0 0f 7c       	r3 = 31759 <subsf3.c+0x7C0E : 7c0e >
@@ -11201,10 +11201,10 @@ draw:
  2007e0c:    78 30             	r0 = 240
  2007e0e:    80 20             	[sp] = r0
  2007e10:    38 e8 00 10       	if (r8 == 0) {
- 2007e14:    c2 ff d7 57 08 02 		r2 = 34101207
-                               	} else { <fm1_enter_uboot.k+0x90A : 20857d6 >
- 2007e1a:    c2 ff c0 57 08 02 		r2 = 34101184
-                               	} <fm1_enter_uboot.k+0x8F4 : 20857c0 >
+ 2007e14:    c2 ff d4 57 08 02 		r2 = 34101204
+                               	} else { <fm1_enter_uboot.k+0x908 : 20857d4 >
+ 2007e1a:    c2 ff bd 57 08 02 		r2 = 34101181
+                               	} <fm1_enter_uboot.k+0x8F0 : 20857bc >
  2007e20:    58 38             	r0 = 120
  2007e22:    59 38             	r1 = 120
  2007e24:    43 e0 0f 7c       	r3 = 31759 <subsf3.c+0x7C0E : 7c0e >
@@ -11212,7 +11212,7 @@ draw:
  2007e2c:    50 3f             	r0 = 95
  2007e2e:    80 21             	[sp+4] = r0
  2007e30:    6c 3e             	r4 = 190
- 2007e32:    c2 ff 24 55 08 02 	r2 = 34100516 <fm1_enter_uboot.k+0x658 : 2085524 >
+ 2007e32:    c2 ff 21 55 08 02 	r2 = 34100513 <fm1_enter_uboot.k+0x654 : 2085520 >
  2007e38:    c3 ff cb f5 00 00 	r3 = 62923 <subsf3.c+0xF5CA : f5ca >
  2007e3e:    58 38             	r0 = 120
  2007e40:    41 24             	r1 = 4
@@ -11279,7 +11279,7 @@ draw:
  2007f10:    50 ee 13 35       	r3 = b[r1+83] (u)
  2007f14:    21 16             	r1 = r2
  2007f16:    83 43             	if (r3 != 0) goto 6 <.GJTIE127_1_1_+0x9BA : 2007f1e >
- 2007f18:    c1 ff 77 55 08 02 	r1 = 34100599 <fm1_enter_uboot.k+0x6AA : 2085576 >
+ 2007f18:    c1 ff 74 55 08 02 	r1 = 34100596 <fm1_enter_uboot.k+0x6A8 : 2085574 >
  2007f1e:    80 41             	if (r0 != 0) goto 2 <.GJTIE127_1_1_+0x9BE : 2007f22 >
  2007f20:    12 16             	r2 = r1
  2007f22:    c0 ff 20 e3 c1 01 	r0 = 29483808 <uac : 1c1e320 >
@@ -11333,7 +11333,7 @@ draw:
  2007f9c:    80 21             	[sp+4] = r0
  2007f9e:    78 30             	r0 = 240
  2007fa0:    80 20             	[sp] = r0
- 2007fa2:    c2 ff 0e 5a 08 02 	r2 = 34101774 <fm1_enter_uboot.k+0xB42 : 2085a0e >
+ 2007fa2:    c2 ff 0b 5a 08 02 	r2 = 34101771 <fm1_enter_uboot.k+0xB3E : 2085a0a >
  2007fa8:    c3 ff cb f5 00 00 	r3 = 62923 <subsf3.c+0xF5CA : f5ca >
  2007fae:    58 38             	r0 = 120
  2007fb0:    41 22             	r1 = 2
@@ -11522,7 +11522,7 @@ draw:
  20081ca:    43 f0 a3 41       	r3 = 16803  # <subsf3.c+0x41A2 : 41a2 >
  20081ce:    84 21             		 [sp+4] = r4
  20081d0:    7c 30             	r4 = 240
- 20081d2:    c2 ff fc 59 08 02 	r2 = 34101756 <fm1_enter_uboot.k+0xB30 : 20859fc >
+ 20081d2:    c2 ff f9 59 08 02 	r2 = 34101753 <fm1_enter_uboot.k+0xB2C : 20859f8 >
  20081d8:    48 28             	r0 = 40
  20081da:    41 3a             	r1 = 26
  20081dc:    84 20             	[sp] = r4
@@ -11595,7 +11595,7 @@ draw:
  20082ac:    c5 ff 50 db c1 01 	r5 = 29481808 <in_audio : 1c1db50 >
  20082b2:    ce ff 4c 89 c0 01 	r14 = 29395276 <knob : 1c0894c >
  20082b8:    80 43             	if (r0 != 0) goto 6 <.GJTIE127_3_3_+0x332 : 20082c0 >
- 20082ba:    c2 ff 1d 5a 08 02 	r2 = 34101789 <fm1_enter_uboot.k+0xB50 : 2085a1c >
+ 20082ba:    c2 ff 1a 5a 08 02 	r2 = 34101786 <fm1_enter_uboot.k+0xB4E : 2085a1a >
  20082c0:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  20082c6:    50 3a             	r0 = 90
  20082c8:    59 3e             	r1 = 126
@@ -11607,7 +11607,7 @@ draw:
  20082da:    40 20             	r0 = 0
  20082dc:    80 21             	[sp+4] = r0
  20082de:    7c 30             	r4 = 240
- 20082e0:    c2 ff 24 5a 08 02 	r2 = 34101796 <fm1_enter_uboot.k+0xB58 : 2085a24 >
+ 20082e0:    c2 ff 21 5a 08 02 	r2 = 34101793 <fm1_enter_uboot.k+0xB54 : 2085a20 >
  20082e6:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  20082ec:    68 3e             	r0 = 190
  20082ee:    59 3e             	r1 = 126
@@ -11628,7 +11628,7 @@ draw:
  2008320:    a5 92             	goto 1700 <.GJTIE127_4_4_+0x3C4 : 20089c6 >
  2008322:    39 4d             	r1 = b[r3+13] (u)
  2008324:    50 ee d0 08       	r0 = b[r13+128] (u)
- 2008328:    c2 ff 86 55 08 02 	r2 = 34100614 <fm1_enter_uboot.k+0x6BA : 2085586 >
+ 2008328:    c2 ff 83 55 08 02 	r2 = 34100611 <fm1_enter_uboot.k+0x6B6 : 2085582 >
  200832e:    01 ff 01 10 08 01 	if (r1 != 1) goto 528 <.GJTIE127_2_2_+0x16C : 2008544 >
  2008334:    37 d6             	r7 = r3  #
  2008336:    39 45             		 r1 = b[r3+5] (u)
@@ -11638,7 +11638,7 @@ draw:
  2008346:    c0 ff 20 e3 c1 01 	r0 = 29483808 <uac : 1c1e320 >
  200834c:    50 ee 0c 19       	r1 = b[r0+156] (u)
  2008350:    50 ee 0d 09       	r0 = b[r0+157] (u)
- 2008354:    c2 ff 93 55 08 02 	r2 = 34100627 <fm1_enter_uboot.k+0x6C6 : 2085592 >
+ 2008354:    c2 ff 90 55 08 02 	r2 = 34100624 <fm1_enter_uboot.k+0x6C4 : 2085590 >
  200835a:    00 ff 00 10 ad 02 	if (r1 == 0) goto 1370 <.GJTIE127_4_4_+0x2B8 : 20088ba >
  2008360:    00 ff 00 00 aa 02 	if (r0 == 0) goto 1364 <.GJTIE127_4_4_+0x2B8 : 20088ba >
  2008366:    c1 ff 20 e3 c1 01 	r1 = 29483808 <uac : 1c1e320 >
@@ -11648,10 +11648,10 @@ draw:
  200837c:    50 ee 10 12       	r1 = b[r1+32] (u)
  2008380:    00 ff 00 10 20 1b 	if (r1 == 0) goto 13888 <.GJTIE127_5_5_+0x878 : 200b9c6 >
  2008386:    35 e8 00 10       	if (r5 == 0) {
- 200838a:    c2 ff ab 55 08 02 		r2 = 34100651
-                               	} else { <fm1_enter_uboot.k+0x6DE : 20855aa >
- 2008390:    c2 ff a3 55 08 02 		r2 = 34100643
-                               	} <fm1_enter_uboot.k+0x6D6 : 20855a2 >
+ 200838a:    c2 ff a8 55 08 02 		r2 = 34100648
+                               	} else { <fm1_enter_uboot.k+0x6DC : 20855a8 >
+ 2008390:    c2 ff a0 55 08 02 		r2 = 34100640
+                               	} <fm1_enter_uboot.k+0x6D4 : 20855a0 >
  2008396:    45 91             	goto 1314 <.GJTIE127_4_4_+0x2B8 : 20088ba >
  2008398:    30 e1 ff 3f       	r0 = r3 + -1
  200839c:    08 ff 18 00 7a 15 	if (r0 > 24) goto 10996 <.GJTIE127_6_6_+0x1A78 : 200ae96 >
@@ -11704,15 +11704,15 @@ draw:
  2008400:    78 30             	r0 = 240
  2008402:    80 20             	[sp] = r0
  2008404:    b3 e8 07 10       	if (r3 != 7) {
- 2008408:    c2 ff 0f 5c 08 02 		r2 = 34102287
-                               	} else { <fm1_enter_uboot.k+0xD42 : 2085c0e >
- 200840e:    c2 ff fa 5b 08 02 		r2 = 34102266
-                               	} <fm1_enter_uboot.k+0xD2E : 2085bfa >
+ 2008408:    c2 ff 0c 5c 08 02 		r2 = 34102284
+                               	} else { <fm1_enter_uboot.k+0xD40 : 2085c0c >
+ 200840e:    c2 ff f7 5b 08 02 		r2 = 34102263
+                               	} <fm1_enter_uboot.k+0xD2A : 2085bf6 >
  2008414:    4d 16             	r13 = r4
  2008416:    d7 16             	r7 = r13
  2008418:    33 e8 08 00       	if (r3 == 8) {
- 200841c:    c2 ff f1 5b 08 02 		r2 = 34102257
-                               	} <fm1_enter_uboot.k+0xD24 : 2085bf0 >
+ 200841c:    c2 ff ee 5b 08 02 		r2 = 34102254
+                               	} <fm1_enter_uboot.k+0xD22 : 2085bee >
  2008422:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  2008428:    58 38             	r0 = 120
  200842a:    41 24             	r1 = 4
@@ -11802,12 +11802,12 @@ draw:
  200850e:    43 f0 0f 7c       	r3 = 31759  # <subsf3.c+0x7C0E : 7c0e >
  2008512:    80 21             		 [sp+4] = r0
  2008514:    7c 30             	r4 = 240
- 2008516:    c2 ff b7 58 08 02 	r2 = 34101431 <fm1_enter_uboot.k+0x9EA : 20858b6 >
+ 2008516:    c2 ff b4 58 08 02 	r2 = 34101428 <fm1_enter_uboot.k+0x9E8 : 20858b4 >
  200851c:    58 38             	r0 = 120
  200851e:    51 20             	r1 = 64
  2008520:    84 20             	[sp] = r4
  2008522:    bf ea 31 e9       	call -11678 <panel_text : 2005788 >
- 2008526:    c2 ff d8 59 08 02 	r2 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 2008526:    c2 ff d5 59 08 02 	r2 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
  200852c:    ce ff 4c 89 c0 01 	r14 = 29395276 <knob : 1c0894c >
  2008532:    40 20             	r0 = 0
  2008534:    80 21             	[sp+4] = r0
@@ -11817,11 +11817,11 @@ draw:
  2008540:    59 38             	r1 = 120
  2008542:    a4 8e             	goto 668 <.GJTIE127_4_4_+0x1DE : 20087e0 >
  2008544:    20 ea 01 00       	if ((r0 & 0x1) == 0) {
- 2008548:    c2 ff d8 59 08 02 		r2 = 34101720
-                               	} <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 2008548:    c2 ff d5 59 08 02 		r2 = 34101717
+                               	} <fm1_enter_uboot.k+0xB08 : 20859d4 >
  200854e:    04 83             	goto 6 <.GJTIE127_2_2_+0x17E : 2008556 >
- 2008550:    c2 ff 69 55 08 02 	r2 = 34100585 <fm1_enter_uboot.k+0x69C : 2085568 >
- 2008556:    c6 ff c7 63 08 02 	r6 = 34104263 <gap_name.HEX+0x49 : 20863c6 >
+ 2008550:    c2 ff 66 55 08 02 	r2 = 34100582 <fm1_enter_uboot.k+0x69A : 2085566 >
+ 2008556:    c6 ff c4 63 08 02 	r6 = 34104260 <gap_name.HEX+0x4A : 20863c4 >
  200855c:    37 16             	r7 = r3
  200855e:    d4 97             	goto 878 <.GJTIE127_4_4_+0x2CC : 20088ce >
  2008560:    22 22             	r2 = [sp+136]
@@ -12038,10 +12038,10 @@ draw:
  20087b8:    04 8b             	goto 22 <.GJTIE127_4_4_+0x1CE : 20087d0 >
  20087ba:    ce ff 4c 89 c0 01 	r14 = 29395276 <knob : 1c0894c >
  20087c0:    b0 e8 09 10       	if (r0 != 9) {
- 20087c4:    c2 ff 51 5c 08 02 		r2 = 34102353
-                               	} else { <fm1_enter_uboot.k+0xD84 : 2085c50 >
- 20087ca:    c2 ff 46 5c 08 02 		r2 = 34102342
-                               	} <fm1_enter_uboot.k+0xD7A : 2085c46 >
+ 20087c4:    c2 ff 4e 5c 08 02 		r2 = 34102350
+                               	} else { <fm1_enter_uboot.k+0xD82 : 2085c4e >
+ 20087ca:    c2 ff 43 5c 08 02 		r2 = 34102339
+                               	} <fm1_enter_uboot.k+0xD76 : 2085c42 >
  20087d0:    40 20             	r0 = 0
  20087d2:    80 21             	[sp+4] = r0
  20087d4:    7c 30             	r4 = 240
@@ -12073,13 +12073,13 @@ draw:
  2008822:    78 30             	r0 = 240
  2008824:    80 20             	[sp] = r0
  2008826:    3a e8 00 10       	if (r10 == 0) {
- 200882a:    c2 ff b7 5a 08 02 		r2 = 34101943
-                               	} else { <fm1_enter_uboot.k+0xBEA : 2085ab6 >
- 2008830:    c2 ff aa 5a 08 02 		r2 = 34101930
-                               	} <fm1_enter_uboot.k+0xBDE : 2085aaa >
+ 200882a:    c2 ff b4 5a 08 02 		r2 = 34101940
+                               	} else { <fm1_enter_uboot.k+0xBE8 : 2085ab4 >
+ 2008830:    c2 ff a7 5a 08 02 		r2 = 34101927
+                               	} <fm1_enter_uboot.k+0xBDA : 2085aa6 >
  2008836:    33 e8 13 00       	if (r3 == 19) {
- 200883a:    c2 ff 95 5a 08 02 		r2 = 34101909
-                               	} <fm1_enter_uboot.k+0xBC8 : 2085a94 >
+ 200883a:    c2 ff 92 5a 08 02 		r2 = 34101906
+                               	} <fm1_enter_uboot.k+0xBC6 : 2085a92 >
  2008840:    c8 ff cb f5 00 00 	r8 = 62923 <subsf3.c+0xF5CA : f5ca >
  2008846:    58 38             	r0 = 120
  2008848:    41 2a             	r1 = 10
@@ -12122,9 +12122,9 @@ draw:
  20088b0:    c0 ff 20 e3 c1 01 	r0 = 29483808 <uac : 1c1e320 >
  20088b6:    50 ee 0d 09       	r0 = b[r0+157] (u)
  20088ba:    61 ff ff 00 04 00 	if ((r0 & 0xFF) != 0) goto 8 <.GJTIE127_4_4_+0x2C6 : 20088c8 >
- 20088c0:    c6 ff c7 63 08 02 	r6 = 34104263 <gap_name.HEX+0x49 : 20863c6 >
+ 20088c0:    c6 ff c4 63 08 02 	r6 = 34104260 <gap_name.HEX+0x4A : 20863c4 >
  20088c6:    04 83             	goto 6 <.GJTIE127_4_4_+0x2CC : 20088ce >
- 20088c8:    c6 ff c7 55 08 02 	r6 = 34100679 <fm1_enter_uboot.k+0x6FA : 20855c6 >
+ 20088c8:    c6 ff c4 55 08 02 	r6 = 34100676 <fm1_enter_uboot.k+0x6F8 : 20855c4 >
  20088ce:    50 3f             	r0 = 95
  20088d0:    80 21             	[sp+4] = r0
  20088d2:    78 26             	r0 = 230
@@ -12151,10 +12151,10 @@ draw:
  200890a:    05 56             	if (r5 == 0) goto 44 <.GJTIE127_4_4_+0x336 : 2008938 >
  200890c:    c1 ff 80 bb 00 00 	r1 = 48000 <subsf3.c+0xBB80 : bb80 >
  2008912:    94 e8 00 11       	if (r4 != r1) {
- 2008916:    c1 ff 39 55 08 02 		r1 = 34100537
-                               	} else { <fm1_enter_uboot.k+0x66C : 2085538 >
- 200891c:    c1 ff 30 55 08 02 		r1 = 34100528
-                               	} <fm1_enter_uboot.k+0x664 : 2085530 >
+ 2008916:    c1 ff 36 55 08 02 		r1 = 34100534
+                               	} else { <fm1_enter_uboot.k+0x66A : 2085536 >
+ 200891c:    c1 ff 2d 55 08 02 		r1 = 34100525
+                               	} <fm1_enter_uboot.k+0x660 : 208552c >
  2008922:    12 07             	r2 = b[r1++=1] (u)
  2008924:    02 49             	if (r2 == 0) goto 18 <.GJTIE127_4_4_+0x336 : 2008938 >
  2008926:    f8 e8 7b 33       	r3 = sp + 891
@@ -12169,10 +12169,10 @@ draw:
  2008942:    80 4a             	if (r0 != 0) goto 20 <.GJTIE127_4_4_+0x356 : 2008958 >
  2008944:    d2 ec e0 02       	r0 = [r14+544]
  2008948:    b0 e8 02 10       	if (r0 != 2) {
- 200894c:    c2 ff c7 63 08 02 		r2 = 34104263
-                               	} else { <gap_name.HEX+0x49 : 20863c6 >
- 2008952:    c2 ff 44 55 08 02 		r2 = 34100548
-                               	} <fm1_enter_uboot.k+0x678 : 2085544 >
+ 200894c:    c2 ff c4 63 08 02 		r2 = 34104260
+                               	} else { <gap_name.HEX+0x4A : 20863c4 >
+ 2008952:    c2 ff 41 55 08 02 		r2 = 34100545
+                               	} <fm1_enter_uboot.k+0x674 : 2085540 >
  2008958:    43 f0 0f 7c       	r3 = 31759  # <subsf3.c+0x7C0E : 7c0e >
  200895c:    84 21             		 [sp+4] = r4
  200895e:    7d 26             	r5 = 230
@@ -12212,7 +12212,7 @@ draw:
  20089b8:    42 16             	r2 = r4
  20089ba:    bf ea 8b e6       	call -13034 <cv_rect : 20056d4 >
  20089be:    24 98             	goto 176 <.GJTIE127_4_4_+0x46E : 2008a70 >
- 20089c0:    ce ff d8 59 08 02 	r14 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 20089c0:    ce ff d5 59 08 02 	r14 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
  20089c6:    46 20             	r6 = 0
  20089c8:    45 d6             	r5 = r4  #
  20089ca:    86 21             		 [sp+4] = r6
@@ -12306,17 +12306,17 @@ draw:
  2008ad0:    80 21             	[sp+4] = r0
  2008ad2:    86 20             	[sp] = r6
  2008ad4:    31 e8 00 10       	if (r1 == 0) {
- 2008ad8:    c2 ff ec 53 08 02 		r2 = 34100204
-                               	} else { <fm1_enter_uboot.k+0x520 : 20853ec >
- 2008ade:    c2 ff de 53 08 02 		r2 = 34100190
-                               	} <fm1_enter_uboot.k+0x512 : 20853de >
+ 2008ad8:    c2 ff e9 53 08 02 		r2 = 34100201
+                               	} else { <fm1_enter_uboot.k+0x51C : 20853e8 >
+ 2008ade:    c2 ff db 53 08 02 		r2 = 34100187
+                               	} <fm1_enter_uboot.k+0x50E : 20853da >
  2008ae4:    c8 ff cb f5 00 00 	r8 = 62923 <subsf3.c+0xF5CA : f5ca >
  2008aea:    58 38             	r0 = 120
  2008aec:    41 26             	r1 = 6
  2008aee:    83 16             	r3 = r8
  2008af0:    bf ea 4a e6       	call -13164 <panel_text : 2005788 >
  2008af4:    d0 e9 01 60       	d[sp] = r7_r6
- 2008af8:    c2 ff f8 53 08 02 	r2 = 34100216 <fm1_enter_uboot.k+0x52C : 20853f8 >
+ 2008af8:    c2 ff f5 53 08 02 	r2 = 34100213 <fm1_enter_uboot.k+0x528 : 20853f4 >
  2008afe:    c9 ff 16 be 00 00 	r9 = 48662 <subsf3.c+0xBE16 : be16 >
  2008b04:    50 31             	r0 = 81
  2008b06:    49 22             	r1 = 34
@@ -12373,10 +12373,10 @@ draw:
  2008ba2:    79 30             	r1 = 240
  2008ba4:    81 20             	[sp] = r1
  2008ba6:    30 e8 00 10       	if (r0 == 0) {
- 2008baa:    c2 ff 24 54 08 02 		r2 = 34100260
-                               	} else { <fm1_enter_uboot.k+0x558 : 2085424 >
- 2008bb0:    c2 ff 04 54 08 02 		r2 = 34100228
-                               	} <fm1_enter_uboot.k+0x538 : 2085404 >
+ 2008baa:    c2 ff 21 54 08 02 		r2 = 34100257
+                               	} else { <fm1_enter_uboot.k+0x554 : 2085420 >
+ 2008bb0:    c2 ff 01 54 08 02 		r2 = 34100225
+                               	} <fm1_enter_uboot.k+0x534 : 2085400 >
  2008bb6:    83 16             	r3 = r8
  2008bb8:    58 38             	r0 = 120
  2008bba:    59 31             	r1 = 113
@@ -12555,7 +12555,7 @@ draw:
  2008d92:    de e9 a0 b0       	b[sp+160] = r11
  2008d96:    12 55             	if (r2 == 0) goto 106 <.GJTIE127_4_4_+0x800 : 2008e02 >
  2008d98:    d0 e9 01 a0       	d[sp] = r11_r10
- 2008d9c:    c2 ff 43 54 08 02 	r2 = 34100291 <fm1_enter_uboot.k+0x576 : 2085442 >
+ 2008d9c:    c2 ff 40 54 08 02 	r2 = 34100288 <fm1_enter_uboot.k+0x574 : 2085440 >
  2008da2:    c8 ff 16 be 00 00 	r8 = 48662 <subsf3.c+0xBE16 : be16 >
  2008da8:    58 38             	r0 = 120
  2008daa:    41 34             	r1 = 20
@@ -12592,7 +12592,7 @@ draw:
  2008e0c:    80 f8 0d 04       	if (r0 != 2) goto 26 <.GJTIE127_4_4_+0x828 : 2008e2a >
  2008e10:    d0 ec e8 11       	r1 = [r14+24]
  2008e14:    81 4a             	if (r1 != 0) goto 20 <.GJTIE127_4_4_+0x828 : 2008e2a >
- 2008e16:    c0 ff 79 54 08 02 	r0 = 34100345 <fm1_enter_uboot.k+0x5AC : 2085478 >
+ 2008e16:    c0 ff 76 54 08 02 	r0 = 34100342 <fm1_enter_uboot.k+0x5AA : 2085476 >
  2008e1c:    04 8b             	goto 22 <.GJTIE127_4_4_+0x832 : 2008e34 >
  2008e1e:    d0 ec e8 11       	r1 = [r14+24]
  2008e22:    02 36             	r2 = [sp+88]
@@ -12602,7 +12602,7 @@ draw:
  2008e34:    a0 23             	[sp+140] = r0
  2008e36:    d0 ec e8 01       	r0 = [r14+24]
  2008e3a:    d1 ec dc 14       	r1 = [r13+332]
- 2008e3e:    cb ff 8c 54 08 02 	r11 = 34100364 <fm1_enter_uboot.k+0x5C0 : 208548c >
+ 2008e3e:    cb ff 89 54 08 02 	r11 = 34100361 <fm1_enter_uboot.k+0x5BC : 2085488 >
  2008e44:    82 f8 01 06       	if (r2 != 3) goto 2 <.GJTIE127_4_4_+0x848 : 2008e4a >
  2008e48:    81 45             	if (r1 != 0) goto 10 <.GJTIE127_4_4_+0x852 : 2008e54 >
  2008e4a:    c1 ff d8 f5 04 02 	r1 = 33879512 <draw.modes : 204f5d8 >
@@ -12660,7 +12660,7 @@ draw:
  2008efa:    a0 e0 da c0       	r0 = 0xDA - r12
  2008efe:    b4 e0 02 d4       	r13 = r0 - r4
  2008f02:    5e e8 19 00       	if ((r14 & 1) == 0) goto 50 <.GJTIE127_4_4_+0x936 : 2008f38 >
- 2008f06:    cb ff 96 53 08 02 	r11 = 34100118 <fm1_enter_uboot.k+0x4CA : 2085396 >
+ 2008f06:    cb ff 93 53 08 02 	r11 = 34100115 <fm1_enter_uboot.k+0x4C6 : 2085392 >
  2008f0c:    41 20             	r1 = 0
  2008f0e:    b0 16             	r0 = r11
  2008f10:    bf ea 20 ec       	call -10176 <ptext_w : 2006754 >
@@ -12814,7 +12814,7 @@ draw:
  20090de:    c0 ea f6 06       	goto 3564 <.GJTIE127_6_6_+0xAB0 : 2009ece >
  20090e2:    8b f8 0d 02       	if (r11 != 1) goto 26 <.GJTIE127_4_4_+0xAFE : 2009100 >
  20090e6:    82 f8 0b 1e       	if (r2 != 15) goto 22 <.GJTIE127_4_4_+0xAFE : 2009100 >
- 20090ea:    cd ff db 5d 08 02 	r13 = 34102747 <fm1_enter_uboot.k+0xF0E : 2085dda >
+ 20090ea:    cd ff d8 5d 08 02 	r13 = 34102744 <fm1_enter_uboot.k+0xF0C : 2085dd8 >
  20090f0:    01 ff 00 40 ee 06 	if (r4 != 0) goto 3548 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  20090f6:    cd ff 85 4f 08 02 	r13 = 34099077 <fm1_enter_uboot.k+0xB8 : 2084f84 >
  20090fc:    c0 ea e9 06       	goto 3538 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
@@ -12823,7 +12823,7 @@ draw:
  2009108:    e1 e1 0a 40       	r1 = r4 * 0xA
  200910c:    f8 e8 92 d0       	r13 = sp + 146
  2009110:    d0 16             	r0 = r13
- 2009112:    c2 ff 6f 61 08 02 	r2 = 34103663 <fm1_enter_uboot.k+0x12A2 : 208616e >
+ 2009112:    c2 ff 6c 61 08 02 	r2 = 34103660 <fm1_enter_uboot.k+0x12A0 : 208616c >
  2009118:    bf ea 9b eb       	call -10442 <tenths_text : 2006852 >
  200911c:    c0 ea d9 06       	goto 3506 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  2009120:    8b f8 0a 04       	if (r11 != 2) goto 20 <.GJTIE127_4_4_+0xB36 : 2009138 >
@@ -12835,9 +12835,9 @@ draw:
  2009134:    c0 ea cd 06       	goto 3482 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  2009138:    8b f8 0d 06       	if (r11 != 3) goto 26 <.GJTIE127_4_4_+0xB54 : 2009156 >
  200913c:    82 f8 0b 26       	if (r2 != 19) goto 22 <.GJTIE127_4_4_+0xB54 : 2009156 >
- 2009140:    cd ff 8c 54 08 02 	r13 = 34100364 <fm1_enter_uboot.k+0x5C0 : 208548c >
+ 2009140:    cd ff 89 54 08 02 	r13 = 34100361 <fm1_enter_uboot.k+0x5BC : 2085488 >
  2009146:    01 ff 00 40 c3 06 	if (r4 != 0) goto 3462 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
- 200914c:    cd ff e3 5d 08 02 	r13 = 34102755 <fm1_enter_uboot.k+0xF16 : 2085de2 >
+ 200914c:    cd ff e0 5d 08 02 	r13 = 34102752 <fm1_enter_uboot.k+0xF14 : 2085de0 >
  2009152:    c0 ea be 06       	goto 3452 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  2009156:    8b f8 10 04       	if (r11 != 2) goto 32 <.GJTIE127_4_4_+0xB78 : 200917a >
  200915a:    82 f8 0e 26       	if (r2 != 19) goto 28 <.GJTIE127_4_4_+0xB78 : 200917a >
@@ -12923,14 +12923,14 @@ draw:
  2009236:    80 f8 1a 04       	if (r0 != 2) goto 52 <.GJTIE127_4_4_+0xC6C : 200926e >
  200923a:    00 37             	r0 = [sp+92]
  200923c:    80 f8 17 32       	if (r0 != 25) goto 46 <.GJTIE127_4_4_+0xC6C : 200926e >
- 2009240:    c0 ff e7 5d 08 02 	r0 = 34102759 <fm1_enter_uboot.k+0xF1A : 2085de6 >
+ 2009240:    c0 ff e4 5d 08 02 	r0 = 34102756 <fm1_enter_uboot.k+0xF18 : 2085de4 >
  2009246:    d4 e9 b5 04       	[sp+1204] = r0
  200924a:    00 30             	r0 = [sp+64]
- 200924c:    c1 ff ec 5d 08 02 	r1 = 34102764 <fm1_enter_uboot.k+0xF20 : 2085dec >
+ 200924c:    c1 ff e9 5d 08 02 	r1 = 34102761 <fm1_enter_uboot.k+0xF1C : 2085de8 >
  2009252:    81 61             	[r0+4] = r1
- 2009254:    c1 ff f0 5d 08 02 	r1 = 34102768 <fm1_enter_uboot.k+0xF24 : 2085df0 >
+ 2009254:    c1 ff ed 5d 08 02 	r1 = 34102765 <fm1_enter_uboot.k+0xF20 : 2085dec >
  200925a:    81 62             	[r0+8] = r1
- 200925c:    c1 ff f7 5d 08 02 	r1 = 34102775 <fm1_enter_uboot.k+0xF2A : 2085df6 >
+ 200925c:    c1 ff f4 5d 08 02 	r1 = 34102772 <fm1_enter_uboot.k+0xF28 : 2085df4 >
  2009262:    81 63             	[r0+12] = r1
  2009264:    f8 e8 b4 04       	r0 = sp + 1204
  2009268:    d8 ec 0a d4       	r13 = [r0+r4<<2]
@@ -12943,7 +12943,7 @@ draw:
  2009280:    e1 e1 32 40       	r1 = r4 * 0x32
  2009284:    f8 e8 92 d0       	r13 = sp + 146
  2009288:    d0 16             	r0 = r13
- 200928a:    c2 ff 6f 61 08 02 	r2 = 34103663 <fm1_enter_uboot.k+0x12A2 : 208616e >
+ 200928a:    c2 ff 6c 61 08 02 	r2 = 34103660 <fm1_enter_uboot.k+0x12A0 : 208616c >
  2009290:    44 9a             	goto 308 <.GJTIE127_4_4_+0xDC4 : 20093c6 >
  2009292:    00 37             	r0 = [sp+92]
  2009294:    80 f8 27 3a       	if (r0 != 29) goto 78 <.GJTIE127_4_4_+0xCE4 : 20092e6 >
@@ -12951,20 +12951,20 @@ draw:
  200929a:    00 f8 81 00       	if (r0 == 0) goto 258 <.GJTIE127_4_4_+0xD9E : 20093a0 >
  200929e:    00 38             	r0 = [sp+96]
  20092a0:    80 f8 94 02       	if (r0 != 1) goto 296 <.GJTIE127_4_4_+0xDCA : 20093cc >
- 20092a4:    c0 ff e7 5d 08 02 	r0 = 34102759 <fm1_enter_uboot.k+0xF1A : 2085de6 >
+ 20092a4:    c0 ff e4 5d 08 02 	r0 = 34102756 <fm1_enter_uboot.k+0xF18 : 2085de4 >
  20092aa:    d4 e9 99 04       	[sp+1176] = r0
  20092ae:    00 2e             	r0 = [sp+56]
- 20092b0:    c1 ff ec 5d 08 02 	r1 = 34102764 <fm1_enter_uboot.k+0xF20 : 2085dec >
+ 20092b0:    c1 ff e9 5d 08 02 	r1 = 34102761 <fm1_enter_uboot.k+0xF1C : 2085de8 >
  20092b6:    81 61             	[r0+4] = r1
- 20092b8:    c1 ff fe 5d 08 02 	r1 = 34102782 <fm1_enter_uboot.k+0xF32 : 2085dfe >
+ 20092b8:    c1 ff fb 5d 08 02 	r1 = 34102779 <fm1_enter_uboot.k+0xF2E : 2085dfa >
  20092be:    81 62             	[r0+8] = r1
- 20092c0:    c1 ff 05 5e 08 02 	r1 = 34102789 <fm1_enter_uboot.k+0xF38 : 2085e04 >
+ 20092c0:    c1 ff 02 5e 08 02 	r1 = 34102786 <fm1_enter_uboot.k+0xF36 : 2085e02 >
  20092c6:    81 63             	[r0+12] = r1
- 20092c8:    c1 ff f0 5d 08 02 	r1 = 34102768 <fm1_enter_uboot.k+0xF24 : 2085df0 >
+ 20092c8:    c1 ff ed 5d 08 02 	r1 = 34102765 <fm1_enter_uboot.k+0xF20 : 2085dec >
  20092ce:    81 64             	[r0+16] = r1
- 20092d0:    c1 ff 0c 5e 08 02 	r1 = 34102796 <fm1_enter_uboot.k+0xF40 : 2085e0c >
+ 20092d0:    c1 ff 09 5e 08 02 	r1 = 34102793 <fm1_enter_uboot.k+0xF3C : 2085e08 >
  20092d6:    81 65             	[r0+20] = r1
- 20092d8:    c1 ff 10 5e 08 02 	r1 = 34102800 <fm1_enter_uboot.k+0xF44 : 2085e10 >
+ 20092d8:    c1 ff 0d 5e 08 02 	r1 = 34102797 <fm1_enter_uboot.k+0xF40 : 2085e0c >
  20092de:    81 66             	[r0+24] = r1
  20092e0:    f8 e8 98 04       	r0 = sp + 1176
  20092e4:    e7 81             	goto -126 <.GJTIE127_4_4_+0xC66 : 2009268 >
@@ -12972,24 +12972,24 @@ draw:
  20092e8:    90 4c             	if (r0 != 0) goto 88 <.GJTIE127_4_4_+0xD40 : 2009342 >
  20092ea:    00 37             	r0 = [sp+92]
  20092ec:    80 f8 29 3c       	if (r0 != 30) goto 82 <.GJTIE127_4_4_+0xD40 : 2009342 >
- 20092f0:    c0 ff d8 59 08 02 	r0 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 20092f0:    c0 ff d5 59 08 02 	r0 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
  20092f6:    d4 e9 75 04       	[sp+1140] = r0
  20092fa:    00 2f             	r0 = [sp+60]
- 20092fc:    c1 ff 17 5e 08 02 	r1 = 34102807 <fm1_enter_uboot.k+0xF4A : 2085e16 >
+ 20092fc:    c1 ff 14 5e 08 02 	r1 = 34102804 <fm1_enter_uboot.k+0xF48 : 2085e14 >
  2009302:    81 61             	[r0+4] = r1
- 2009304:    c1 ff 1f 5e 08 02 	r1 = 34102815 <fm1_enter_uboot.k+0xF52 : 2085e1e >
+ 2009304:    c1 ff 1c 5e 08 02 	r1 = 34102812 <fm1_enter_uboot.k+0xF50 : 2085e1c >
  200930a:    81 62             	[r0+8] = r1
- 200930c:    c1 ff 27 5e 08 02 	r1 = 34102823 <fm1_enter_uboot.k+0xF5A : 2085e26 >
+ 200930c:    c1 ff 24 5e 08 02 	r1 = 34102820 <fm1_enter_uboot.k+0xF58 : 2085e24 >
  2009312:    81 63             	[r0+12] = r1
- 2009314:    c1 ff 2f 5e 08 02 	r1 = 34102831 <fm1_enter_uboot.k+0xF62 : 2085e2e >
+ 2009314:    c1 ff 2c 5e 08 02 	r1 = 34102828 <fm1_enter_uboot.k+0xF60 : 2085e2c >
  200931a:    81 64             	[r0+16] = r1
- 200931c:    c1 ff 37 5e 08 02 	r1 = 34102839 <fm1_enter_uboot.k+0xF6A : 2085e36 >
+ 200931c:    c1 ff 34 5e 08 02 	r1 = 34102836 <fm1_enter_uboot.k+0xF68 : 2085e34 >
  2009322:    81 65             	[r0+20] = r1
- 2009324:    c1 ff 40 5e 08 02 	r1 = 34102848 <fm1_enter_uboot.k+0xF74 : 2085e40 >
+ 2009324:    c1 ff 3d 5e 08 02 	r1 = 34102845 <fm1_enter_uboot.k+0xF70 : 2085e3c >
  200932a:    81 66             	[r0+24] = r1
- 200932c:    c1 ff 49 5e 08 02 	r1 = 34102857 <fm1_enter_uboot.k+0xF7C : 2085e48 >
+ 200932c:    c1 ff 46 5e 08 02 	r1 = 34102854 <fm1_enter_uboot.k+0xF7A : 2085e46 >
  2009332:    81 67             	[r0+28] = r1
- 2009334:    c1 ff 52 5e 08 02 	r1 = 34102866 <fm1_enter_uboot.k+0xF86 : 2085e52 >
+ 2009334:    c1 ff 4f 5e 08 02 	r1 = 34102863 <fm1_enter_uboot.k+0xF82 : 2085e4e >
  200933a:    81 68             	[r0+32] = r1
  200933c:    f8 e8 74 04       	r0 = sp + 1140
  2009340:    c7 93             	goto -218 <.GJTIE127_4_4_+0xC66 : 2009268 >
@@ -12997,24 +12997,24 @@ draw:
  2009344:    80 f8 4b 02       	if (r0 != 1) goto 150 <.GJTIE127_4_4_+0xDDC : 20093de >
  2009348:    00 37             	r0 = [sp+92]
  200934a:    80 f8 48 3e       	if (r0 != 31) goto 144 <.GJTIE127_4_4_+0xDDC : 20093de >
- 200934e:    c0 ff 5b 5e 08 02 	r0 = 34102875 <fm1_enter_uboot.k+0xF8E : 2085e5a >
+ 200934e:    c0 ff 58 5e 08 02 	r0 = 34102872 <fm1_enter_uboot.k+0xF8C : 2085e58 >
  2009354:    d4 e9 51 04       	[sp+1104] = r0
  2009358:    00 2d             	r0 = [sp+52]
- 200935a:    c1 ff 5f 5e 08 02 	r1 = 34102879 <fm1_enter_uboot.k+0xF92 : 2085e5e >
+ 200935a:    c1 ff 5c 5e 08 02 	r1 = 34102876 <fm1_enter_uboot.k+0xF90 : 2085e5c >
  2009360:    81 61             	[r0+4] = r1
- 2009362:    c1 ff 63 5e 08 02 	r1 = 34102883 <fm1_enter_uboot.k+0xF96 : 2085e62 >
+ 2009362:    c1 ff 60 5e 08 02 	r1 = 34102880 <fm1_enter_uboot.k+0xF94 : 2085e60 >
  2009368:    81 62             	[r0+8] = r1
- 200936a:    c1 ff 67 5e 08 02 	r1 = 34102887 <fm1_enter_uboot.k+0xF9A : 2085e66 >
+ 200936a:    c1 ff 64 5e 08 02 	r1 = 34102884 <fm1_enter_uboot.k+0xF98 : 2085e64 >
  2009370:    81 63             	[r0+12] = r1
- 2009372:    c1 ff 6b 5e 08 02 	r1 = 34102891 <fm1_enter_uboot.k+0xF9E : 2085e6a >
+ 2009372:    c1 ff 68 5e 08 02 	r1 = 34102888 <fm1_enter_uboot.k+0xF9C : 2085e68 >
  2009378:    81 64             	[r0+16] = r1
- 200937a:    c1 ff 6f 5e 08 02 	r1 = 34102895 <fm1_enter_uboot.k+0xFA2 : 2085e6e >
+ 200937a:    c1 ff 6c 5e 08 02 	r1 = 34102892 <fm1_enter_uboot.k+0xFA0 : 2085e6c >
  2009380:    81 65             	[r0+20] = r1
- 2009382:    c1 ff 73 5e 08 02 	r1 = 34102899 <fm1_enter_uboot.k+0xFA6 : 2085e72 >
+ 2009382:    c1 ff 70 5e 08 02 	r1 = 34102896 <fm1_enter_uboot.k+0xFA4 : 2085e70 >
  2009388:    81 66             	[r0+24] = r1
- 200938a:    c1 ff 77 5e 08 02 	r1 = 34102903 <fm1_enter_uboot.k+0xFAA : 2085e76 >
+ 200938a:    c1 ff 74 5e 08 02 	r1 = 34102900 <fm1_enter_uboot.k+0xFA8 : 2085e74 >
  2009390:    81 67             	[r0+28] = r1
- 2009392:    c1 ff 7b 5e 08 02 	r1 = 34102907 <fm1_enter_uboot.k+0xFAE : 2085e7a >
+ 2009392:    c1 ff 78 5e 08 02 	r1 = 34102904 <fm1_enter_uboot.k+0xFAC : 2085e78 >
  2009398:    81 68             	[r0+32] = r1
  200939a:    f8 e8 50 04       	r0 = sp + 1104
  200939e:    b7 84             	goto -312 <.GJTIE127_4_4_+0xC66 : 2009268 >
@@ -13030,7 +13030,7 @@ draw:
  20093b6:    d8 ed 08 11       	r1 = h[r0+r1<<1] (u)
  20093ba:    f8 e8 92 d0       	r13 = sp + 146
  20093be:    d0 16             	r0 = r13
- 20093c0:    c2 ff c7 63 08 02 	r2 = 34104263 <gap_name.HEX+0x49 : 20863c6 >
+ 20093c0:    c2 ff c4 63 08 02 	r2 = 34104260 <gap_name.HEX+0x4A : 20863c4 >
  20093c6:    bf ea 44 ea       	call -11128 <tenths_text : 2006852 >
  20093ca:    97 90             	goto -416 <.GJTIE127_4_4_+0xC2A : 200922c >
  20093cc:    00 38             	r0 = [sp+96]
@@ -13043,12 +13043,12 @@ draw:
  20093e0:    80 f8 14 04       	if (r0 != 2) goto 40 <.GJTIE127_4_4_+0xE0A : 200940c >
  20093e4:    00 37             	r0 = [sp+92]
  20093e6:    80 f8 11 3e       	if (r0 != 31) goto 34 <.GJTIE127_4_4_+0xE0A : 200940c >
- 20093ea:    c0 ff f9 58 08 02 	r0 = 34101497 <fm1_enter_uboot.k+0xA2C : 20858f8 >
+ 20093ea:    c0 ff f6 58 08 02 	r0 = 34101494 <fm1_enter_uboot.k+0xA2A : 20858f6 >
  20093f0:    d4 e9 45 04       	[sp+1092] = r0
  20093f4:    00 2c             	r0 = [sp+48]
- 20093f6:    c1 ff 00 59 08 02 	r1 = 34101504 <fm1_enter_uboot.k+0xA34 : 2085900 >
+ 20093f6:    c1 ff fd 58 08 02 	r1 = 34101501 <fm1_enter_uboot.k+0xA30 : 20858fc >
  20093fc:    81 61             	[r0+4] = r1
- 20093fe:    c1 ff 04 59 08 02 	r1 = 34101508 <fm1_enter_uboot.k+0xA38 : 2085904 >
+ 20093fe:    c1 ff 01 59 08 02 	r1 = 34101505 <fm1_enter_uboot.k+0xA34 : 2085900 >
  2009404:    81 62             	[r0+8] = r1
  2009406:    f8 e8 44 04       	r0 = sp + 1092
  200940a:    97 8e             	goto -420 <.GJTIE127_4_4_+0xC66 : 2009268 >
@@ -13074,9 +13074,9 @@ draw:
  200942c:    c0 ff c8 51 08 02 	r0 = 34099656 <fm1_enter_uboot.k+0x2FC : 20851c8 >
  2009432:    d4 e9 39 04       	[sp+1080] = r0
  2009436:    00 2a             	r0 = [sp+40]
- 2009438:    c1 ff 89 5e 08 02 	r1 = 34102921 <fm1_enter_uboot.k+0xFBC : 2085e88 >
+ 2009438:    c1 ff 86 5e 08 02 	r1 = 34102918 <fm1_enter_uboot.k+0xFBA : 2085e86 >
  200943e:    81 61             	[r0+4] = r1
- 2009440:    c1 ff cc 5c 08 02 	r1 = 34102476 <fm1_enter_uboot.k+0xE00 : 2085ccc >
+ 2009440:    c1 ff c9 5c 08 02 	r1 = 34102473 <fm1_enter_uboot.k+0xDFC : 2085cc8 >
  2009446:    81 62             	[r0+8] = r1
  2009448:    f8 e8 38 04       	r0 = sp + 1080
  200944c:    87 8d             	goto -486 <.GJTIE127_4_4_+0xC66 : 2009268 >
@@ -13087,14 +13087,14 @@ draw:
  2009458:    00 f8 83 00       	if (r0 == 0) goto 262 <.GJTIE127_6_6_+0x144 : 2009562 >
  200945c:    00 38             	r0 = [sp+96]
  200945e:    80 f8 ad 02       	if (r0 != 1) goto 346 <.GJTIE127_6_6_+0x19E : 20095bc >
- 2009462:    c0 ff d8 59 08 02 	r0 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 2009462:    c0 ff d5 59 08 02 	r0 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
  2009468:    d4 e9 29 04       	[sp+1064] = r0
  200946c:    00 2b             	r0 = [sp+44]
- 200946e:    c1 ff 9d 5e 08 02 	r1 = 34102941 <fm1_enter_uboot.k+0xFD0 : 2085e9c >
+ 200946e:    c1 ff 9a 5e 08 02 	r1 = 34102938 <fm1_enter_uboot.k+0xFCE : 2085e9a >
  2009474:    81 61             	[r0+4] = r1
- 2009476:    c1 ff 61 5e 08 02 	r1 = 34102881 <fm1_enter_uboot.k+0xF94 : 2085e60 >
+ 2009476:    c1 ff 5e 5e 08 02 	r1 = 34102878 <fm1_enter_uboot.k+0xF92 : 2085e5e >
  200947c:    81 62             	[r0+8] = r1
- 200947e:    c1 ff 28 5d 08 02 	r1 = 34102568 <fm1_enter_uboot.k+0xE5C : 2085d28 >
+ 200947e:    c1 ff 25 5d 08 02 	r1 = 34102565 <fm1_enter_uboot.k+0xE58 : 2085d24 >
  2009484:    81 63             	[r0+12] = r1
  2009486:    f8 e8 28 04       	r0 = sp + 1064
  200948a:    77 8e             	goto -548 <.GJTIE127_4_4_+0xC66 : 2009268 >
@@ -13103,31 +13103,31 @@ draw:
  2009490:    04 fe a4 04       	ifs (r4 > 2) goto 328 <.GJTIE127_6_6_+0x1BE : 20095dc >
  2009494:    80 f8 a2 02       	if (r0 != 1) goto 324 <.GJTIE127_6_6_+0x1BE : 20095dc >
  2009498:    81 f8 a0 1a       	if (r1 != 13) goto 320 <.GJTIE127_6_6_+0x1BE : 20095dc >
- 200949c:    c0 ff a3 5e 08 02 	r0 = 34102947 <fm1_enter_uboot.k+0xFD6 : 2085ea2 >
+ 200949c:    c0 ff a0 5e 08 02 	r0 = 34102944 <fm1_enter_uboot.k+0xFD4 : 2085ea0 >
  20094a2:    d4 e9 f9 03       	[sp+1016] = r0
  20094a6:    01 28             	r1 = [sp+32]
- 20094a8:    c0 ff 28 5d 08 02 	r0 = 34102568 <fm1_enter_uboot.k+0xE5C : 2085d28 >
+ 20094a8:    c0 ff 25 5d 08 02 	r0 = 34102565 <fm1_enter_uboot.k+0xE58 : 2085d24 >
  20094ae:    90 61             	[r1+4] = r0
- 20094b0:    c0 ff a7 5e 08 02 	r0 = 34102951 <fm1_enter_uboot.k+0xFDA : 2085ea6 >
+ 20094b0:    c0 ff a4 5e 08 02 	r0 = 34102948 <fm1_enter_uboot.k+0xFD8 : 2085ea4 >
  20094b6:    90 62             	[r1+8] = r0
- 20094b8:    c0 ff ab 5e 08 02 	r0 = 34102955 <fm1_enter_uboot.k+0xFDE : 2085eaa >
+ 20094b8:    c0 ff a8 5e 08 02 	r0 = 34102952 <fm1_enter_uboot.k+0xFDC : 2085ea8 >
  20094be:    90 63             	[r1+12] = r0
- 20094c0:    c0 ff e0 54 08 02 	r0 = 34100448 <fm1_enter_uboot.k+0x614 : 20854e0 >
+ 20094c0:    c0 ff dd 54 08 02 	r0 = 34100445 <fm1_enter_uboot.k+0x610 : 20854dc >
  20094c6:    90 64             	[r1+16] = r0
- 20094c8:    c0 ff 87 5b 08 02 	r0 = 34102151 <fm1_enter_uboot.k+0xCBA : 2085b86 >
+ 20094c8:    c0 ff 84 5b 08 02 	r0 = 34102148 <fm1_enter_uboot.k+0xCB8 : 2085b84 >
  20094ce:    90 65             	[r1+20] = r0
- 20094d0:    c0 ff 39 5f 08 02 	r0 = 34103097 <fm1_enter_uboot.k+0x106C : 2085f38 >
+ 20094d0:    c0 ff 36 5f 08 02 	r0 = 34103094 <fm1_enter_uboot.k+0x106A : 2085f36 >
  20094d6:    90 66             	[r1+24] = r0
- 20094d8:    c0 ff b0 5e 08 02 	r0 = 34102960 <fm1_enter_uboot.k+0xFE4 : 2085eb0 >
+ 20094d8:    c0 ff ad 5e 08 02 	r0 = 34102957 <fm1_enter_uboot.k+0xFE0 : 2085eac >
  20094de:    90 67             	[r1+28] = r0
- 20094e0:    c0 ff 34 5f 08 02 	r0 = 34103092 <fm1_enter_uboot.k+0x1068 : 2085f34 >
+ 20094e0:    c0 ff 31 5f 08 02 	r0 = 34103089 <fm1_enter_uboot.k+0x1064 : 2085f30 >
  20094e6:    90 68             	[r1+32] = r0
- 20094e8:    c0 ff b4 5e 08 02 	r0 = 34102964 <fm1_enter_uboot.k+0xFE8 : 2085eb4 >
+ 20094e8:    c0 ff b1 5e 08 02 	r0 = 34102961 <fm1_enter_uboot.k+0xFE4 : 2085eb0 >
  20094ee:    90 69             	[r1+36] = r0
- 20094f0:    c0 ff 30 5f 08 02 	r0 = 34103088 <fm1_enter_uboot.k+0x1064 : 2085f30 >
+ 20094f0:    c0 ff 2d 5f 08 02 	r0 = 34103085 <fm1_enter_uboot.k+0x1060 : 2085f2c >
  20094f6:    a0 f0 02 40       	r0 = 0x2 - r4  #
  20094fa:    90 6a             		 [r1+40] = r0
- 20094fc:    c2 ff 2b 5f 08 02 	r2 = 34103083 <fm1_enter_uboot.k+0x105E : 2085f2a >
+ 20094fc:    c2 ff 28 5f 08 02 	r2 = 34103080 <fm1_enter_uboot.k+0x105C : 2085f28 >
  2009502:    01 d6             	r1 = r0  #
  2009504:    92 6b             		 [r1+44] = r2
  2009506:    30 ed 0b 00       	ifs (r0 >= 11) {
@@ -13155,11 +13155,11 @@ draw:
  2009546:    00 38             	r0 = [sp+96]
  2009548:    01 37             	r1 = [sp+92]
  200954a:    80 f8 47 06       	if (r0 != 3) goto 142 <.GJTIE127_6_6_+0x1BE : 20095dc >
- 200954e:    cd ff 80 5e 08 02 	r13 = 34102912 <fm1_enter_uboot.k+0xFB4 : 2085e80 >
+ 200954e:    cd ff 7d 5e 08 02 	r13 = 34102909 <fm1_enter_uboot.k+0xFB0 : 2085e7c >
  2009554:    01 ff 00 40 69 fe 	if (r4 != 0) goto -814 <.GJTIE127_4_4_+0xC2A : 200922c >
- 200955a:    cd ff 84 5e 08 02 	r13 = 34102916 <fm1_enter_uboot.k+0xFB8 : 2085e84 >
+ 200955a:    cd ff 81 5e 08 02 	r13 = 34102913 <fm1_enter_uboot.k+0xFB4 : 2085e80 >
  2009560:    37 85             	goto -822 <.GJTIE127_4_4_+0xC2A : 200922c >
- 2009562:    cd ff 94 5e 08 02 	r13 = 34102932 <fm1_enter_uboot.k+0xFC8 : 2085e94 >
+ 2009562:    cd ff 91 5e 08 02 	r13 = 34102929 <fm1_enter_uboot.k+0xFC4 : 2085e90 >
  2009568:    d4 e9 60 b0       	r11 = [sp+96]
  200956c:    00 ff 00 40 b0 04 	if (r4 == 0) goto 2400 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  2009572:    40 22             	r0 = 2
@@ -13184,7 +13184,7 @@ draw:
  20095a4:    d4 e9 60 b0       	r11 = [sp+96]
  20095a8:    01 37             	r1 = [sp+92]
  20095aa:    8b f8 17 04       	if (r11 != 2) goto 46 <.GJTIE127_6_6_+0x1BE : 20095dc >
- 20095ae:    cd ff 8f 5e 08 02 	r13 = 34102927 <fm1_enter_uboot.k+0xFC2 : 2085e8e >
+ 20095ae:    cd ff 8c 5e 08 02 	r13 = 34102924 <fm1_enter_uboot.k+0xFC0 : 2085e8c >
  20095b4:    00 ff 00 40 8c 04 	if (r4 == 0) goto 2328 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  20095ba:    04 90             	goto 32 <.GJTIE127_6_6_+0x1BE : 20095dc >
  20095bc:    d4 e9 60 b0       	r11 = [sp+96]
@@ -13239,9 +13239,9 @@ draw:
  200964c:    80 f8 ed 2c       	if (r0 != 22) goto 474 <.GJTIE127_6_6_+0x40C : 200982a >
  2009650:    00 38             	r0 = [sp+96]
  2009652:    00 f8 91 00       	if (r0 == 0) goto 290 <.GJTIE127_6_6_+0x35A : 2009778 >
- 2009656:    cd ff eb 5e 08 02 	r13 = 34103019 <fm1_enter_uboot.k+0x101E : 2085eea >
+ 2009656:    cd ff e8 5e 08 02 	r13 = 34103016 <fm1_enter_uboot.k+0x101C : 2085ee8 >
  200965c:    01 ff 00 40 e5 fd 	if (r4 != 0) goto -1078 <.GJTIE127_4_4_+0xC2A : 200922c >
- 2009662:    cd ff ef 5e 08 02 	r13 = 34103023 <fm1_enter_uboot.k+0x1022 : 2085eee >
+ 2009662:    cd ff ec 5e 08 02 	r13 = 34103020 <fm1_enter_uboot.k+0x1020 : 2085eec >
  2009668:    f6 81             	goto -1086 <.GJTIE127_4_4_+0xC2A : 200922c >
  200966a:    40 21             	r0 = 1
  200966c:    41 21             	r1 = 1
@@ -13405,17 +13405,17 @@ draw:
  200980e:    86 8e             	goto -1508 <.GJTIE127_4_4_+0xC2A : 200922c >
  2009810:    00 38             	r0 = [sp+96]
  2009812:    80 f8 0a 06       	if (r0 != 3) goto 20 <.GJTIE127_6_6_+0x40C : 200982a >
- 2009816:    cd ff f4 5e 08 02 	r13 = 34103028 <fm1_enter_uboot.k+0x1028 : 2085ef4 >
+ 2009816:    cd ff f1 5e 08 02 	r13 = 34103025 <fm1_enter_uboot.k+0x1024 : 2085ef0 >
  200981c:    01 ff 00 40 05 fd 	if (r4 != 0) goto -1526 <.GJTIE127_4_4_+0xC2A : 200922c >
- 2009822:    cd ff ea 5b 08 02 	r13 = 34102250 <fm1_enter_uboot.k+0xD1E : 2085bea >
+ 2009822:    cd ff e7 5b 08 02 	r13 = 34102247 <fm1_enter_uboot.k+0xD1A : 2085be6 >
  2009828:    86 81             	goto -1534 <.GJTIE127_4_4_+0xC2A : 200922c >
  200982a:    00 37             	r0 = [sp+92]
  200982c:    80 f8 12 2a       	if (r0 != 21) goto 36 <.GJTIE127_6_6_+0x436 : 2009854 >
- 2009830:    cd ff fb 5e 08 02 	r13 = 34103035 <fm1_enter_uboot.k+0x102E : 2085efa >
- 2009836:    c0 ff 01 5f 08 02 	r0 = 34103041 <fm1_enter_uboot.k+0x1034 : 2085f00 >
+ 2009830:    cd ff f8 5e 08 02 	r13 = 34103032 <fm1_enter_uboot.k+0x102C : 2085ef8 >
+ 2009836:    c0 ff fe 5e 08 02 	r0 = 34103038 <fm1_enter_uboot.k+0x1032 : 2085efe >
  200983c:    84 46             	if (r4 != 0) goto 12 <.GJTIE127_6_6_+0x42C : 200984a >
- 200983e:    cd ff d8 59 08 02 	r13 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
- 2009844:    c0 ff 07 5f 08 02 	r0 = 34103047 <fm1_enter_uboot.k+0x103A : 2085f06 >
+ 200983e:    cd ff d5 59 08 02 	r13 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
+ 2009844:    c0 ff 04 5f 08 02 	r0 = 34103044 <fm1_enter_uboot.k+0x1038 : 2085f04 >
  200984a:    01 38             	r1 = [sp+96]
  200984c:    01 ff 00 10 ed fc 	if (r1 != 0) goto -1574 <.GJTIE127_4_4_+0xC2A : 200922c >
  2009852:    e6 83             	goto -1146 <.GJTIE127_4_4_+0xDD8 : 20093da >
@@ -13423,15 +13423,15 @@ draw:
  2009856:    80 f8 0d 04       	if (r0 != 2) goto 26 <.GJTIE127_6_6_+0x456 : 2009874 >
  200985a:    00 37             	r0 = [sp+92]
  200985c:    80 f8 0a 28       	if (r0 != 20) goto 20 <.GJTIE127_6_6_+0x456 : 2009874 >
- 2009860:    cd ff 8a 53 08 02 	r13 = 34100106 <fm1_enter_uboot.k+0x4BE : 208538a >
+ 2009860:    cd ff 87 53 08 02 	r13 = 34100103 <fm1_enter_uboot.k+0x4BA : 2085386 >
  2009866:    01 ff 00 40 e0 fc 	if (r4 != 0) goto -1600 <.GJTIE127_4_4_+0xC2A : 200922c >
- 200986c:    cd ff d8 59 08 02 	r13 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 200986c:    cd ff d5 59 08 02 	r13 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
  2009872:    66 9c             	goto -1608 <.GJTIE127_4_4_+0xC2A : 200922c >
  2009874:    00 38             	r0 = [sp+96]
  2009876:    00 fe 0e 02       	ifs (r0 > 1) goto 28 <.GJTIE127_6_6_+0x478 : 2009896 >
  200987a:    00 37             	r0 = [sp+92]
  200987c:    80 f8 0b 28       	if (r0 != 20) goto 22 <.GJTIE127_6_6_+0x478 : 2009896 >
- 2009880:    cd ff 0b 5f 08 02 	r13 = 34103051 <fm1_enter_uboot.k+0x103E : 2085f0a >
+ 2009880:    cd ff 08 5f 08 02 	r13 = 34103048 <fm1_enter_uboot.k+0x103C : 2085f08 >
  2009886:    d4 e9 60 b0       	r11 = [sp+96]
  200988a:    00 ff 64 40 21 03 	if (r4 == 100) goto 1602 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  2009890:    e1 e1 0a 40       	r1 = r4 * 0xA
@@ -13442,9 +13442,9 @@ draw:
  200989e:    80 4d             	if (r0 != 0) goto 26 <.GJTIE127_6_6_+0x49C : 20098ba >
  20098a0:    00 37             	r0 = [sp+92]
  20098a2:    80 f8 0a 30       	if (r0 != 24) goto 20 <.GJTIE127_6_6_+0x49C : 20098ba >
- 20098a6:    cd ff 8c 54 08 02 	r13 = 34100364 <fm1_enter_uboot.k+0x5C0 : 208548c >
+ 20098a6:    cd ff 89 54 08 02 	r13 = 34100361 <fm1_enter_uboot.k+0x5BC : 2085488 >
  20098ac:    01 ff 00 40 bd fc 	if (r4 != 0) goto -1670 <.GJTIE127_4_4_+0xC2A : 200922c >
- 20098b2:    cd ff e3 5d 08 02 	r13 = 34102755 <fm1_enter_uboot.k+0xF16 : 2085de2 >
+ 20098b2:    cd ff e0 5d 08 02 	r13 = 34102752 <fm1_enter_uboot.k+0xF14 : 2085de0 >
  20098b8:    56 99             	goto -1678 <.GJTIE127_4_4_+0xC2A : 200922c >
  20098ba:    00 37             	r0 = [sp+92]
  20098bc:    80 f8 09 1a       	if (r0 != 13) goto 18 <.GJTIE127_6_6_+0x4B4 : 20098d2 >
@@ -13472,7 +13472,7 @@ draw:
  20098ee:    84 50             	if (r4 != 0) goto 32 <.GJTIE127_6_6_+0x4F2 : 2009910 >
  20098f0:    21 d9             	r1 |= r2  #
  20098f2:    03 37             		 r3 = [sp+92]
- 20098f4:    cd ff 10 5f 08 02 	r13 = 34103056 <fm1_enter_uboot.k+0x1044 : 2085f10 >
+ 20098f4:    cd ff 0d 5f 08 02 	r13 = 34103053 <fm1_enter_uboot.k+0x1040 : 2085f0c >
  20098fa:    d4 e9 60 b0       	r11 = [sp+96]
  20098fe:    00 ff 00 10 e7 02 	if (r1 == 0) goto 1486 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  2009904:    04 86             	goto 12 <.GJTIE127_6_6_+0x4F4 : 2009912 >
@@ -13505,7 +13505,7 @@ draw:
  200993e:    80 f8 0c 14       	if (r0 != 10) goto 24 <.GJTIE127_6_6_+0x53C : 200995a >
  2009942:    e4 f1 0a 40       	r4 = r4 * 0xA  #
  2009946:    00 37             		 r0 = [sp+92]
- 2009948:    cd ff 0b 5f 08 02 	r13 = 34103051 <fm1_enter_uboot.k+0x103E : 2085f0a >
+ 2009948:    cd ff 08 5f 08 02 	r13 = 34103048 <fm1_enter_uboot.k+0x103C : 2085f08 >
  200994e:    d4 e9 60 b0       	r11 = [sp+96]
  2009952:    01 ff e8 43 04 00 	if (r4 != 1000) goto 8 <.GJTIE127_6_6_+0x542 : 2009960 >
  2009958:    55 9c             	goto 1400 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
@@ -13519,9 +13519,9 @@ draw:
  200996e:    10 41             	if (r0 == 0) goto 66 <.GJTIE127_6_6_+0x594 : 20099b2 >
  2009970:    00 38             	r0 = [sp+96]
  2009972:    80 f8 30 06       	if (r0 != 3) goto 96 <.GJTIE127_6_6_+0x5B8 : 20099d6 >
- 2009976:    cd ff 15 5f 08 02 	r13 = 34103061 <fm1_enter_uboot.k+0x1048 : 2085f14 >
+ 2009976:    cd ff 12 5f 08 02 	r13 = 34103058 <fm1_enter_uboot.k+0x1046 : 2085f12 >
  200997c:    01 ff 00 40 55 fc 	if (r4 != 0) goto -1878 <.GJTIE127_4_4_+0xC2A : 200922c >
- 2009982:    cd ff f4 58 08 02 	r13 = 34101492 <fm1_enter_uboot.k+0xA28 : 20858f4 >
+ 2009982:    cd ff f1 58 08 02 	r13 = 34101489 <fm1_enter_uboot.k+0xA24 : 20858f0 >
  2009988:    26 91             	goto -1886 <.GJTIE127_4_4_+0xC2A : 200922c >
  200998a:    40 2a             	r0 = 10
  200998c:    f4 e1 41 00       	r0 = r4 / r0 (s)
@@ -13867,12 +13867,12 @@ draw:
  2009d5c:    d8 ec 0a 4b       	r4 = [r0+r11<<2]
  2009d60:    8b f8 24 00       	if (r11 != 0) goto 72 <.GJTIE127_6_6_+0x98E : 2009dac >
  2009d64:    82 f8 22 44       	if (r2 != 34) goto 68 <.GJTIE127_6_6_+0x98E : 2009dac >
- 2009d68:    c0 ff d8 59 08 02 	r0 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 2009d68:    c0 ff d5 59 08 02 	r0 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
  2009d6e:    d4 e9 d5 04       	[sp+1236] = r0
  2009d72:    00 33             	r0 = [sp+76]
- 2009d74:    c1 ff 8b 5d 08 02 	r1 = 34102667 <fm1_enter_uboot.k+0xEBE : 2085d8a >
+ 2009d74:    c1 ff 88 5d 08 02 	r1 = 34102664 <fm1_enter_uboot.k+0xEBC : 2085d88 >
  2009d7a:    81 61             	[r0+4] = r1
- 2009d7c:    c1 ff 91 5d 08 02 	r1 = 34102673 <fm1_enter_uboot.k+0xEC4 : 2085d90 >
+ 2009d7c:    c1 ff 8e 5d 08 02 	r1 = 34102670 <fm1_enter_uboot.k+0xEC2 : 2085d8e >
  2009d82:    40 d6             	r0 = r4  #
  2009d84:    81 62             		 [r0+8] = r1
  2009d86:    d4 e9 54 f0       	r15 = [sp+84]
@@ -13892,14 +13892,14 @@ draw:
  2009db0:    ca ff ee fe 07 02 	r10 = 34078446 <eno_menu : 207feee >
  2009db6:    8b f8 23 04       	if (r11 != 2) goto 70 <.GJTIE127_6_6_+0x9E2 : 2009e00 >
  2009dba:    82 f8 21 44       	if (r2 != 34) goto 66 <.GJTIE127_6_6_+0x9E2 : 2009e00 >
- 2009dbe:    c0 ff 38 5d 08 02 	r0 = 34102584 <fm1_enter_uboot.k+0xE6C : 2085d38 >
+ 2009dbe:    c0 ff 35 5d 08 02 	r0 = 34102581 <fm1_enter_uboot.k+0xE68 : 2085d34 >
  2009dc4:    d4 e9 c5 04       	[sp+1220] = r0
  2009dc8:    00 32             	r0 = [sp+72]
- 2009dca:    c1 ff 99 5d 08 02 	r1 = 34102681 <fm1_enter_uboot.k+0xECC : 2085d98 >
+ 2009dca:    c1 ff 96 5d 08 02 	r1 = 34102678 <fm1_enter_uboot.k+0xECA : 2085d96 >
  2009dd0:    81 61             	[r0+4] = r1
- 2009dd2:    c1 ff a0 5d 08 02 	r1 = 34102688 <fm1_enter_uboot.k+0xED4 : 2085da0 >
+ 2009dd2:    c1 ff 9d 5d 08 02 	r1 = 34102685 <fm1_enter_uboot.k+0xED0 : 2085d9c >
  2009dd8:    81 62             	[r0+8] = r1
- 2009dda:    c1 ff a8 5d 08 02 	r1 = 34102696 <fm1_enter_uboot.k+0xEDC : 2085da8 >
+ 2009dda:    c1 ff a5 5d 08 02 	r1 = 34102693 <fm1_enter_uboot.k+0xED8 : 2085da4 >
  2009de0:    40 d6             	r0 = r4  #
  2009de2:    81 63             		 [r0+12] = r1
  2009de4:    d4 e9 58 e0       	r14 = [sp+88]
@@ -13924,18 +13924,18 @@ draw:
                                	}
  2009e14:    84 45             	if (r4 != 0) goto 10 <.GJTIE127_6_6_+0xA02 : 2009e20 >
  2009e16:    10 19             	r0 |= r1
- 2009e18:    cd ff d8 59 08 02 	r13 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 2009e18:    cd ff d5 59 08 02 	r13 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
  2009e1e:    20 59             	if (r0 == 0) goto 178 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  2009e20:    8b f8 0a 06       	if (r11 != 3) goto 20 <.GJTIE127_6_6_+0xA1A : 2009e38 >
  2009e24:    82 f8 08 30       	if (r2 != 24) goto 16 <.GJTIE127_6_6_+0xA1A : 2009e38 >
- 2009e28:    cd ff 8a 53 08 02 	r13 = 34100106 <fm1_enter_uboot.k+0x4BE : 208538a >
+ 2009e28:    cd ff 87 53 08 02 	r13 = 34100103 <fm1_enter_uboot.k+0x4BA : 2085386 >
  2009e2e:    a4 51             	if (r4 != 0) goto 162 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
- 2009e30:    cd ff d8 59 08 02 	r13 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 2009e30:    cd ff d5 59 08 02 	r13 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
  2009e36:    24 8d             	goto 154 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  2009e38:    0b fe 19 04       	ifs (r11 > 2) goto 50 <.GJTIE127_6_6_+0xA50 : 2009e6e >
  2009e3c:    82 f8 17 46       	if (r2 != 35) goto 46 <.GJTIE127_6_6_+0xA50 : 2009e6e >
  2009e40:    8b f8 04 04       	if (r11 != 2) goto 8 <.GJTIE127_6_6_+0xA2E : 2009e4c >
- 2009e44:    cd ff d8 59 08 02 	r13 = 34101720 <fm1_enter_uboot.k+0xB0C : 20859d8 >
+ 2009e44:    cd ff d5 59 08 02 	r13 = 34101717 <fm1_enter_uboot.k+0xB08 : 20859d4 >
  2009e4a:    24 43             	if (r4 == 0) goto 134 <.GJTIE127_6_6_+0xAB4 : 2009ed2 >
  2009e4c:    40 24             	r0 = 4
  2009e4e:    bb e8 02 00       	if (r11 != 2) {
@@ -14010,10 +14010,10 @@ draw:
  2009f24:    8b f8 11 00       	if (r11 != 0) goto 34 <.GJTIE127_6_6_+0xB2C : 2009f4a >
  2009f28:    83 f8 0f 32       	if (r3 != 25) goto 30 <.GJTIE127_6_6_+0xB2C : 2009f4a >
  2009f2c:    bf ea 64 cd       	call -25912 <voice_kind : 20039f8 >
- 2009f30:    c2 ff b5 54 08 02 	r2 = 34100405 <fm1_enter_uboot.k+0x5E8 : 20854b4 >
+ 2009f30:    c2 ff b2 54 08 02 	r2 = 34100402 <fm1_enter_uboot.k+0x5E6 : 20854b2 >
  2009f36:    80 fd 22 10       	ifs (r0 < 8) goto 68 <.GJTIE127_6_6_+0xB60 : 2009f7e >
  2009f3a:    bf ea 5d cd       	call -25926 <voice_kind : 20039f8 >
- 2009f3e:    c2 ff b5 54 08 02 	r2 = 34100405 <fm1_enter_uboot.k+0x5E8 : 20854b4 >
+ 2009f3e:    c2 ff b2 54 08 02 	r2 = 34100402 <fm1_enter_uboot.k+0x5E6 : 20854b2 >
  2009f44:    00 f8 1b 14       	if (r0 == 10) goto 54 <.GJTIE127_6_6_+0xB60 : 2009f7e >
  2009f48:    04 91             	goto 34 <.GJTIE127_6_6_+0xB4E : 2009f6c >
  2009f4a:    00 ff 18 30 a0 f8 	if (r3 == 24) goto -3776 <.GJTIE127_4_4_+0xA8E : 2009090 >
@@ -14054,7 +14054,7 @@ draw:
  2009fb4:    bf ea 42 b3       	call -39292 <cv_blit : 200063c >
  2009fb8:    f0 e8 e0 04       	sp += 1248
  2009fbc:    5f 04             	{pc, r15-r4} = [sp++]
- 2009fbe:    c0 ff 83 54 08 02 	r0 = 34100355 <fm1_enter_uboot.k+0x5B6 : 2085482 >
+ 2009fbe:    c0 ff 80 54 08 02 	r0 = 34100352 <fm1_enter_uboot.k+0x5B4 : 2085480 >
  2009fc4:    ff ea 36 f7       	goto -4500 <.GJTIE127_4_4_+0x832 : 2008e34 >
  2009fc8:    44 20             	r4 = 0
  2009fca:    7d 20             	r5 = 224
@@ -14352,7 +14352,7 @@ draw:
  200a360:    40 20             	r0 = 0
  200a362:    80 21             	[sp+4] = r0
  200a364:    7c 30             	r4 = 240
- 200a366:    c2 ff 95 5b 08 02 	r2 = 34102165 <fm1_enter_uboot.k+0xCC8 : 2085b94 >
+ 200a366:    c2 ff 92 5b 08 02 	r2 = 34102162 <fm1_enter_uboot.k+0xCC6 : 2085b92 >
  200a36c:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  200a372:    58 38             	r0 = 120
  200a374:    59 3b             	r1 = 123
@@ -14379,7 +14379,7 @@ draw:
                                	}
  200a3c4:    80 21             	[sp+4] = r0
  200a3c6:    7c 30             	r4 = 240
- 200a3c8:    c2 ff a0 5b 08 02 	r2 = 34102176 <fm1_enter_uboot.k+0xCD4 : 2085ba0 >
+ 200a3c8:    c2 ff 9d 5b 08 02 	r2 = 34102173 <fm1_enter_uboot.k+0xCD0 : 2085b9c >
  200a3ce:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  200a3d4:    58 38             	r0 = 120
  200a3d6:    41 24             	r1 = 4
@@ -14762,7 +14762,7 @@ draw:
  200a81a:    83 d6             	r3 = r8  #
  200a81c:    84 21             		 [sp+4] = r4
  200a81e:    7d 30             	r5 = 240
- 200a820:    c2 ff 86 5c 08 02 	r2 = 34102406 <fm1_enter_uboot.k+0xDBA : 2085c86 >
+ 200a820:    c2 ff 83 5c 08 02 	r2 = 34102403 <fm1_enter_uboot.k+0xDB6 : 2085c82 >
  200a826:    50 31             	r0 = 81
  200a828:    59 3b             	r1 = 123
  200a82a:    85 20             	[sp] = r5
@@ -14772,7 +14772,7 @@ draw:
  200a834:    70 26             	r0 = 198
  200a836:    59 3b             	r1 = 123
  200a838:    85 20             	[sp] = r5
- 200a83a:    c2 ff f4 58 08 02 	r2 = 34101492 <fm1_enter_uboot.k+0xA28 : 20858f4 >
+ 200a83a:    c2 ff f1 58 08 02 	r2 = 34101489 <fm1_enter_uboot.k+0xA24 : 20858f0 >
  200a840:    ff ea fd f0       	goto -7686 <.GJTIE127_4_4_+0x43C : 2008a3e >
  200a844:    ce ff 4c 89 c0 01 	r14 = 29395276 <knob : 1c0894c >
  200a84a:    d0 ec e0 04       	r0 = [r14+64]
@@ -14789,7 +14789,7 @@ draw:
  200a86c:    bf ea 8c d7       	call -20712 <panel_text : 2005788 >
  200a870:    43 d6             	r3 = r4  #
  200a872:    85 21             		 [sp+4] = r5
- 200a874:    c2 ff 30 5a 08 02 	r2 = 34101808 <fm1_enter_uboot.k+0xB64 : 2085a30 >
+ 200a874:    c2 ff 2d 5a 08 02 	r2 = 34101805 <fm1_enter_uboot.k+0xB60 : 2085a2c >
  200a87a:    60 37             	r0 = 151
  200a87c:    41 22             	r1 = 2
  200a87e:    86 20             	[sp] = r6
@@ -14968,8 +14968,8 @@ draw:
  200aa7e:    3b ed 08 10       	ifs (r11 >= 8) {
  200aa82:    c2 ff 4d 52 08 02 		r2 = 34099789
                                	} else { <fm1_enter_uboot.k+0x380 : 208524c >
- 200aa88:    c2 ff 48 5a 08 02 		r2 = 34101832
-                               	} <fm1_enter_uboot.k+0xB7C : 2085a48 >
+ 200aa88:    c2 ff 45 5a 08 02 		r2 = 34101829
+                               	} <fm1_enter_uboot.k+0xB78 : 2085a44 >
  200aa8e:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  200aa94:    58 38             	r0 = 120
  200aa96:    59 38             	r1 = 120
@@ -15560,7 +15560,7 @@ draw:
                                	}
  200b160:    80 21             	[sp+4] = r0
  200b162:    7b 30             	r3 = 240
- 200b164:    c2 ff ad 53 08 02 	r2 = 34100141 <fm1_enter_uboot.k+0x4E0 : 20853ac >
+ 200b164:    c2 ff aa 53 08 02 	r2 = 34100138 <fm1_enter_uboot.k+0x4DE : 20853aa >
  200b16a:    c8 ff cb f5 00 00 	r8 = 62923 <subsf3.c+0xF5CA : f5ca >
  200b170:    58 38             	r0 = 120
  200b172:    41 27             	r1 = 7
@@ -15620,10 +15620,10 @@ draw:
  200b20a:    79 30             	r1 = 240
  200b20c:    81 20             	[sp] = r1
  200b20e:    30 e8 00 10       	if (r0 == 0) {
- 200b212:    c2 ff cc 53 08 02 		r2 = 34100172
-                               	} else { <fm1_enter_uboot.k+0x500 : 20853cc >
- 200b218:    c2 ff bb 53 08 02 		r2 = 34100155
-                               	} <fm1_enter_uboot.k+0x4EE : 20853ba >
+ 200b212:    c2 ff c9 53 08 02 		r2 = 34100169
+                               	} else { <fm1_enter_uboot.k+0x4FC : 20853c8 >
+ 200b218:    c2 ff b8 53 08 02 		r2 = 34100152
+                               	} <fm1_enter_uboot.k+0x4EC : 20853b8 >
  200b21e:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  200b224:    58 38             	r0 = 120
  200b226:    59 36             	r1 = 118
@@ -15636,7 +15636,7 @@ draw:
  200b23a:    81 20             	[sp] = r1
  200b23c:    ce ff 4c 89 c0 01 	r14 = 29395276 <knob : 1c0894c >
  200b242:    00 43             	if (r0 == 0) goto 6 <.GJTIE127_5_5_+0xFC : 200b24a >
- 200b244:    cc ff 29 5a 08 02 	r12 = 34101801 <fm1_enter_uboot.k+0xB5C : 2085a28 >
+ 200b244:    cc ff 26 5a 08 02 	r12 = 34101798 <fm1_enter_uboot.k+0xB5A : 2085a26 >
  200b24a:    c3 ff 16 be 00 00 	r3 = 48662 <subsf3.c+0xBE16 : be16 >
  200b250:    58 38             	r0 = 120
  200b252:    59 3e             	r1 = 126
@@ -15667,8 +15667,8 @@ draw:
  200b2b6:    c0 ff ec a3 06 02 		r0 = 33989612 <instrument_diagram.titles.304 : 206a3ec >
  200b2bc:    d8 ec 0a 26       		r2 = [r0+r6<<2]
                                	} else {
- 200b2c0:    c2 ff 0c 5b 08 02 		r2 = 34102028
-                               	} <fm1_enter_uboot.k+0xC40 : 2085b0c >
+ 200b2c0:    c2 ff 09 5b 08 02 		r2 = 34102025
+                               	} <fm1_enter_uboot.k+0xC3C : 2085b08 >
  200b2c6:    50 3f             	r0 = 95
  200b2c8:    80 21             	[sp+4] = r0
  200b2ca:    7c 22             	r4 = 226
@@ -16271,7 +16271,7 @@ draw:
  200b9bc:    6c 81             	r4 = r6 + 1
  200b9be:    94 f8 67 b1       	if (r4 != 216) goto -306 <.GJTIE127_5_5_+0x742 : 200b890 >
  200b9c2:    ff ea 55 e8       	goto -12118 <.GJTIE127_4_4_+0x46E : 2008a70 >
- 200b9c6:    c2 ff b5 55 08 02 	r2 = 34100661 <fm1_enter_uboot.k+0x6E8 : 20855b4 >
+ 200b9c6:    c2 ff b2 55 08 02 	r2 = 34100658 <fm1_enter_uboot.k+0x6E6 : 20855b2 >
  200b9cc:    ff ea 75 e7       	goto -12566 <.GJTIE127_4_4_+0x2B8 : 20088ba >
  200b9d0:    c2 ff c2 52 08 02 	r2 = 34099906 <fm1_enter_uboot.k+0x3F6 : 20852c2 >
  200b9d6:    85 21             	[sp+4] = r5
@@ -16437,7 +16437,7 @@ draw:
  200bbb6:    c7 ff ac cb 07 02 	r7 = 34065324 <vu_palette : 207cbac >
  200bbbc:    4c e0 7f 00       	r12 = 127 <subsf3.c+0x7E : 7e >
  200bbc0:    4a e0 f0 00       	r10 = 240 <subsf3.c+0xF0 : f0 >
- 200bbc4:    c8 ff 44 5c 08 02 	r8 = 34102340 <fm1_enter_uboot.k+0xD78 : 2085c44 >
+ 200bbc4:    c8 ff 41 5c 08 02 	r8 = 34102337 <fm1_enter_uboot.k+0xD74 : 2085c40 >
  200bbca:    cf ff 16 be 00 00 	r15 = 48662 <subsf3.c+0xBE16 : be16 >
  200bbd0:    c1 14             	r9 = 0
  200bbd2:    ed e1 78 90       	r13 = r9 * 0x78
@@ -16531,8 +16531,8 @@ draw:
  200bcf4:    80 21             		 [sp+4] = r0
  200bcf6:    d4 e9 01 a0       	[sp] = r10
  200bcfa:    39 e8 00 00       	if (r9 == 0) {
- 200bcfe:    c2 ff 2e 55 08 02 		r2 = 34100526
-                               	} <fm1_enter_uboot.k+0x662 : 208552e >
+ 200bcfe:    c2 ff 2b 55 08 02 		r2 = 34100523
+                               	} <fm1_enter_uboot.k+0x65E : 208552a >
  200bd04:    51 3f             	r1 = 95
  200bd06:    50 16             	r0 = r5
  200bd08:    f3 16             	r3 = r15
@@ -16602,20 +16602,20 @@ draw:
  200bdc6:    00 f8 13 1e       	if (r0 == 15) goto 38 <.GJTIE127_5_5_+0xCA2 : 200bdf0 >
  200bdca:    80 f8 20 16       	if (r0 != 11) goto 64 <.GJTIE127_5_5_+0xCC0 : 200be0e >
  200bdce:    d1 ec 78 09       	r0 = [r7+408]
- 200bdd2:    c2 ff 6b 53 08 02 	r2 = 34100075 <fm1_enter_uboot.k+0x49E : 208536a >
+ 200bdd2:    c2 ff 68 53 08 02 	r2 = 34100072 <fm1_enter_uboot.k+0x49C : 2085368 >
  200bdd8:    00 ff 00 00 bf 02 	if (r0 == 0) goto 1406 <.GJTIE127_5_5_+0x120E : 200c35c >
  200bdde:    d0 ec e8 0b       	r0 = [r14+184]
  200bde2:    00 ff 00 00 ba 02 	if (r0 == 0) goto 1396 <.GJTIE127_5_5_+0x120E : 200c35c >
- 200bde8:    c2 ff 5e 53 08 02 	r2 = 34100062 <fm1_enter_uboot.k+0x492 : 208535e >
+ 200bde8:    c2 ff 5b 53 08 02 	r2 = 34100059 <fm1_enter_uboot.k+0x48E : 208535a >
  200bdee:    55 96             	goto 1388 <.GJTIE127_5_5_+0x120E : 200c35c >
  200bdf0:    50 ee 60 0e       	r0 = b[r6+224] (u)
  200bdf4:    30 e8 00 10       	if (r0 == 0) {
- 200bdf8:    c2 ff 8d 53 08 02 		r2 = 34100109
-                               	} else { <fm1_enter_uboot.k+0x4C0 : 208538c >
- 200bdfe:    c2 ff 85 53 08 02 		r2 = 34100101
-                               	} <fm1_enter_uboot.k+0x4B8 : 2085384 >
+ 200bdf8:    c2 ff 8a 53 08 02 		r2 = 34100106
+                               	} else { <fm1_enter_uboot.k+0x4BE : 208538a >
+ 200bdfe:    c2 ff 82 53 08 02 		r2 = 34100098
+                               	} <fm1_enter_uboot.k+0x4B6 : 2085382 >
  200be04:    55 8b             	goto 1366 <.GJTIE127_5_5_+0x120E : 200c35c >
- 200be06:    c2 ff 76 53 08 02 	r2 = 34100086 <fm1_enter_uboot.k+0x4AA : 2085376 >
+ 200be06:    c2 ff 73 53 08 02 	r2 = 34100083 <fm1_enter_uboot.k+0x4A6 : 2085372 >
  200be0c:    55 87             	goto 1358 <.GJTIE127_5_5_+0x120E : 200c35c >
  200be0e:    01 ff 0c 00 06 01 	if (r0 != 12) goto 524 <.GJTIE127_5_5_+0xED2 : 200c020 >
  200be14:    d0 ec e4 4c       	r4 = [r14+196]
@@ -16625,7 +16625,7 @@ draw:
  200be24:    00 ff 00 00 78 02 	if (r0 == 0) goto 1264 <.GJTIE127_5_5_+0x11CC : 200c31a >
  200be2a:    58 ee 0b 10       	r1 = b[++r0=11] (u)
  200be2e:    01 ff 00 10 76 02 	if (r1 != 0) goto 1260 <.GJTIE127_5_5_+0x11D2 : 200c320 >
- 200be34:    c0 ff 6d 5c 08 02 	r0 = 34102381 <fm1_enter_uboot.k+0xDA0 : 2085c6c >
+ 200be34:    c0 ff 6a 5c 08 02 	r0 = 34102378 <fm1_enter_uboot.k+0xD9E : 2085c6a >
  200be3a:    35 92             	goto 1252 <.GJTIE127_5_5_+0x11D2 : 200c320 >
  200be3c:    f8 e8 d0 23       	r2 = sp + 976
  200be40:    c2 34             	r2 += 20
@@ -16678,8 +16678,8 @@ draw:
  200bed0:    c0 ff e0 c9 07 02 		r0 = 34064864 <picking_view.iv : 207c9e0 >
  200bed6:    d8 ec 0a 26       		r2 = [r0+r6<<2]
                                	} else {
- 200beda:    c2 ff d5 5b 08 02 		r2 = 34102229
-                               	} <fm1_enter_uboot.k+0xD08 : 2085bd4 >
+ 200beda:    c2 ff d2 5b 08 02 		r2 = 34102226
+                               	} <fm1_enter_uboot.k+0xD06 : 2085bd2 >
  200bee0:    44 20             	r4 = 0
  200bee2:    66 f1 80 7b       	r6 = r7 & 0x10000  #
  200bee6:    84 21             		 [sp+4] = r4
@@ -16700,7 +16700,7 @@ draw:
  200bf10:    bf ea 3a cc       	call -26508 <panel_text : 2005788 >
  200bf14:    73 d6             	r3 = r7  #
  200bf16:    84 21             		 [sp+4] = r4
- 200bf18:    c2 ff d4 5c 08 02 	r2 = 34102484 <fm1_enter_uboot.k+0xE08 : 2085cd4 >
+ 200bf18:    c2 ff d1 5c 08 02 	r2 = 34102481 <fm1_enter_uboot.k+0xE04 : 2085cd0 >
  200bf1e:    68 34             	r0 = 180
  200bf20:    41 28             	r1 = 8
  200bf22:    85 20             	[sp] = r5
@@ -16768,14 +16768,14 @@ draw:
  200bfd6:    00 47             	if (r0 == 0) goto 14 <.GJTIE127_5_5_+0xE98 : 200bfe6 >
  200bfd8:    d1 ec 14 02       	r0 = [r1+292]
  200bfdc:    00 44             	if (r0 == 0) goto 8 <.GJTIE127_5_5_+0xE98 : 200bfe6 >
- 200bfde:    c2 ff de 5b 08 02 	r2 = 34102238 <fm1_enter_uboot.k+0xD12 : 2085bde >
+ 200bfde:    c2 ff db 5b 08 02 	r2 = 34102235 <fm1_enter_uboot.k+0xD0E : 2085bda >
  200bfe4:    04 8a             	goto 20 <.GJTIE127_5_5_+0xEAC : 200bffa >
  200bfe6:    d1 ec e8 04       	r0 = [r14+328]
  200bfea:    30 e8 00 10       	if (r0 == 0) {
- 200bfee:    c2 ff d2 57 08 02 		r2 = 34101202
-                               	} else { <fm1_enter_uboot.k+0x906 : 20857d2 >
- 200bff4:    c2 ff e3 5b 08 02 		r2 = 34102243
-                               	} <fm1_enter_uboot.k+0xD16 : 2085be2 >
+ 200bfee:    c2 ff cf 57 08 02 		r2 = 34101199
+                               	} else { <fm1_enter_uboot.k+0x902 : 20857ce >
+ 200bff4:    c2 ff e0 5b 08 02 		r2 = 34102240
+                               	} <fm1_enter_uboot.k+0xD14 : 2085be0 >
  200bffa:    40 20             	r0 = 0
  200bffc:    80 21             	[sp+4] = r0
  200bffe:    7c 30             	r4 = 240
@@ -16789,7 +16789,7 @@ draw:
  200c01a:    10 18             	r0 += r1
  200c01c:    f0 20             	r0 += -64
  200c01e:    04 92             	goto 36 <.GJTIE127_5_5_+0xEF6 : 200c044 >
- 200c020:    c2 ff 9b 53 08 02 	r2 = 34100123 <fm1_enter_uboot.k+0x4CE : 208539a >
+ 200c020:    c2 ff 98 53 08 02 	r2 = 34100120 <fm1_enter_uboot.k+0x4CC : 2085398 >
  200c026:    c4 9a             	goto 820 <.GJTIE127_5_5_+0x120E : 200c35c >
  200c028:    50 a2             	r0 = r5 << 2
  200c02a:    c1 ff 1c a4 06 02 	r1 = 33989660 <ambient_voices : 206a41c >
@@ -16958,7 +16958,7 @@ draw:
  200c204:    c6 21             	r6 += 1
  200c206:    95 f8 e4 df       	if (r5 != 239) goto -56 <.GJTIE127_5_5_+0x1084 : 200c1d2 >
  200c20a:    ff ea 2a f5       	goto -5548 <.GJTIE127_6_6_+0x1844 : 200ac62 >
- 200c20e:    c0 ff 56 5c 08 02 	r0 = 34102358 <fm1_enter_uboot.k+0xD8A : 2085c56 >
+ 200c20e:    c0 ff 53 5c 08 02 	r0 = 34102355 <fm1_enter_uboot.k+0xD86 : 2085c52 >
  200c214:    44 85             	goto 266 <.GJTIE127_5_5_+0x11D2 : 200c320 >
  200c216:    40 f0 68 42       	r0 = 17000  # <subsf3.c+0x4268 : 4268 >
  200c21a:    22 23             		 r2 = [sp+140]
@@ -17052,7 +17052,7 @@ draw:
  200c310:    68 81             	r0 = r6 + 1
  200c312:    90 f8 99 8b       	if (r0 != 197) goto -206 <.GJTIE127_5_5_+0x10FA : 200c248 >
  200c316:    ff ea a4 f4       	goto -5816 <.GJTIE127_6_6_+0x1844 : 200ac62 >
- 200c31a:    c0 ff 67 5c 08 02 	r0 = 34102375 <fm1_enter_uboot.k+0xD9A : 2085c66 >
+ 200c31a:    c0 ff 64 5c 08 02 	r0 = 34102372 <fm1_enter_uboot.k+0xD98 : 2085c64 >
  200c320:    41 20             	r1 = 0
  200c322:    d8 ee 00 21       	r2 = b[r0+r1] (u)
  200c326:    02 4d             	if (r2 == 0) goto 26 <.GJTIE127_5_5_+0x11F4 : 200c342 >
@@ -21059,7 +21059,7 @@ start_name:
  200f1a8:    34 04             		{rets, r4} = [sp++]
  200f1aa:    ff ea 64 ba       		goto -35640
                                	} <slot_name : 2006676 >
- 200f1ae:    c0 ff d7 62 08 02 	r0 = 34104023 <fm1_enter_uboot.k+0x140A : 20862d6 >
+ 200f1ae:    c0 ff d4 62 08 02 	r0 = 34104020 <fm1_enter_uboot.k+0x1408 : 20862d4 >
  200f1b4:    d8 ee 20 30       	r3 = b[r2+r0] (u)
  200f1b8:    2c 1c             	r4 = r2 + r1
  200f1ba:    c2 21             	r2 += 1
@@ -21932,7 +21932,7 @@ radio_power:
  200fb8c:    40 20             	r0 = 0
  200fb8e:    41 20             	r1 = 0
  200fb90:    d0 e9 81 00       	d[sp+128] = r1_r0
- 200fb94:    c0 ff 62 63 08 02 	r0 = 34104162 <alphabet+0x82 : 2086362 >
+ 200fb94:    c0 ff 5f 63 08 02 	r0 = 34104159 <alphabet+0x81 : 208635e >
  200fb9a:    d0 ec cd 04       	[r12+76] = r0
  200fb9e:    c0 14             	r8 = 0
  200fba0:    34 93             	goto 230 <radio_power+0x1C0 : 200fc88 >
@@ -22006,10 +22006,10 @@ radio_power:
  200fc6c:    bf ea 5e f4       	call -5956 <fm1_ble_irqs_hold : 200e52c >
  200fc70:    52 ee b1 81       	b[r11+17] = r8
  200fc74:    38 e8 00 10       	if (r8 == 0) {
- 200fc78:    c0 ff 7c 5c 08 02 		r0 = 34102396
-                               	} else { <fm1_enter_uboot.k+0xDB0 : 2085c7c >
- 200fc7e:    c0 ff 74 63 08 02 		r0 = 34104180
-                               	} <alphabet+0x94 : 2086374 >
+ 200fc78:    c0 ff 79 5c 08 02 		r0 = 34102393
+                               	} else { <fm1_enter_uboot.k+0xDAC : 2085c78 >
+ 200fc7e:    c0 ff 71 63 08 02 		r0 = 34104177
+                               	} <alphabet+0x93 : 2086370 >
  200fc84:    d0 ec cd 04       	[r12+76] = r0
  200fc88:    80 16             	r0 = r8
  200fc8a:    42 8a             	sp += 296
@@ -22042,7 +22042,7 @@ radio_power:
  200fcd2:    d0 e9 01 00       	d[sp] = r1_r0
  200fcd6:    f8 e8 d8 60       	r6 = sp + 216
  200fcda:    47 28             	r7 = 8
- 200fcdc:    cc ff d8 63 08 02 	r12 = 34104280 <vm_ids : 20863d8 >
+ 200fcdc:    cc ff d6 63 08 02 	r12 = 34104278 <vm_ids : 20863d6 >
  200fce2:    86 23             	[sp+12] = r6
  200fce4:    50 ee b1 00       	r0 = b[r11+1] (u)
  200fce8:    00 f8 88 00       	if (r0 == 0) goto 272 <radio_power+0x334 : 200fdfc >
@@ -22072,7 +22072,7 @@ radio_power:
  200fd32:    47 20             	r7 = 0
  200fd34:    43 20             	r3 = 0
  200fd36:    04 8d             	goto 26 <radio_power+0x28A : 200fd52 >
- 200fd38:    c0 ff e4 63 08 02 	r0 = 34104292 <vm_lens : 20863e4 >
+ 200fd38:    c0 ff e2 63 08 02 	r0 = 34104290 <vm_lens : 20863e2 >
  200fd3e:    d8 ee a0 00       	r0 = b[r10+r0] (u)
  200fd42:    f8 e8 94 30       	r3 = sp + 148
  200fd46:    95 e8 00 00       	if (r5 != r0) {
@@ -22090,7 +22090,7 @@ radio_power:
  200fd68:    c0 21             	r0 += 1
  200fd6a:    50 ed dd 00       	h[r13+12] = r0
  200fd6e:    17 52             	if (r7 == 0) goto 100 <radio_power+0x30C : 200fdd4 >
- 200fd70:    c0 ff e4 63 08 02 	r0 = 34104292 <vm_lens : 20863e4 >
+ 200fd70:    c0 ff e2 63 08 02 	r0 = 34104290 <vm_lens : 20863e2 >
  200fd76:    d8 ee a0 00       	r0 = b[r10+r0] (u)
  200fd7a:    80 e8 1d 50       	if (r5 != r0) goto 58 <radio_power+0x2F0 : 200fdb8 >
  200fd7e:    88 9c             	r0 = sp + 28
@@ -22259,7 +22259,7 @@ radio_power:
  200ff94:    04 e1 d4 20       	r4 = r2 + 212
  200ff98:    b3 f1 10 06       	r3 = uextra(r0, p:12, l:4)  #
  200ff9c:    cb 40             		 b[r4+0] = r3
- 200ff9e:    c5 ff 7d 63 08 02 	r5 = 34104189 <alphabet+0x9C : 208637c >
+ 200ff9e:    c5 ff 7a 63 08 02 	r5 = 34104186 <gap_name.HEX : 208637a >
  200ffa4:    d8 ee 30 35       	r3 = b[r3+r5] (u)
  200ffa8:    61 e1 0f 10       	r1 = r1 & 0xF
  200ffac:    d8 ee 10 15       	r1 = b[r1+r5] (u)
@@ -23830,7 +23830,7 @@ app_main:
  201121a:    c8 ff 50 db c1 01 	r8 = 29481808 <in_audio : 1c1db50 >
  2011220:    d0 ec 80 03       	r0 = [r8+48]
  2011224:    d1 ec a9 06       	[r10+360] = r0
- 2011228:    c0 ff 92 62 08 02 	r0 = 34103954 <fm1_enter_uboot.k+0x13C6 : 2086292 >
+ 2011228:    c0 ff 8f 62 08 02 	r0 = 34103951 <fm1_enter_uboot.k+0x13C2 : 208628e >
  201122e:    d0 ec cd 04       	[r12+76] = r0
  2011232:    45 86             	goto 1292 <.GJTIE182_0_0_+0x58A : 2011740 >
  2011234:    bf ea ba ee       	call -8844 <ble_hw_scan_stop : 200efac >
@@ -24252,7 +24252,7 @@ app_main:
  2011722:    c3 14             	r11 = 0
  2011724:    40 e0 64 01       	r0 = 356 <subsf3.c+0x164 : 164 >
  2011728:    d8 ee a1 b0       	b[r10+r0] = r11
- 201172c:    c0 ff 9b 62 08 02 	r0 = 34103963 <fm1_enter_uboot.k+0x13CE : 208629a >
+ 201172c:    c0 ff 98 62 08 02 	r0 = 34103960 <fm1_enter_uboot.k+0x13CC : 2086298 >
  2011732:    d0 ec cd 04       	[r12+76] = r0
  2011736:    49 e0 01 00       	r9 = 1 <subsf3.c : 0 >
  201173a:    c8 ff 50 db c1 01 	r8 = 29481808 <in_audio : 1c1db50 >
@@ -24557,7 +24557,7 @@ app_main:
  2011ac2:    c0 ff 50 df c1 01 	r0 = 29482832 <mic_root : 1c1df50 >
  2011ac8:    58 ee 08 13       	r1 = b[++r0=56] (u)
  2011acc:    81 43             	if (r1 != 0) goto 6 <.GJTIE182_1_1_+0x1C8 : 2011ad4 >
- 2011ace:    c0 ff a6 62 08 02 	r0 = 34103974 <fm1_enter_uboot.k+0x13DA : 20862a6 >
+ 2011ace:    c0 ff a3 62 08 02 	r0 = 34103971 <fm1_enter_uboot.k+0x13D6 : 20862a2 >
  2011ad4:    c1 ff 1c b0 c1 01 	r1 = 29470748 <names_saved : 1c1b01c >
  2011ada:    f4 16             	r4 = r15
  2011adc:    4a 1c             	r2 = r4 + r1
@@ -24674,7 +24674,7 @@ app_main:
  2011c46:    30 18             	r0 += r3
  2011c48:    c1 ff 1c b0 c1 01 	r1 = 29470748 <names_saved : 1c1b01c >
  2011c4e:    d8 ee 01 b1       	b[r0+r1] = r11
- 2011c52:    c0 ff af 62 08 02 	r0 = 34103983 <fm1_enter_uboot.k+0x13E2 : 20862ae >
+ 2011c52:    c0 ff ac 62 08 02 	r0 = 34103980 <fm1_enter_uboot.k+0x13E0 : 20862ac >
  2011c58:    02 16             	r2 = r0
  2011c5a:    01 e1 e4 a0       	r1 = r10 + 228
  2011c5e:    92 61             	[r1+4] = r2
@@ -24908,7 +24908,7 @@ app_main:
  2011eec:    08 e1 01 20       	r8 = r2 + 1
  2011ef0:    46 20             	r6 = 0
  2011ef2:    42 20             	r2 = 0
- 2011ef4:    c4 ff e0 62 08 02 	r4 = 34104032 <alphabet : 20862e0 >
+ 2011ef4:    c4 ff dd 62 08 02 	r4 = 34104029 <fm1_enter_uboot.k+0x1410 : 20862dc >
  2011efa:    d8 ee 60 04       	r0 = b[r6+r4] (u)
  2011efe:    65 16             	r5 = r6
  2011f00:    90 e8 00 07       	if (r0 != r7) {
@@ -25443,7 +25443,7 @@ app_main:
                                	}
  2012578:    00 2b             	r0 = [sp+44]
  201257a:    08 40             	r0 = b[r0+0] (u)
- 201257c:    cf ff b8 63 08 02 	r15 = 34104248 <gap_name.HEX+0x3B : 20863b8 >
+ 201257c:    cf ff b5 63 08 02 	r15 = 34104245 <gap_name.HEX+0x3A : 20863b4 >
  2012582:    00 f8 8d 00       	if (r0 == 0) goto 282 <.GJTIE182_2_2_+0x992 : 20126a0 >
  2012586:    00 f8 04 12       	if (r0 == 9) goto 8 <.GJTIE182_2_2_+0x884 : 2012592 >
  201258a:    50 ee 9a 00       	r0 = b[r9+10] (u)
@@ -25545,7 +25545,7 @@ app_main:
  20126ba:    c3 21             	r3 += 1
  20126bc:    02 e8 f6 41       	if (r4 == r2) goto -20 <.GJTIE182_2_2_+0x99E : 20126ac >
  20126c0:    43 20             	r3 = 0
- 20126c2:    c5 ff c2 63 08 02 	r5 = 34104258 <gap_name.HEX+0x45 : 20863c2 >
+ 20126c2:    c5 ff bf 63 08 02 	r5 = 34104255 <gap_name.HEX+0x44 : 20863be >
  20126c8:    03 f8 08 0a       	if (r3 == 5) goto 16 <.GJTIE182_2_2_+0x9CE : 20126dc >
  20126cc:    d8 ee 30 25       	r2 = b[r3+r5] (u)
  20126d0:    d8 ee 10 43       	r4 = b[r1+r3] (u)
@@ -25601,12 +25601,12 @@ app_main:
  201277c:    bf ea d6 de       	call -16980 <fm1_ble_irqs_hold : 200e52c >
  2012780:    40 e0 64 01       	r0 = 356 <subsf3.c+0x164 : 164 >
  2012784:    d8 ee a1 b0       	b[r10+r0] = r11
- 2012788:    c0 ff 8e 63 08 02 	r0 = 34104206 <gap_name.HEX+0x11 : 208638e >
+ 2012788:    c0 ff 8b 63 08 02 	r0 = 34104203 <gap_name.HEX+0x10 : 208638a >
  201278e:    d0 ec cd 04       	[r12+76] = r0
  2012792:    cf ff 4c 89 c0 01 	r15 = 29395276 <knob : 1c0894c >
  2012798:    bf ea 50 f1       	call -7520 <ble_midi_ready : 2010a3c >
  201279c:    00 44             	if (r0 == 0) goto 8 <.GJTIE182_2_2_+0xA98 : 20127a6 >
- 201279e:    c0 ff 9c 63 08 02 	r0 = 34104220 <gap_name.HEX+0x1F : 208639c >
+ 201279e:    c0 ff 99 63 08 02 	r0 = 34104217 <gap_name.HEX+0x1E : 2086398 >
  20127a4:    04 94             	goto 40 <.GJTIE182_2_2_+0xAC0 : 20127ce >
  20127a6:    40 e0 64 01       	r0 = 356 <subsf3.c+0x164 : 164 >
  20127aa:    d8 ee a0 10       	r1 = b[r10+r0] (u)
@@ -25617,7 +25617,7 @@ app_main:
  20127c0:    50 ee 15 1f       	r1 = b[r1+245] (u)
  20127c4:    80 46             	if (r0 != 0) goto 12 <.GJTIE182_2_2_+0xAC4 : 20127d2 >
  20127c6:    01 45             	if (r1 == 0) goto 10 <.GJTIE182_2_2_+0xAC4 : 20127d2 >
- 20127c8:    c0 ff ab 63 08 02 	r0 = 34104235 <gap_name.HEX+0x2D : 20863aa >
+ 20127c8:    c0 ff a8 63 08 02 	r0 = 34104232 <gap_name.HEX+0x2E : 20863a8 >
  20127ce:    d0 ec cd 04       	[r12+76] = r0
  20127d2:    d1 ec a4 00       	r0 = [r10+260]
  20127d6:    d1 ec a0 10       	r1 = [r10+256]
@@ -26488,7 +26488,7 @@ app_main:
  201329e:    c7 ff 50 df c1 01 	r7 = 29482832 <mic_root : 1c1df50 >
  20132a4:    10 40             	if (r0 == 0) goto 64 <.GJTIE182_2_2_+0x15D8 : 20132e6 >
  20132a6:    d0 ec ac 1d       	r1 = [r10+220]
- 20132aa:    c0 ff bb 62 08 02 	r0 = 34103995 <fm1_enter_uboot.k+0x13EE : 20862ba >
+ 20132aa:    c0 ff b8 62 08 02 	r0 = 34103992 <fm1_enter_uboot.k+0x13EC : 20862b8 >
  20132b0:    02 d6             	r2 = r0  #
  20132b2:    05 34             		 r5 = [sp+80]
  20132b4:    c3 14             	r11 = 0
@@ -26498,13 +26498,13 @@ app_main:
  20132c0:    41 ff 00 01 ca f4 	if (r0 != r1) goto -5740 <.GJTIE182_1_1_+0x34E : 2011c5a >
  20132c6:    bf ea e2 8f       	call -57404 <recall_program : 200528e >
  20132ca:    d8 ee a0 1c       	r1 = b[r10+r12] (u)
- 20132ce:    c0 ff bb 62 08 02 	r0 = 34103995 <fm1_enter_uboot.k+0x13EE : 20862ba >
+ 20132ce:    c0 ff b8 62 08 02 	r0 = 34103992 <fm1_enter_uboot.k+0x13EC : 20862b8 >
  20132d4:    02 16             	r2 = r0
  20132d6:    01 ff 00 10 bf f4 	if (r1 != 0) goto -5762 <.GJTIE182_1_1_+0x34E : 2011c5a >
- 20132dc:    c0 ff ca 62 08 02 	r0 = 34104010 <fm1_enter_uboot.k+0x13FE : 20862ca >
+ 20132dc:    c0 ff c7 62 08 02 	r0 = 34104007 <fm1_enter_uboot.k+0x13FA : 20862c6 >
  20132e2:    ff ea b9 f4       	goto -5774 <.GJTIE182_1_1_+0x34C : 2011c58 >
  20132e6:    d0 ec ad dd       	[r10+220] = r13
- 20132ea:    c0 ff ca 62 08 02 	r0 = 34104010 <fm1_enter_uboot.k+0x13FE : 20862ca >
+ 20132ea:    c0 ff c7 62 08 02 	r0 = 34104007 <fm1_enter_uboot.k+0x13FA : 20862c6 >
  20132f0:    02 d6             	r2 = r0  #
  20132f2:    05 34             		 r5 = [sp+80]
  20132f4:    c3 14             	r11 = 0
@@ -63433,7 +63433,7 @@ UAC_FIR:
 
 crash_screen.label:
  204b51c:	 70 4e 08 02 74 4e 08 02         pN..tN..
- 204b524:	 a0 55 08 02 78 4e 08 02         .U..xN..
+ 204b524:	 9d 55 08 02 78 4e 08 02         .U..xN..
  204b52c:	 7d 4e 08 02 82 4e 08 02         }N...N..
  204b534:	 85 4e 08 02 89 4e 08 02         .N...N..
  204b53c:	 8e 4e 08 02 91 4e 08 02         .N...N..
@@ -64641,7 +64641,7 @@ FONT_S_DATA:
 
 
 ota_show.STEP:
- 204da68:	 c7 63 08 02 63 4f 08 02         .c..cO..
+ 204da68:	 c4 63 08 02 63 4f 08 02         .c..cO..
  204da70:	 6b 4f 08 02 76 4f 08 02         kO..vO..
  204da78:	 7d 4f 08 02 85 4f 08 02         }O...O..
 
@@ -77487,171 +77487,171 @@ fripp0:
  206619e:	 00 00 00 00 00 00 00 00         ........
  20661a6:	 00 00 00 00 00 00 00 00         ........
  20661ae:	 00 00 00 00 00 00 00 00         ........
- 20661b6:	 00 00 00 00 00 00 5f 54         ......_T
- 20661be:	 08 02 66 54 08 02 6d 54         ..fT..mT
- 20661c6:	 08 02 72 54 08 02               ..rT..
+ 20661b6:	 00 00 00 00 00 00 5c 54         ......\T
+ 20661be:	 08 02 63 54 08 02 6a 54         ..cT..jT
+ 20661c6:	 08 02 6f 54 08 02               ..oT..
 
 
 pages:
- 20661cc:	 f4 58 08 02 d7 5c 08 02         .X...\..
- 20661d4:	 e2 5c 08 02 51 5c 08 02         .\..Q\..
- 20661dc:	 eb 5c 08 02 31 5c 08 02         .\..1\..
- 20661e4:	 f2 5c 08 02 68 59 08 02         .\..hY..
- 20661ec:	 f6 5c 08 02 fa 5c 08 02         .\...\..
- 20661f4:	 b0 59 08 02 03 5d 08 02         .Y...]..
- 20661fc:	 ff 5c 08 02 8d 59 08 02         .\...Y..
- 2066204:	 08 5d 08 02 11 5d 08 02         .]...]..
- 206620c:	 16 5d 08 02 20 5d 08 02         .].. ]..
- 2066214:	 61 59 08 02 23 5d 08 02         aY..#]..
- 206621c:	 2a 5d 08 02 b0 52 08 02         *]...R..
- 2066224:	 9a 5b 08 02 6e 59 08 02         .[..nY..
- 206622c:	 33 5d 08 02 3b 5d 08 02         3]..;]..
- 2066234:	 42 5d 08 02 49 5d 08 02         B]..I]..
- 206623c:	 08 58 08 02 26 58 08 02         .X..&X..
- 2066244:	 98 58 08 02 51 5d 08 02         .X..Q]..
- 206624c:	 25 59 08 02 a9 59 08 02         %Y...Y..
- 2066254:	 24 55 08 02 8b 52 08 02         $U...R..
- 206625c:	 5a 5d 08 02 61 5d 08 02         Z]..a]..
+ 20661cc:	 f1 58 08 02 d4 5c 08 02         .X...\..
+ 20661d4:	 df 5c 08 02 4e 5c 08 02         .\..N\..
+ 20661dc:	 e8 5c 08 02 2e 5c 08 02         .\...\..
+ 20661e4:	 ef 5c 08 02 65 59 08 02         .\..eY..
+ 20661ec:	 f3 5c 08 02 f7 5c 08 02         .\...\..
+ 20661f4:	 ad 59 08 02 00 5d 08 02         .Y...]..
+ 20661fc:	 fc 5c 08 02 8a 59 08 02         .\...Y..
+ 2066204:	 05 5d 08 02 0e 5d 08 02         .]...]..
+ 206620c:	 13 5d 08 02 1d 5d 08 02         .]...]..
+ 2066214:	 5e 59 08 02 20 5d 08 02         ^Y.. ]..
+ 206621c:	 27 5d 08 02 b0 52 08 02         ']...R..
+ 2066224:	 97 5b 08 02 6b 59 08 02         .[..kY..
+ 206622c:	 30 5d 08 02 38 5d 08 02         0]..8]..
+ 2066234:	 3f 5d 08 02 46 5d 08 02         ?]..F]..
+ 206623c:	 05 58 08 02 23 58 08 02         .X..#X..
+ 2066244:	 95 58 08 02 4e 5d 08 02         .X..N]..
+ 206624c:	 22 59 08 02 a6 59 08 02         "Y...Y..
+ 2066254:	 21 55 08 02 8b 52 08 02         !U...R..
+ 206625c:	 57 5d 08 02 5e 5d 08 02         W]..^]..
 
 
 engines:
- 2066264:	 9a 57 08 02 6d 5d 08 02         .W..m]..
- 206626c:	 71 5d 08 02 77 5d 08 02         q]..w]..
- 2066274:	 7f 5d 08 02                     .]..
+ 2066264:	 97 57 08 02 6a 5d 08 02         .W..j]..
+ 206626c:	 6e 5d 08 02 74 5d 08 02         n]..t]..
+ 2066274:	 7c 5d 08 02                     |]..
 
 
 draw.piano_fx:
- 2066278:	 90 54 08 02 4e 62 08 02         .T..Nb..
- 2066280:	 94 54 08 02 99 54 08 02         .T...T..
+ 2066278:	 8d 54 08 02 4b 62 08 02         .T..Kb..
+ 2066280:	 91 54 08 02 96 54 08 02         .T...T..
 
 
 draw.manual:
- 2066288:	 9f 54 08 02 a5 54 08 02         .T...T..
- 2066290:	 a8 54 08 02 af 54 08 02         .T...T..
+ 2066288:	 9c 54 08 02 a2 54 08 02         .T...T..
+ 2066290:	 a5 54 08 02 ac 54 08 02         .T...T..
 
 
 timbre_labels:
- 2066298:	 91 5f 08 02 98 5f 08 02         ._..._..
- 20662a0:	 9d 5f 08 02 a4 5f 08 02         ._..._..
- 20662a8:	 91 5f 08 02 98 5f 08 02         ._..._..
- 20662b0:	 9d 5f 08 02 a4 5f 08 02         ._..._..
- 20662b8:	 ab 5f 08 02 b2 5f 08 02         ._..._..
- 20662c0:	 b8 5f 08 02 bf 5f 08 02         ._..._..
- 20662c8:	 c8 5f 08 02 cd 5f 08 02         ._..._..
- 20662d0:	 b8 5f 08 02 bf 5f 08 02         ._..._..
- 20662d8:	 4e 62 08 02 98 5f 08 02         Nb..._..
- 20662e0:	 b8 5f 08 02 bf 5f 08 02         ._..._..
- 20662e8:	 d1 5f 08 02 42 50 08 02         ._..BP..
- 20662f0:	 b8 5f 08 02 bf 5f 08 02         ._..._..
- 20662f8:	 d5 5f 08 02 da 5f 08 02         ._..._..
- 2066300:	 e3 5f 08 02 c2 50 08 02         ._...P..
- 2066308:	 e8 5f 08 02 5e 51 08 02         ._..^Q..
- 2066310:	 e3 5f 08 02 c2 50 08 02         ._...P..
- 2066318:	 d5 5f 08 02 ed 5f 08 02         ._..._..
- 2066320:	 e3 5f 08 02 c2 50 08 02         ._...P..
- 2066328:	 f5 5f 08 02 cd 5f 08 02         ._..._..
- 2066330:	 e3 5f 08 02 c2 50 08 02         ._...P..
- 2066338:	 2d 51 08 02 2c 58 08 02         -Q..,X..
+ 2066298:	 8e 5f 08 02 95 5f 08 02         ._..._..
+ 20662a0:	 9a 5f 08 02 a1 5f 08 02         ._..._..
+ 20662a8:	 8e 5f 08 02 95 5f 08 02         ._..._..
+ 20662b0:	 9a 5f 08 02 a1 5f 08 02         ._..._..
+ 20662b8:	 a8 5f 08 02 af 5f 08 02         ._..._..
+ 20662c0:	 b5 5f 08 02 bc 5f 08 02         ._..._..
+ 20662c8:	 c5 5f 08 02 ca 5f 08 02         ._..._..
+ 20662d0:	 b5 5f 08 02 bc 5f 08 02         ._..._..
+ 20662d8:	 4b 62 08 02 95 5f 08 02         Kb..._..
+ 20662e0:	 b5 5f 08 02 bc 5f 08 02         ._..._..
+ 20662e8:	 ce 5f 08 02 42 50 08 02         ._..BP..
+ 20662f0:	 b5 5f 08 02 bc 5f 08 02         ._..._..
+ 20662f8:	 d2 5f 08 02 d7 5f 08 02         ._..._..
+ 2066300:	 e0 5f 08 02 c2 50 08 02         ._...P..
+ 2066308:	 e5 5f 08 02 5e 51 08 02         ._..^Q..
+ 2066310:	 e0 5f 08 02 c2 50 08 02         ._...P..
+ 2066318:	 d2 5f 08 02 ea 5f 08 02         ._..._..
+ 2066320:	 e0 5f 08 02 c2 50 08 02         ._...P..
+ 2066328:	 f2 5f 08 02 ca 5f 08 02         ._..._..
+ 2066330:	 e0 5f 08 02 c2 50 08 02         ._...P..
+ 2066338:	 2d 51 08 02 29 58 08 02         -Q..)X..
  2066340:	 7a 51 08 02 c8 51 08 02         zQ...Q..
- 2066348:	 2d 51 08 02 2c 58 08 02         -Q..,X..
+ 2066348:	 2d 51 08 02 29 58 08 02         -Q..)X..
  2066350:	 7a 51 08 02 c8 51 08 02         zQ...Q..
- 2066358:	 2d 51 08 02 2c 58 08 02         -Q..,X..
+ 2066358:	 2d 51 08 02 29 58 08 02         -Q..)X..
  2066360:	 7a 51 08 02 c8 51 08 02         zQ...Q..
- 2066368:	 2d 51 08 02 2c 58 08 02         -Q..,X..
+ 2066368:	 2d 51 08 02 29 58 08 02         -Q..)X..
  2066370:	 7a 51 08 02 c8 51 08 02         zQ...Q..
- 2066378:	 2d 51 08 02 2c 58 08 02         -Q..,X..
- 2066380:	 c8 51 08 02 fd 5f 08 02         .Q..._..
- 2066388:	 03 60 08 02 09 60 08 02         .`...`..
- 2066390:	 c8 51 08 02 cd 5f 08 02         .Q..._..
- 2066398:	 0f 60 08 02 4e 62 08 02         .`..Nb..
- 20663a0:	 b6 5c 08 02 c8 51 08 02         .\...Q..
- 20663a8:	 7a 51 08 02 15 60 08 02         zQ...`..
- 20663b0:	 c8 51 08 02 b6 5c 08 02         .Q...\..
- 20663b8:	 1a 60 08 02 4e 62 08 02         .`..Nb..
- 20663c0:	 21 60 08 02 cd 5f 08 02         !`..._..
- 20663c8:	 97 5c 08 02 4e 62 08 02         .\..Nb..
- 20663d0:	 5e 51 08 02 28 60 08 02         ^Q..(`..
- 20663d8:	 2f 60 08 02 34 60 08 02         /`..4`..
- 20663e0:	 70 58 08 02 3c 60 08 02         pX..<`..
+ 2066378:	 2d 51 08 02 29 58 08 02         -Q..)X..
+ 2066380:	 c8 51 08 02 fa 5f 08 02         .Q..._..
+ 2066388:	 00 60 08 02 06 60 08 02         .`...`..
+ 2066390:	 c8 51 08 02 ca 5f 08 02         .Q..._..
+ 2066398:	 0c 60 08 02 4b 62 08 02         .`..Kb..
+ 20663a0:	 b3 5c 08 02 c8 51 08 02         .\...Q..
+ 20663a8:	 7a 51 08 02 12 60 08 02         zQ...`..
+ 20663b0:	 c8 51 08 02 b3 5c 08 02         .Q...\..
+ 20663b8:	 17 60 08 02 4b 62 08 02         .`..Kb..
+ 20663c0:	 1e 60 08 02 ca 5f 08 02         .`..._..
+ 20663c8:	 94 5c 08 02 4b 62 08 02         .\..Kb..
+ 20663d0:	 5e 51 08 02 25 60 08 02         ^Q..%`..
+ 20663d8:	 2c 60 08 02 31 60 08 02         ,`..1`..
+ 20663e0:	 6d 58 08 02 39 60 08 02         mX..9`..
 
 
 names:
- 20663e8:	 41 60 08 02 47 60 08 02         A`..G`..
- 20663f0:	 4c 60 08 02 51 60 08 02         L`..Q`..
- 20663f8:	 58 60 08 02 5e 60 08 02         X`..^`..
- 2066400:	 64 60 08 02 6b 60 08 02         d`..k`..
- 2066408:	 9f 54 08 02 a5 54 08 02         .T...T..
- 2066410:	 70 60 08 02 75 60 08 02         p`..u`..
- 2066418:	 5e 60 08 02 4e 62 08 02         ^`..Nb..
- 2066420:	 7b 60 08 02 80 60 08 02         {`...`..
- 2066428:	 6b 60 08 02 84 60 08 02         k`...`..
- 2066430:	 89 60 08 02 2f 60 08 02         .`../`..
- 2066438:	 91 60 08 02 97 60 08 02         .`...`..
- 2066440:	 4e 62 08 02 80 60 08 02         Nb...`..
- 2066448:	 9b 60 08 02 a0 60 08 02         .`...`..
- 2066450:	 a5 60 08 02 ac 60 08 02         .`...`..
- 2066458:	 80 60 08 02 b0 60 08 02         .`...`..
- 2066460:	 94 54 08 02 b6 60 08 02         .T...`..
- 2066468:	 bd 60 08 02 c2 60 08 02         .`...`..
- 2066470:	 c7 60 08 02 cb 60 08 02         .`...`..
- 2066478:	 d0 60 08 02 d7 60 08 02         .`...`..
- 2066480:	 dd 60 08 02 9b 60 08 02         .`...`..
- 2066488:	 d8 5d 08 02 e4 60 08 02         .]...`..
- 2066490:	 e9 60 08 02 f1 60 08 02         .`...`..
- 2066498:	 f9 60 08 02 ff 60 08 02         .`...`..
- 20664a0:	 05 61 08 02 0a 61 08 02         .a...a..
- 20664a8:	 10 61 08 02 16 61 08 02         .a...a..
- 20664b0:	 1d 61 08 02 26 61 08 02         .a..&a..
- 20664b8:	 2b 61 08 02 d8 5d 08 02         +a...]..
- 20664c0:	 30 61 08 02 37 61 08 02         0a..7a..
- 20664c8:	 3e 61 08 02 4e 62 08 02         >a..Nb..
- 20664d0:	 46 61 08 02 4a 61 08 02         Fa..Ja..
- 20664d8:	 52 61 08 02 58 61 08 02         Ra..Xa..
- 20664e0:	 61 61 08 02 6a 61 08 02         aa..ja..
- 20664e8:	 71 61 08 02 79 61 08 02         qa..ya..
- 20664f0:	 7d 61 08 02 81 61 08 02         }a...a..
- 20664f8:	 89 61 08 02 8d 61 08 02         .a...a..
- 2066500:	 91 61 08 02 98 61 08 02         .a...a..
- 2066508:	 9d 61 08 02 a2 61 08 02         .a...a..
- 2066510:	 97 60 08 02 a9 61 08 02         .`...a..
- 2066518:	 af 61 08 02 3e 61 08 02         .a..>a..
- 2066520:	 b6 61 08 02 bd 61 08 02         .a...a..
- 2066528:	 e9 60 08 02 f1 60 08 02         .`...`..
- 2066530:	 c5 61 08 02 cc 61 08 02         .a...a..
- 2066538:	 6b 60 08 02 d1 61 08 02         k`...a..
- 2066540:	 d5 61 08 02 dd 61 08 02         .a...a..
- 2066548:	 e2 61 08 02 6b 60 08 02         .a..k`..
- 2066550:	 75 60 08 02 e7 61 08 02         u`...a..
- 2066558:	 2c 58 08 02 98 5f 08 02         ,X..._..
+ 20663e8:	 3e 60 08 02 44 60 08 02         >`..D`..
+ 20663f0:	 49 60 08 02 4e 60 08 02         I`..N`..
+ 20663f8:	 55 60 08 02 5b 60 08 02         U`..[`..
+ 2066400:	 61 60 08 02 68 60 08 02         a`..h`..
+ 2066408:	 9c 54 08 02 a2 54 08 02         .T...T..
+ 2066410:	 6d 60 08 02 72 60 08 02         m`..r`..
+ 2066418:	 5b 60 08 02 4b 62 08 02         [`..Kb..
+ 2066420:	 78 60 08 02 7d 60 08 02         x`..}`..
+ 2066428:	 68 60 08 02 81 60 08 02         h`...`..
+ 2066430:	 86 60 08 02 2c 60 08 02         .`..,`..
+ 2066438:	 8e 60 08 02 94 60 08 02         .`...`..
+ 2066440:	 4b 62 08 02 7d 60 08 02         Kb..}`..
+ 2066448:	 98 60 08 02 9d 60 08 02         .`...`..
+ 2066450:	 a2 60 08 02 a9 60 08 02         .`...`..
+ 2066458:	 7d 60 08 02 ad 60 08 02         }`...`..
+ 2066460:	 91 54 08 02 b3 60 08 02         .T...`..
+ 2066468:	 ba 60 08 02 bf 60 08 02         .`...`..
+ 2066470:	 c4 60 08 02 c8 60 08 02         .`...`..
+ 2066478:	 cd 60 08 02 d4 60 08 02         .`...`..
+ 2066480:	 da 60 08 02 98 60 08 02         .`...`..
+ 2066488:	 d5 5d 08 02 e1 60 08 02         .]...`..
+ 2066490:	 e6 60 08 02 ee 60 08 02         .`...`..
+ 2066498:	 f6 60 08 02 fc 60 08 02         .`...`..
+ 20664a0:	 02 61 08 02 07 61 08 02         .a...a..
+ 20664a8:	 0d 61 08 02 13 61 08 02         .a...a..
+ 20664b0:	 1a 61 08 02 23 61 08 02         .a..#a..
+ 20664b8:	 28 61 08 02 d5 5d 08 02         (a...]..
+ 20664c0:	 2d 61 08 02 34 61 08 02         -a..4a..
+ 20664c8:	 3b 61 08 02 4b 62 08 02         ;a..Kb..
+ 20664d0:	 43 61 08 02 47 61 08 02         Ca..Ga..
+ 20664d8:	 4f 61 08 02 55 61 08 02         Oa..Ua..
+ 20664e0:	 5e 61 08 02 67 61 08 02         ^a..ga..
+ 20664e8:	 6e 61 08 02 76 61 08 02         na..va..
+ 20664f0:	 7a 61 08 02 7e 61 08 02         za..~a..
+ 20664f8:	 86 61 08 02 8a 61 08 02         .a...a..
+ 2066500:	 8e 61 08 02 95 61 08 02         .a...a..
+ 2066508:	 9a 61 08 02 9f 61 08 02         .a...a..
+ 2066510:	 94 60 08 02 a6 61 08 02         .`...a..
+ 2066518:	 ac 61 08 02 3b 61 08 02         .a..;a..
+ 2066520:	 b3 61 08 02 ba 61 08 02         .a...a..
+ 2066528:	 e6 60 08 02 ee 60 08 02         .`...`..
+ 2066530:	 c2 61 08 02 c9 61 08 02         .a...a..
+ 2066538:	 68 60 08 02 ce 61 08 02         h`...a..
+ 2066540:	 d2 61 08 02 da 61 08 02         .a...a..
+ 2066548:	 df 61 08 02 68 60 08 02         .a..h`..
+ 2066550:	 72 60 08 02 e4 61 08 02         r`...a..
+ 2066558:	 29 58 08 02 95 5f 08 02         )X..._..
  2066560:	 00 00 00 00 00 00 00 00         ........
- 2066568:	 90 54 08 02 4e 62 08 02         .T..Nb..
- 2066570:	 94 54 08 02 99 54 08 02         .T...T..
- 2066578:	 52 58 08 02 5a 58 08 02         RX..ZX..
- 2066580:	 fd 5f 08 02 41 60 08 02         ._..A`..
- 2066588:	 ec 61 08 02 fd 5f 08 02         .a..._..
- 2066590:	 f2 61 08 02 fa 61 08 02         .a...a..
- 2066598:	 ff 61 08 02 06 62 08 02         .a...b..
- 20665a0:	 0d 62 08 02 16 62 08 02         .b...b..
- 20665a8:	 1f 62 08 02 37 61 08 02         .b..7a..
- 20665b0:	 25 62 08 02 2b 62 08 02         %b..+b..
- 20665b8:	 52 58 08 02 fd 5f 08 02         RX..._..
- 20665c0:	 ff 61 08 02 5a 58 08 02         .a..ZX..
- 20665c8:	 9d 61 08 02 52 58 08 02         .a..RX..
- 20665d0:	 5a 58 08 02 a9 61 08 02         ZX...a..
- 20665d8:	 3c 60 08 02 d7 60 08 02         <`...`..
- 20665e0:	 32 62 08 02 c8 51 08 02         2b...Q..
- 20665e8:	 39 62 08 02 3e 62 08 02         9b..>b..
- 20665f0:	 ff 61 08 02 06 62 08 02         .a...b..
- 20665f8:	 2e 59 08 02 34 59 08 02         .Y..4Y..
- 2066600:	 1a 60 08 02 fd 5f 08 02         .`..._..
- 2066608:	 3e 62 08 02 9b 60 08 02         >b...`..
- 2066610:	 45 62 08 02 60 58 08 02         Eb..`X..
- 2066618:	 4a 62 08 02 53 62 08 02         Jb..Sb..
- 2066620:	 5b 62 08 02 63 62 08 02         [b..cb..
- 2066628:	 c8 51 08 02 6b 62 08 02         .Q..kb..
- 2066630:	 70 60 08 02 72 62 08 02         p`..rb..
- 2066638:	 78 62 08 02 80 62 08 02         xb...b..
- 2066640:	 85 62 08 02 8a 62 08 02         .b...b..
+ 2066568:	 8d 54 08 02 4b 62 08 02         .T..Kb..
+ 2066570:	 91 54 08 02 96 54 08 02         .T...T..
+ 2066578:	 4f 58 08 02 57 58 08 02         OX..WX..
+ 2066580:	 fa 5f 08 02 3e 60 08 02         ._..>`..
+ 2066588:	 e9 61 08 02 fa 5f 08 02         .a..._..
+ 2066590:	 ef 61 08 02 f7 61 08 02         .a...a..
+ 2066598:	 fc 61 08 02 03 62 08 02         .a...b..
+ 20665a0:	 0a 62 08 02 13 62 08 02         .b...b..
+ 20665a8:	 1c 62 08 02 34 61 08 02         .b..4a..
+ 20665b0:	 22 62 08 02 28 62 08 02         "b..(b..
+ 20665b8:	 4f 58 08 02 fa 5f 08 02         OX..._..
+ 20665c0:	 fc 61 08 02 57 58 08 02         .a..WX..
+ 20665c8:	 9a 61 08 02 4f 58 08 02         .a..OX..
+ 20665d0:	 57 58 08 02 a6 61 08 02         WX...a..
+ 20665d8:	 39 60 08 02 d4 60 08 02         9`...`..
+ 20665e0:	 2f 62 08 02 c8 51 08 02         /b...Q..
+ 20665e8:	 36 62 08 02 3b 62 08 02         6b..;b..
+ 20665f0:	 fc 61 08 02 03 62 08 02         .a...b..
+ 20665f8:	 2b 59 08 02 31 59 08 02         +Y..1Y..
+ 2066600:	 17 60 08 02 fa 5f 08 02         .`..._..
+ 2066608:	 3b 62 08 02 98 60 08 02         ;b...`..
+ 2066610:	 42 62 08 02 5d 58 08 02         Bb..]X..
+ 2066618:	 47 62 08 02 50 62 08 02         Gb..Pb..
+ 2066620:	 58 62 08 02 60 62 08 02         Xb..`b..
+ 2066628:	 c8 51 08 02 68 62 08 02         .Q..hb..
+ 2066630:	 6d 60 08 02 6f 62 08 02         m`..ob..
+ 2066638:	 75 62 08 02 7d 62 08 02         ub..}b..
+ 2066640:	 82 62 08 02 87 62 08 02         .b...b..
 
 
 intro_palette:
@@ -79582,22 +79582,22 @@ ext_ink:
 
 
 ext_stage_name:
- 206a1e0:	 d9 55 08 02 e1 55 08 02         .U...U..
- 206a1e8:	 eb 55 08 02 f7 55 08 02         .U...U..
- 206a1f0:	 03 56 08 02 0f 56 08 02         .V...V..
- 206a1f8:	 1a 56 08 02 25 56 08 02         .V..%V..
- 206a200:	 2d 56 08 02 36 56 08 02         -V..6V..
- 206a208:	 41 56 08 02 4b 56 08 02         AV..KV..
- 206a210:	 55 56 08 02 63 56 08 02         UV..cV..
- 206a218:	 6d 56 08 02 7c 56 08 02         mV..|V..
- 206a220:	 8c 56 08 02 9b 56 08 02         .V...V..
- 206a228:	 a5 56 08 02 b3 56 08 02         .V...V..
- 206a230:	 bd 56 08 02 c9 56 08 02         .V...V..
- 206a238:	 d2 56 08 02 e0 56 08 02         .V...V..
- 206a240:	 ef 56 08 02 fe 56 08 02         .V...V..
- 206a248:	 0e 57 08 02 1d 57 08 02         .W...W..
- 206a250:	 29 57 08 02 39 57 08 02         )W..9W..
- 206a258:	 44 57 08 02 4f 57 08 02         DW..OW..
+ 206a1e0:	 d6 55 08 02 de 55 08 02         .U...U..
+ 206a1e8:	 e8 55 08 02 f4 55 08 02         .U...U..
+ 206a1f0:	 00 56 08 02 0c 56 08 02         .V...V..
+ 206a1f8:	 17 56 08 02 22 56 08 02         .V.."V..
+ 206a200:	 2a 56 08 02 33 56 08 02         *V..3V..
+ 206a208:	 3e 56 08 02 48 56 08 02         >V..HV..
+ 206a210:	 52 56 08 02 60 56 08 02         RV..`V..
+ 206a218:	 6a 56 08 02 79 56 08 02         jV..yV..
+ 206a220:	 89 56 08 02 98 56 08 02         .V...V..
+ 206a228:	 a2 56 08 02 b0 56 08 02         .V...V..
+ 206a230:	 ba 56 08 02 c6 56 08 02         .V...V..
+ 206a238:	 cf 56 08 02 dd 56 08 02         .V...V..
+ 206a240:	 ec 56 08 02 fb 56 08 02         .V...V..
+ 206a248:	 0b 57 08 02 1a 57 08 02         .W...W..
+ 206a250:	 26 57 08 02 36 57 08 02         &W..6W..
+ 206a258:	 41 57 08 02 4c 57 08 02         AW..LW..
 
 
 touch_view.hz:
@@ -79606,9 +79606,9 @@ touch_view.hz:
 
 
 modfx_view.titles:
- 206a26c:	 84 58 08 02 91 58 08 02         .X...X..
- 206a274:	 a1 58 08 02 a8 58 08 02         .X...X..
- 206a27c:	 af 58 08 02                     .X..
+ 206a26c:	 81 58 08 02 8e 58 08 02         .X...X..
+ 206a274:	 9e 58 08 02 a5 58 08 02         .X...X..
+ 206a27c:	 ac 58 08 02                     .X..
 
 
 ring_view.ratio_q8:
@@ -79618,37 +79618,37 @@ ring_view.ratio_q8:
 
 
 ring_view.excite:
- 206a294:	 f9 58 08 02 00 59 08 02         .X...Y..
- 206a29c:	 04 59 08 02                     .Y..
+ 206a294:	 f6 58 08 02 fd 58 08 02         .X...X..
+ 206a29c:	 01 59 08 02                     .Y..
 
 
 mtx_src_name:
- 206a2a0:	 2e 59 08 02 34 59 08 02         .Y..4Y..
- 206a2a8:	 3a 59 08 02 67 4f 08 02         :Y..gO..
+ 206a2a0:	 2b 59 08 02 31 59 08 02         +Y..1Y..
+ 206a2a8:	 37 59 08 02 67 4f 08 02         7Y..gO..
 
 
 mtx_dst_name:
- 206a2b0:	 d8 59 08 02 40 59 08 02         .Y..@Y..
- 206a2b8:	 45 59 08 02 4b 59 08 02         EY..KY..
- 206a2c0:	 4f 59 08 02 55 59 08 02         OY..UY..
- 206a2c8:	 5b 59 08 02 61 59 08 02         [Y..aY..
- 206a2d0:	 68 59 08 02 f4 58 08 02         hY...X..
- 206a2d8:	 6e 59 08 02 75 59 08 02         nY..uY..
- 206a2e0:	 7d 59 08 02 85 59 08 02         }Y...Y..
- 206a2e8:	 8d 59 08 02 91 59 08 02         .Y...Y..
- 206a2f0:	 96 59 08 02 9e 59 08 02         .Y...Y..
- 206a2f8:	 a3 59 08 02 47 41 54 45         .Y..GATE
+ 206a2b0:	 d5 59 08 02 3d 59 08 02         .Y..=Y..
+ 206a2b8:	 42 59 08 02 48 59 08 02         BY..HY..
+ 206a2c0:	 4c 59 08 02 52 59 08 02         LY..RY..
+ 206a2c8:	 58 59 08 02 5e 59 08 02         XY..^Y..
+ 206a2d0:	 65 59 08 02 f1 58 08 02         eY...X..
+ 206a2d8:	 6b 59 08 02 72 59 08 02         kY..rY..
+ 206a2e0:	 7a 59 08 02 82 59 08 02         zY...Y..
+ 206a2e8:	 8a 59 08 02 8e 59 08 02         .Y...Y..
+ 206a2f0:	 93 59 08 02 9b 59 08 02         .Y...Y..
+ 206a2f8:	 a0 59 08 02 47 41 54 45         .Y..GATE
  206a300:	 20 4f 4e 20 20 00 00 00          ON  ...
  206a308:	 00 00 00 00 00 00 00 00         ........
 
 
 tonic_names:
- 206a310:	 26 52 08 02 ff 59 08 02         &R...Y..
- 206a318:	 9a 52 08 02 02 5a 08 02         .R...Z..
- 206a320:	 70 54 08 02 8c 63 08 02         pT...c..
- 206a328:	 05 5a 08 02 76 4e 08 02         .Z..vN..
- 206a330:	 08 5a 08 02 32 59 08 02         .Z..2Y..
- 206a338:	 0b 5a 08 02 38 59 08 02         .Z..8Y..
+ 206a310:	 26 52 08 02 fc 59 08 02         &R...Y..
+ 206a318:	 9a 52 08 02 ff 59 08 02         .R...Y..
+ 206a320:	 6d 54 08 02 89 63 08 02         mT...c..
+ 206a328:	 02 5a 08 02 76 4e 08 02         .Z..vN..
+ 206a330:	 05 5a 08 02 2f 59 08 02         .Z../Y..
+ 206a338:	 08 5a 08 02 35 59 08 02         .Z..5Y..
 
 
 fretboard.open:
@@ -79658,8 +79658,8 @@ fretboard.open:
 
 
 mode_names:
- 206a358:	 35 5a 08 02 3b 5a 08 02         5Z..;Z..
- 206a360:	 42 5a 08 02                     BZ..
+ 206a358:	 32 5a 08 02 38 5a 08 02         2Z..8Z..
+ 206a360:	 3f 5a 08 02                     ?Z..
 
 
 fretboard.markers:
@@ -79669,22 +79669,22 @@ fretboard.markers:
 
 
 motion_titles:
- 206a378:	 56 5a 08 02 56 5a 08 02         VZ..VZ..
- 206a380:	 61 5a 08 02 a1 58 08 02         aZ...X..
- 206a388:	 b5 54 08 02 61 5a 08 02         .T..aZ..
- 206a390:	 69 5a 08 02 70 5a 08 02         iZ..pZ..
- 206a398:	 69 5a 08 02 7a 5a 08 02         iZ..zZ..
- 206a3a0:	 82 5a 08 02 82 5a 08 02         .Z...Z..
- 206a3a8:	 82 5a 08 02 82 5a 08 02         .Z...Z..
- 206a3b0:	 61 5a 08 02 a1 58 08 02         aZ...X..
- 206a3b8:	 70 5a 08 02 82 5a 08 02         pZ...Z..
- 206a3c0:	 a1 58 08 02 70 5a 08 02         .X..pZ..
- 206a3c8:	 8c 5a 08 02                     .Z..
+ 206a378:	 53 5a 08 02 53 5a 08 02         SZ..SZ..
+ 206a380:	 5e 5a 08 02 9e 58 08 02         ^Z...X..
+ 206a388:	 b2 54 08 02 5e 5a 08 02         .T..^Z..
+ 206a390:	 66 5a 08 02 6d 5a 08 02         fZ..mZ..
+ 206a398:	 66 5a 08 02 77 5a 08 02         fZ..wZ..
+ 206a3a0:	 7f 5a 08 02 7f 5a 08 02         .Z...Z..
+ 206a3a8:	 7f 5a 08 02 7f 5a 08 02         .Z...Z..
+ 206a3b0:	 5e 5a 08 02 9e 58 08 02         ^Z...X..
+ 206a3b8:	 6d 5a 08 02 7f 5a 08 02         mZ...Z..
+ 206a3c0:	 9e 58 08 02 6d 5a 08 02         .X..mZ..
+ 206a3c8:	 89 5a 08 02                     .Z..
 
 
 instrument_diagram.titles:
- 206a3cc:	 c4 5a 08 02 ca 5a 08 02         .Z...Z..
- 206a3d4:	 d3 5a 08 02                     .Z..
+ 206a3cc:	 c1 5a 08 02 c7 5a 08 02         .Z...Z..
+ 206a3d4:	 d0 5a 08 02                     .Z..
 
 
 instrument_diagram.tint:
@@ -79694,27 +79694,27 @@ instrument_diagram.tint:
 
 
 instrument_diagram.titles.304:
- 206a3ec:	 d9 5a 08 02 e8 5a 08 02         .Z...Z..
- 206a3f4:	 f6 5a 08 02 01 5b 08 02         .Z...[..
+ 206a3ec:	 d6 5a 08 02 e5 5a 08 02         .Z...Z..
+ 206a3f4:	 f3 5a 08 02 fe 5a 08 02         .Z...Z..
 
 
 drones:
- 206a3fc:	 19 5b 08 02 4b 59 08 02         .[..KY..
- 206a404:	 21 5b 08 02 26 5b 08 02         ![..&[..
+ 206a3fc:	 16 5b 08 02 48 59 08 02         .[..HY..
+ 206a404:	 1e 5b 08 02 23 5b 08 02         .[..#[..
 
 
 riley_voices:
- 206a40c:	 2c 5b 08 02 32 5b 08 02         ,[..2[..
- 206a414:	 37 5b 08 02 40 5b 08 02         7[..@[..
+ 206a40c:	 29 5b 08 02 2f 5b 08 02         )[../[..
+ 206a414:	 34 5b 08 02 3d 5b 08 02         4[..=[..
 
 
 ambient_voices:
- 206a41c:	 e2 5a 08 02 e2 5a 08 02         .Z...Z..
- 206a424:	 f0 5a 08 02 fb 5a 08 02         .Z...Z..
- 206a42c:	 48 5b 08 02 50 5b 08 02         H[..P[..
- 206a434:	 58 5b 08 02 60 5b 08 02         X[..`[..
- 206a43c:	 68 5b 08 02 c4 5a 08 02         h[...Z..
- 206a444:	 ca 5a 08 02 d3 5a 08 02         .Z...Z..
+ 206a41c:	 df 5a 08 02 df 5a 08 02         .Z...Z..
+ 206a424:	 ed 5a 08 02 f8 5a 08 02         .Z...Z..
+ 206a42c:	 45 5b 08 02 4d 5b 08 02         E[..M[..
+ 206a434:	 55 5b 08 02 5d 5b 08 02         U[..][..
+ 206a43c:	 65 5b 08 02 c1 5a 08 02         e[...Z..
+ 206a444:	 c7 5a 08 02 d0 5a 08 02         .Z...Z..
 
 
 faces:
@@ -89150,24 +89150,24 @@ face_pal_5:
 
 
 patterns:
- 207c9bc:	 d8 59 08 02 6f 5b 08 02         .Y..o[..
- 207c9c4:	 75 5b 08 02 7a 5b 08 02         u[..z[..
- 207c9cc:	 80 5b 08 02                     .[..
+ 207c9bc:	 d5 59 08 02 6c 5b 08 02         .Y..l[..
+ 207c9c4:	 72 5b 08 02 77 5b 08 02         r[..w[..
+ 207c9cc:	 7d 5b 08 02                     }[..
 
 
 speed_dial.mark:
- 207c9d0:	 86 5b 08 02 8b 5b 08 02         .[...[..
- 207c9d8:	 8f 5b 08 02 92 5b 08 02         .[...[..
+ 207c9d0:	 83 5b 08 02 88 5b 08 02         .[...[..
+ 207c9d8:	 8c 5b 08 02 8f 5b 08 02         .[...[..
 
 
 picking_view.iv:
- 207c9e0:	 ae 5b 08 02 b1 5b 08 02         .[...[..
- 207c9e8:	 b4 5b 08 02 b7 5b 08 02         .[...[..
- 207c9f0:	 ba 5b 08 02 bd 5b 08 02         .[...[..
- 207c9f8:	 c0 5b 08 02 c3 5b 08 02         .[...[..
- 207ca00:	 c6 5b 08 02 c9 5b 08 02         .[...[..
- 207ca08:	 cc 5b 08 02 cf 5b 08 02         .[...[..
- 207ca10:	 d2 5b 08 02                     .[..
+ 207c9e0:	 ab 5b 08 02 ae 5b 08 02         .[...[..
+ 207c9e8:	 b1 5b 08 02 b4 5b 08 02         .[...[..
+ 207c9f0:	 b7 5b 08 02 ba 5b 08 02         .[...[..
+ 207c9f8:	 bd 5b 08 02 c0 5b 08 02         .[...[..
+ 207ca00:	 c3 5b 08 02 c6 5b 08 02         .[...[..
+ 207ca08:	 c9 5b 08 02 cc 5b 08 02         .[...[..
+ 207ca10:	 cf 5b 08 02                     .[..
 
 
 plot_cos:
@@ -90856,17 +90856,17 @@ midi_icon.py:
 
 
 tone_names:
- 207fdf0:	 8f 5c 08 02 97 5c 08 02         .\...\..
- 207fdf8:	 9e 5c 08 02 42 50 08 02         .\..BP..
- 207fe00:	 a5 5c 08 02 b5 50 08 02         .\...P..
- 207fe08:	 aa 5c 08 02 b1 5c 08 02         .\...\..
+ 207fdf0:	 8c 5c 08 02 94 5c 08 02         .\...\..
+ 207fdf8:	 9b 5c 08 02 42 50 08 02         .\..BP..
+ 207fe00:	 a2 5c 08 02 b5 50 08 02         .\...P..
+ 207fe08:	 a7 5c 08 02 ae 5c 08 02         .\...\..
 
 
 space_names:
- 207fe10:	 db 62 08 02 b6 5c 08 02         .b...\..
- 207fe18:	 bc 5c 08 02 c1 5c 08 02         .\...\..
- 207fe20:	 c6 5c 08 02 cc 5c 08 02         .\...\..
- 207fe28:	 d2 5c 08 02 c8 51 08 02         .\...Q..
+ 207fe10:	 d8 62 08 02 b3 5c 08 02         .b...\..
+ 207fe18:	 b9 5c 08 02 be 5c 08 02         .\...\..
+ 207fe20:	 c3 5c 08 02 c9 5c 08 02         .\...\..
+ 207fe28:	 cf 5c 08 02 c8 51 08 02         .\...Q..
 
 
 panel_adv:
@@ -92284,34 +92284,34 @@ panel_off:
 
 
 value_text.hz:
- 20829b8:	 ad 5d 08 02 b2 5d 08 02         .]...]..
- 20829c0:	 b7 5d 08 02 bc 5d 08 02         .]...]..
- 20829c8:	 c1 5d 08 02 c6 5d 08 02         .]...]..
- 20829d0:	 cb 5d 08 02 d0 5d 08 02         .]...]..
- 20829d8:	 d5 5d 08 02                     .]..
+ 20829b8:	 aa 5d 08 02 af 5d 08 02         .]...]..
+ 20829c0:	 b4 5d 08 02 b9 5d 08 02         .]...]..
+ 20829c8:	 be 5d 08 02 c3 5d 08 02         .]...]..
+ 20829d0:	 c8 5d 08 02 cd 5d 08 02         .]...]..
+ 20829d8:	 d2 5d 08 02                     .]..
 
 
 mtx_rate_name:
- 20829dc:	 1a 5f 08 02 20 5f 08 02         ._.. _..
- 20829e4:	 25 5f 08 02 2a 5f 08 02         %_..*_..
- 20829ec:	 2f 5f 08 02 33 5f 08 02         /_..3_..
- 20829f4:	 38 5f 08 02 3c 5f 08 02         8_..<_..
- 20829fc:	 41 5f 08 02 5c 5f 08 02         A_..\_..
- 2082a04:	 46 5f 08 02 4b 5f 08 02         F_..K_..
- 2082a0c:	 50 5f 08 02 55 5f 08 02         P_..U_..
- 2082a14:	 5b 5f 08 02 61 5f 08 02         [_..a_..
+ 20829dc:	 17 5f 08 02 1d 5f 08 02         ._..._..
+ 20829e4:	 22 5f 08 02 27 5f 08 02         "_..'_..
+ 20829ec:	 2c 5f 08 02 30 5f 08 02         ,_..0_..
+ 20829f4:	 35 5f 08 02 39 5f 08 02         5_..9_..
+ 20829fc:	 3e 5f 08 02 59 5f 08 02         >_..Y_..
+ 2082a04:	 43 5f 08 02 48 5f 08 02         C_..H_..
+ 2082a0c:	 4d 5f 08 02 52 5f 08 02         M_..R_..
+ 2082a14:	 58 5f 08 02 5e 5f 08 02         X_..^_..
 
 
 value_text.levels:
- 2082a1c:	 d8 59 08 02 b7 5e 08 02         .Y...^..
- 2082a24:	 bc 5e 08 02                     .^..
+ 2082a1c:	 d5 59 08 02 b4 5e 08 02         .Y...^..
+ 2082a24:	 b9 5e 08 02                     .^..
 
 
 value_text.type:
- 2082a28:	 d8 59 08 02 c1 5e 08 02         .Y...^..
- 2082a30:	 c4 5e 08 02 c7 5e 08 02         .^...^..
- 2082a38:	 ca 5e 08 02 d3 5e 08 02         .^...^..
- 2082a40:	 db 5e 08 02 e3 5e 08 02         .^...^..
+ 2082a28:	 d5 59 08 02 be 5e 08 02         .Y...^..
+ 2082a30:	 c1 5e 08 02 c4 5e 08 02         .^...^..
+ 2082a38:	 c7 5e 08 02 d0 5e 08 02         .^...^..
+ 2082a40:	 d8 5e 08 02 e0 5e 08 02         .^...^..
 
 
 mid_hz:
@@ -92350,13 +92350,13 @@ cutoff_hz:
 
 
 air_voices:
- 2082b24:	 67 5f 08 02 6d 5f 08 02         g_..m_..
- 2082b2c:	 75 5f 08 02 7b 5f 08 02         u_..{_..
- 2082b34:	 85 5f 08 02                     ._..
+ 2082b24:	 64 5f 08 02 6a 5f 08 02         d_..j_..
+ 2082b2c:	 72 5f 08 02 78 5f 08 02         r_..x_..
+ 2082b34:	 82 5f 08 02                     ._..
 
 
 voices:
- 2082b38:	 9f 52 08 02 8a 5f 08 02         .R..._..
+ 2082b38:	 9f 52 08 02 87 5f 08 02         .R..._..
 
 
 fm1_ble_irqs_hold.irq:
@@ -92377,17 +92377,17 @@ turn_select.order:
 
 
 edit_name.first:
- 2082b70:	 22 63 08 02 28 63 08 02         "c..(c..
- 2082b78:	 9e 5c 08 02 2f 63 08 02         .\../c..
- 2082b80:	 37 63 08 02 3d 63 08 02         7c..=c..
- 2082b88:	 aa 5c 08 02 46 63 08 02         .\..Fc..
+ 2082b70:	 1f 63 08 02 25 63 08 02         .c..%c..
+ 2082b78:	 9b 5c 08 02 2c 63 08 02         .\..,c..
+ 2082b80:	 34 63 08 02 3a 63 08 02         4c..:c..
+ 2082b88:	 a7 5c 08 02 43 63 08 02         .\..Cc..
 
 
 edit_name.last:
- 2082b90:	 4b 63 08 02 51 63 08 02         Kc..Qc..
- 2082b98:	 51 60 08 02 c6 5c 08 02         Q`...\..
- 2082ba0:	 56 63 08 02 c1 5c 08 02         Vc...\..
- 2082ba8:	 b6 5c 08 02 5d 63 08 02         .\..]c..
+ 2082b90:	 48 63 08 02 4e 63 08 02         Hc..Nc..
+ 2082b98:	 4e 60 08 02 c3 5c 08 02         N`...\..
+ 2082ba0:	 53 63 08 02 be 5c 08 02         Sc...\..
+ 2082ba8:	 b3 5c 08 02 5a 63 08 02         .\..Zc..
 
 
 set_control.excite:
@@ -93512,9 +93512,9 @@ update_leds.page_button:
  2084d98:	 06 06 05 05 0a 05 02 06         ........
  2084da0:	 05 05 07 04 06 07 00 00         ........
  2084da8:	 f4 81 c0 01 f8 81 c0 01         ........
- 2084db0:	 fc 81 c0 01 31 5c 08 02         ....1\..
- 2084db8:	 27 5c 08 02 68 59 08 02         '\..hY..
- 2084dc0:	 35 5c 08 02 02 00 00 00         5\......
+ 2084db0:	 fc 81 c0 01 2e 5c 08 02         .....\..
+ 2084db8:	 24 5c 08 02 65 59 08 02         $\..eY..
+ 2084dc0:	 32 5c 08 02 02 00 00 00         2\......
  2084dc8:	 04 00 00 00 02 00 00 00         ........
 
 
@@ -93588,7 +93588,7 @@ fm1_enter_uboot.k:
  2084f1c:	 4c 41 53 48 00 41 55 44         LASH.AUD
  2084f24:	 49 4f 20 4f 46 46 00 46         IO OFF.F
  2084f2c:	 4d 2d 31 5f 30 30 30 00         M-1_000.
- 2084f34:	 46 4d 2d 31 5f 38 39 31         FM-1_891
+ 2084f34:	 46 4d 2d 31 5f 38 39 32         FM-1_892
  2084f3c:	 00 6f 74 61 2d 46 4d 2d         .ota-FM-
  2084f44:	 31 5f 30 31 35 00 46 45         1_015.FE
  2084f4c:	 4c 55 43 43 41 2d 4c 4f         LUCCA-LO
@@ -93720,560 +93720,560 @@ fm1_enter_uboot.k:
  208533c:	 34 30 20 48 7a 00 31 36         40 Hz.16
  2085344:	 20 6b 48 7a 00 4d 41 52          kHz.MAR
  208534c:	 49 4f 54 52 4f 4e 49 43         IOTRONIC
- 2085354:	 53 20 31 2e 32 33 20 62         S 1.23 b
- 208535c:	 32 00 43 4c 4f 43 4b 20         2.CLOCK 
- 2085364:	 4c 4f 43 4b 45 44 00 4d         LOCKED.M
- 208536c:	 49 44 49 20 49 4e 50 55         IDI INPU
- 2085374:	 54 00 54 41 50 45 20 43         T.TAPE C
- 208537c:	 48 41 52 41 43 54 45 52         HARACTER
- 2085384:	 00 48 4f 4c 44 20 4f 4e         .HOLD ON
- 208538c:	 00 4b 45 59 53 20 41 4e         .KEYS AN
- 2085394:	 44 20 48 4f 4c 44 00 53         D HOLD.S
- 208539c:	 59 53 54 45 4d 20 4d 49         YSTEM MI
- 20853a4:	 44 49 20 50 4f 52 54 53         DI PORTS
- 20853ac:	 00 50 49 54 43 48 20 56         .PITCH V
- 20853b4:	 49 42 52 41 54 4f 00 53         IBRATO.S
- 20853bc:	 45 4c 20 2f 20 56 49 42         EL / VIB
- 20853c4:	 52 41 54 4f 20 4f 4e 00         RATO ON.
- 20853cc:	 53 45 4c 20 2f 20 56 49         SEL / VI
- 20853d4:	 42 52 41 54 4f 20 4f 46         BRATO OF
- 20853dc:	 46 00 44 45 4c 45 54 45         F.DELETE
- 20853e4:	 20 50 52 45 53 45 54 00          PRESET.
- 20853ec:	 53 41 56 45 20 50 52 45         SAVE PRE
- 20853f4:	 53 45 54 00 44 65 73 74         SET.Dest
- 20853fc:	 69 6e 61 74 69 6f 6e 00         ination.
- 2085404:	 53 41 56 45 20 74 6f 20         SAVE to 
- 208540c:	 64 65 6c 65 74 65 20 20         delete  
- 2085414:	 20 48 4f 4d 45 20 74 6f          HOME to
- 208541c:	 20 63 61 6e 63 65 6c 00          cancel.
- 2085424:	 53 41 56 45 20 74 6f 20         SAVE to 
- 208542c:	 77 72 69 74 65 20 20 20         write   
- 2085434:	 48 4f 4d 45 20 74 6f 20         HOME to 
- 208543c:	 63 61 6e 63 65 6c 00 50         cancel.P
- 2085444:	 52 45 53 45 54 53 20 73         RESETS s
- 208544c:	 65 6c 65 63 74 73 20 64         elects d
- 2085454:	 65 73 74 69 6e 61 74 69         estinati
- 208545c:	 6f 6e 00 43 55 52 53 4f         on.CURSO
- 2085464:	 52 00 4c 45 54 54 45 52         R.LETTER
- 208546c:	 00 44 49 43 45 00 44 45         .DICE.DE
- 2085474:	 4c 45 54 45 00 53 45 4c         LETE.SEL
- 208547c:	 20 54 4f 55 43 48 00 41          TOUCH.A
- 2085484:	 52 50 20 52 41 54 45 00         RP RATE.
- 208548c:	 52 45 56 00 44 69 72 00         REV.Dir.
- 2085494:	 44 61 6d 70 00 50 65 64         Damp.Ped
- 208549c:	 61 6c 00 47 6c 69 73 73         al.Gliss
- 20854a4:	 00 4d 53 00 50 69 63 6b         .MS.Pick
- 20854ac:	 20 25 00 43 75 72 76 65          %.Curve
- 20854b4:	 00 42 4f 44 59 00 52 45         .BODY.RE
- 20854bc:	 43 45 49 56 49 4e 47 20         CEIVING 
- 20854c4:	 53 41 4d 50 4c 45 53 00         SAMPLES.
- 20854cc:	 44 4f 20 4e 4f 54 20 54         DO NOT T
- 20854d4:	 4f 55 43 48 20 54 48 45         OUCH THE
- 20854dc:	 20 46 4d 2d 31 00 53 41          FM-1.SA
- 20854e4:	 4d 50 4c 45 53 20 49 4e         MPLES IN
- 20854ec:	 53 54 41 4c 4c 45 44 00         STALLED.
- 20854f4:	 45 52 52 4f 52 20 2d 20         ERROR - 
- 20854fc:	 54 52 59 20 41 47 41 49         TRY AGAI
- 2085504:	 4e 00 56 45 52 49 46 49         N.VERIFI
- 208550c:	 45 44 00 46 41 43 54 4f         ED.FACTO
- 2085514:	 52 59 20 50 49 41 4e 4f         RY PIANO
- 208551c:	 20 49 4e 20 55 53 45 00          IN USE.
- 2085524:	 45 58 54 2e 20 53 49 47         EXT. SIG
- 208552c:	 4e 41 4c 00 20 20 34 38         NAL.  48
- 2085534:	 20 6b 48 7a 00 20 20 34          kHz.  4
- 208553c:	 34 2e 31 20 6b 48 7a 00         4.1 kHz.
- 2085544:	 70 6f 77 65 72 65 64 20         powered 
- 208554c:	 68 75 62 3a 20 74 68 65         hub: the
- 2085554:	 20 46 4d 2d 31 20 67 69          FM-1 gi
- 208555c:	 76 65 73 20 6e 6f 20 70         ves no p
- 2085564:	 6f 77 65 72 00 48 4f 53         ower.HOS
- 208556c:	 54 20 53 54 41 52 54 49         T STARTI
- 2085574:	 4e 47 00 50 4c 55 47 20         NG.PLUG 
- 208557c:	 48 55 42 20 2b 20 4d 49         HUB + MI
- 2085584:	 43 00 52 45 43 4f 4e 4e         C.RECONN
- 208558c:	 45 43 54 49 4e 47 00 50         ECTING.P
- 2085594:	 4c 55 47 20 50 48 4f 4e         LUG PHON
- 208559c:	 45 20 2f 20 50 43 00 50         E / PC.P
- 20855a4:	 4c 41 59 49 4e 47 00 42         LAYING.B
- 20855ac:	 55 46 46 45 52 49 4e 47         UFFERING
- 20855b4:	 00 52 45 41 44 59 3a 20         .READY: 
- 20855bc:	 50 4c 41 59 20 41 55 44         PLAY AUD
- 20855c4:	 49 4f 00 46 4d 2d 31 20         IO.FM-1 
- 20855cc:	 61 75 64 69 6f 20 6f 75         audio ou
- 20855d4:	 74 70 75 74 00 57 41 49         tput.WAI
- 20855dc:	 54 49 4e 47 00 42 55 53         TING.BUS
- 20855e4:	 20 52 45 53 45 54 00 44          RESET.D
- 20855ec:	 45 56 49 43 45 20 44 45         EVICE DE
- 20855f4:	 53 43 00 53 45 54 20 41         SC.SET A
- 20855fc:	 44 44 52 45 53 53 00 43         DDRESS.C
- 2085604:	 4f 4e 46 49 47 20 44 45         ONFIG DE
- 208560c:	 53 43 00 53 45 4c 45 43         SC.SELEC
- 2085614:	 54 20 50 43 4d 00 53 45         T PCM.SE
- 208561c:	 54 20 43 4f 4e 46 49 47         T CONFIG
- 2085624:	 00 53 45 54 20 41 4c 54         .SET ALT
- 208562c:	 00 53 45 54 20 52 41 54         .SET RAT
- 2085634:	 45 00 57 41 49 54 20 41         E.WAIT A
- 208563c:	 55 44 49 4f 00 53 54 52         UDIO.STR
- 2085644:	 45 41 4d 49 4e 47 00 55         EAMING.U
- 208564c:	 4e 50 4c 55 47 47 45 44         NPLUGGED
- 2085654:	 00 4e 4f 20 41 55 44 49         .NO AUDI
- 208565c:	 4f 20 44 41 54 41 00 4c         O DATA.L
- 2085664:	 4f 57 20 53 50 45 45 44         OW SPEED
- 208566c:	 00 42 41 44 20 44 45 53         .BAD DES
- 2085674:	 43 52 49 50 54 4f 52 00         CRIPTOR.
- 208567c:	 43 4f 4e 46 49 47 20 54         CONFIG T
- 2085684:	 4f 4f 20 4c 4f 4e 47 00         OO LONG.
- 208568c:	 4e 4f 20 41 55 44 49 4f         NO AUDIO
- 2085694:	 20 49 4e 50 55 54 00 55          INPUT.U
- 208569c:	 41 43 32 20 4f 4e 4c 59         AC2 ONLY
- 20856a4:	 00 4e 4f 20 50 43 4d 20         .NO PCM 
- 20856ac:	 46 4f 52 4d 41 54 00 55         FORMAT.U
- 20856b4:	 53 42 20 45 52 52 4f 52         SB ERROR
- 20856bc:	 00 43 4c 4f 43 4b 20 45         .CLOCK E
- 20856c4:	 52 52 4f 52 00 52 58 20         RROR.RX 
- 20856cc:	 45 52 52 4f 52 00 48 55         ERROR.HU
- 20856d4:	 42 3a 20 50 4c 55 47 20         B: PLUG 
- 20856dc:	 4d 49 43 00 48 55 42 20         MIC.HUB 
- 20856e4:	 44 45 53 43 52 49 50 54         DESCRIPT
- 20856ec:	 4f 52 00 48 55 42 20 50         OR.HUB P
- 20856f4:	 4f 52 54 20 50 4f 57 45         ORT POWE
- 20856fc:	 52 00 48 55 42 20 50 4f         R.HUB PO
- 2085704:	 52 54 20 53 54 41 54 55         RT STATU
- 208570c:	 53 00 48 55 42 20 50 4f         S.HUB PO
- 2085714:	 52 54 20 52 45 53 45 54         RT RESET
- 208571c:	 00 48 55 42 20 44 49 53         .HUB DIS
- 2085724:	 41 42 4c 45 00 50 4f 52         ABLE.POR
- 208572c:	 54 20 52 45 53 45 54 20         T RESET 
- 2085734:	 46 41 49 4c 00 50 4f 52         FAIL.POR
- 208573c:	 54 20 53 50 45 45 44 00         T SPEED.
- 2085744:	 48 55 42 20 49 4e 20 48         HUB IN H
- 208574c:	 55 42 00 4f 56 45 52 43         UB.OVERC
- 2085754:	 55 52 52 45 4e 54 00 54         URRENT.T
- 208575c:	 4f 55 43 48 20 20 2f 20         OUCH  / 
- 2085764:	 20 45 56 45 52 59 20 45          EVERY E
- 208576c:	 4e 47 49 4e 45 00 56 45         NGINE.VE
- 2085774:	 4c 4f 43 49 54 59 00 54         LOCITY.T
- 208577c:	 52 45 4d 4f 4c 4f 00 54         REMOLO.T
- 2085784:	 52 45 4d 4f 4c 4f 20 4f         REMOLO O
- 208578c:	 46 46 00 47 55 49 54 41         FF.GUITA
- 2085794:	 52 20 20 2f 20 20 46 52         R  /  FR
- 208579c:	 49 50 50 00 45 56 45 52         IPP.EVER
- 20857a4:	 59 20 4e 4f 54 45 20 41         Y NOTE A
- 20857ac:	 20 4c 49 54 54 4c 45 20          LITTLE 
- 20857b4:	 4f 46 46 00 49 4e 20 54         OFF.IN T
- 20857bc:	 55 4e 45 00 53 45 54 54         UNE.SETT
- 20857c4:	 4c 45 53 20 41 46 54 45         LES AFTE
- 20857cc:	 52 20 54 48 45 20 50 49         R THE PI
- 20857d4:	 43 4b 00 4e 4f 20 53 45         CK.NO SE
- 20857dc:	 54 54 4c 45 00 54 41 50         TTLE.TAP
- 20857e4:	 45 20 43 48 41 52 41 43         E CHARAC
- 20857ec:	 54 45 52 20 32 00 4c 4f         TER 2.LO
- 20857f4:	 57 20 45 4e 44 00 48 49         W END.HI
- 20857fc:	 53 53 20 20 44 52 4f 50         SS  DROP
- 2085804:	 4f 55 54 00 41 52 50 20         OUT.ARP 
- 208580c:	 46 45 45 4c 00 53 57 55         FEEL.SWU
- 2085814:	 4e 47 20 50 41 49 52 53         NG PAIRS
- 208581c:	 00 53 54 52 41 49 47 48         .STRAIGH
- 2085824:	 54 00 4c 46 4f 20 32 00         T.LFO 2.
- 208582c:	 43 6f 6c 6f 72 00 4c 65         Color.Le
- 2085834:	 76 65 6c 00 50 6c 61 74         vel.Plat
- 208583c:	 65 00 41 72 70 20 52 61         e.Arp Ra
- 2085844:	 74 65 00 44 65 6e 73 69         te.Densi
- 208584c:	 74 79 00 46 58 20 52 61         ty.FX Ra
- 2085854:	 74 65 00 46 58 20 44 65         te.FX De
- 208585c:	 70 74 68 00 47 61 74 65         pth.Gate
- 2085864:	 00 53 63 61 6c 65 20 4e         .Scale N
- 208586c:	 6f 74 65 00 4d 61 74 65         ote.Mate
- 2085874:	 72 69 61 6c 00 50 69 63         rial.Pic
- 208587c:	 6b 00 54 6f 75 63 68 00         k.Touch.
- 2085884:	 45 4e 53 45 4d 42 4c 45         ENSEMBLE
- 208588c:	 20 4f 46 46 00 53 54 52          OFF.STR
- 2085894:	 49 4e 47 20 45 4e 53 45         ING ENSE
- 208589c:	 4d 42 4c 45 00 43 48 4f         MBLE.CHO
- 20858a4:	 52 55 53 00 50 48 41 53         RUS.PHAS
- 20858ac:	 45 52 00 46 4c 41 4e 47         ER.FLANG
- 20858b4:	 45 52 00 54 55 52 4e 20         ER.TURN 
- 20858bc:	 4b 31 20 54 4f 20 43 48         K1 TO CH
- 20858c4:	 4f 4f 53 45 00 50 4f 53         OOSE.POS
- 20858cc:	 54 20 20 2f 20 20 41 46         T  /  AF
- 20858d4:	 54 45 52 20 54 48 45 20         TER THE 
- 20858dc:	 54 41 50 45 00 50 52 45         TAPE.PRE
- 20858e4:	 20 20 2f 20 20 42 45 46           /  BEF
- 20858ec:	 4f 52 45 20 54 48 45 20         ORE THE 
- 20858f4:	 54 41 50 45 00 53 54 52         TAPE.STR
- 20858fc:	 49 4b 45 00 42 4f 57 00         IKE.BOW.
- 2085904:	 53 43 52 41 50 45 00 52         SCRAPE.R
- 208590c:	 49 4e 47 20 4d 4f 44 55         ING MODU
- 2085914:	 4c 41 54 4f 52 00 4d 4f         LATOR.MO
- 208591c:	 44 55 4c 41 54 49 4f 4e         DULATION
- 2085924:	 20 4d 41 54 52 49 58 00          MATRIX.
- 208592c:	 2d 00 4c 46 4f 20 41 00         -.LFO A.
- 2085934:	 4c 46 4f 20 42 00 57 49         LFO B.WI
- 208593c:	 2d 46 49 00 42 45 41 54         -FI.BEAT
- 2085944:	 00 43 4f 4c 4f 52 00 53         .COLOR.S
- 208594c:	 55 42 00 44 52 49 46 54         UB.DRIFT
- 2085954:	 00 50 49 54 43 48 00 4c         .PITCH.L
- 208595c:	 45 56 45 4c 00 46 49 4c         EVEL.FIL
- 2085964:	 54 45 52 00 50 4c 41 54         TER.PLAT
- 208596c:	 45 00 54 49 4d 42 52 45         E.TIMBRE
- 2085974:	 00 46 58 20 44 50 54 48         .FX DPTH
- 208597c:	 00 46 58 20 52 41 54 45         .FX RATE
- 2085984:	 00 4f 46 46 54 41 50 45         .OFFTAPE
- 208598c:	 00 41 52 50 00 42 45 4e         .ARP.BEN
- 2085994:	 44 00 44 45 4e 53 49 54         D.DENSIT
- 208599c:	 59 00 47 41 54 45 00 53         Y.GATE.S
- 20859a4:	 43 41 4c 45 00 4d 41 54         CALE.MAT
- 20859ac:	 52 49 58 20 4c 46 4f 00         RIX LFO.
- 20859b4:	 41 20 20 53 49 4e 45 20         A  SINE 
- 20859bc:	 2f 20 54 52 49 20 20 20         / TRI   
- 20859c4:	 20 20 20 42 20 20 52 41            B  RA
- 20859cc:	 4e 44 4f 4d 00 53 4f 55         NDOM.SOU
- 20859d4:	 52 43 45 20 4f 46 46 00         RCE OFF.
- 20859dc:	 54 57 4f 20 52 4f 55 54         TWO ROUT
- 20859e4:	 45 53 00 47 41 54 45 20         ES.GATE 
- 20859ec:	 4f 46 46 00 57 41 49 54         OFF.WAIT
- 20859f4:	 49 4e 47 20 46 4f 52 20         ING FOR 
- 20859fc:	 52 46 00 43 23 00 45 62         RF.C#.Eb
- 2085a04:	 00 46 23 00 41 62 00 42         .F#.Ab.B
- 2085a0c:	 62 00 46 49 45 4c 44 20         b.FIELD 
- 2085a14:	 52 45 43 45 49 56 45 52         RECEIVER
- 2085a1c:	 00 48 49 44 44 45 4e 00         .HIDDEN.
- 2085a24:	 4c 4f 53 54 00 46 52 4f         LOST.FRO
- 2085a2c:	 5a 45 4e 00 52 4f 4f 54         ZEN.ROOT
- 2085a34:	 00 43 48 52 4f 4d 00 44         .CHROM.D
- 2085a3c:	 4f 52 49 41 4e 00 4d 41         ORIAN.MA
- 2085a44:	 4a 4f 52 00 42 4f 44 59         JOR.BODY
- 2085a4c:	 20 52 45 53 50 4f 4e 53          RESPONS
- 2085a54:	 45 00 53 4f 55 4e 44 42         E.SOUNDB
- 2085a5c:	 4f 41 52 44 00 53 48 49         OARD.SHI
- 2085a64:	 4d 4d 45 52 00 52 4f 54         MMER.ROT
- 2085a6c:	 41 52 59 00 41 49 52 20         ARY.AIR 
- 2085a74:	 50 55 4c 53 45 00 42 45         PULSE.BE
- 2085a7c:	 4c 4c 4f 57 53 00 53 4c         LLOWS.SL
- 2085a84:	 4f 57 20 46 41 44 45 00         OW FADE.
- 2085a8c:	 41 49 52 20 46 4c 4f 57         AIR FLOW
- 2085a94:	 00 53 45 43 4f 4e 44 20         .SECOND 
- 2085a9c:	 50 4c 41 59 42 41 43 4b         PLAYBACK
- 2085aa4:	 20 48 45 41 44 00 52 45          HEAD.RE
- 2085aac:	 56 45 52 53 45 20 4e 4f         VERSE NO
- 2085ab4:	 54 45 00 46 4f 52 57 41         TE.FORWA
- 2085abc:	 52 44 20 4e 4f 54 45 00         RD NOTE.
- 2085ac4:	 41 42 59 53 53 00 4e 4f         ABYSS.NO
- 2085acc:	 43 54 55 52 4e 45 00 55         CTURNE.U
- 2085ad4:	 4d 42 52 41 00 41 43 4f         MBRA.ACO
- 2085adc:	 55 53 54 49 43 20 50 49         USTIC PI
- 2085ae4:	 41 4e 4f 00 45 56 45 4e         ANO.EVEN
- 2085aec:	 49 4e 47 20 47 4c 41 53         ING GLAS
- 2085af4:	 53 00 44 55 53 4b 20 43         S.DUSK C
- 2085afc:	 48 4f 49 52 00 54 49 44         HOIR.TID
- 2085b04:	 41 4c 20 48 41 5a 45 00         AL HAZE.
- 2085b0c:	 42 52 49 47 48 54 20 50         BRIGHT P
- 2085b14:	 49 41 4e 4f 00 42 45 41         IANO.BEA
- 2085b1c:	 54 49 4e 47 00 56 45 49         TING.VEI
- 2085b24:	 4c 00 46 49 46 54 48 00         L.FIFTH.
- 2085b2c:	 4f 52 47 41 4e 00 52 45         ORGAN.RE
- 2085b34:	 45 44 00 52 45 45 44 20         ED.REED 
- 2085b3c:	 4f 52 47 00 48 41 52 4d         ORG.HARM
- 2085b44:	 4f 4e 2e 00 53 41 4d 50         ON..SAMP
- 2085b4c:	 4c 45 44 00 42 4f 57 20         LED.BOW 
- 2085b54:	 47 4c 2e 00 45 2e 47 4c         GL..E.GL
- 2085b5c:	 41 53 53 00 44 2e 43 48         ASS.D.CH
- 2085b64:	 4f 49 52 00 54 2e 48 41         OIR.T.HA
- 2085b6c:	 5a 45 00 43 4c 49 4d 42         ZE.CLIMB
- 2085b74:	 00 46 4f 4c 44 00 50 48         .FOLD.PH
- 2085b7c:	 41 53 45 00 4f 52 42 49         ASE.ORBI
- 2085b84:	 54 00 34 2e 37 35 00 39         T.4.75.9
- 2085b8c:	 2e 35 00 31 39 00 33 38         .5.19.38
- 2085b94:	 00 54 41 50 45 20 53 50         .TAPE SP
- 2085b9c:	 45 45 44 00 56 4f 49 43         EED.VOIC
- 2085ba4:	 45 20 2f 20 53 43 4f 50         E / SCOP
- 2085bac:	 45 00 50 31 00 6d 32 00         E.P1.m2.
- 2085bb4:	 4d 32 00 6d 33 00 4d 33         M2.m3.M3
- 2085bbc:	 00 50 34 00 54 54 00 50         .P4.TT.P
- 2085bc4:	 35 00 6d 36 00 4d 36 00         5.m6.M6.
- 2085bcc:	 6d 37 00 4d 37 00 50 38         m7.M7.P8
- 2085bd4:	 00 49 4e 54 45 52 56 41         .INTERVA
- 2085bdc:	 4c 00 57 41 49 54 00 50         L.WAIT.P
- 2085be4:	 49 43 4b 20 2b 20 4c 45         ICK + LE
- 2085bec:	 47 41 54 4f 00 45 4e 56         GATO.ENV
- 2085bf4:	 45 4c 4f 50 45 00 53 54         ELOPE.ST
- 2085bfc:	 45 52 45 4f 20 20 2f 20         EREO  / 
- 2085c04:	 20 50 4f 53 54 20 54 41          POST TA
- 2085c0c:	 50 45 00 49 4e 53 54 52         PE.INSTR
- 2085c14:	 55 4d 45 4e 54 20 20 2f         UMENT  /
- 2085c1c:	 20 20 50 52 45 20 54 41           PRE TA
- 2085c24:	 50 45 00 41 4d 50 20 2f         PE.AMP /
- 2085c2c:	 20 43 41 42 00 57 41 48          CAB.WAH
- 2085c34:	 00 41 20 20 20 20 44 20         .A    D 
- 2085c3c:	 20 20 20 53 20 20 20 20            S    
- 2085c44:	 52 00 43 4f 4d 50 52 45         R.COMPRE
- 2085c4c:	 53 53 4f 52 00 46 55 5a         SSOR.FUZ
- 2085c54:	 5a 00 53 63 61 6e 20 66         Z.Scan f
- 2085c5c:	 6f 72 20 64 65 76 69 63         or devic
- 2085c64:	 65 73 00 45 6d 70 74 79         es.Empty
- 2085c6c:	 00 55 6e 6e 61 6d 65 64         .Unnamed
- 2085c74:	 20 64 65 76 69 63 65 00          device.
- 2085c7c:	 52 61 64 69 6f 20 6f 66         Radio of
- 2085c84:	 66 00 41 52 50 20 32 35         f.ARP 25
- 2085c8c:	 30 30 00 53 69 6e 67 69         00.Singi
- 2085c94:	 6e 67 00 48 6f 6c 6c 6f         ng.Hollo
- 2085c9c:	 77 00 56 65 6c 76 65 74         w.Velvet
- 2085ca4:	 00 46 75 7a 7a 00 43 6f         .Fuzz.Co
- 2085cac:	 70 70 65 72 00 57 69 72         pper.Wir
- 2085cb4:	 65 00 53 77 65 6c 6c 00         e.Swell.
- 2085cbc:	 44 75 73 6b 00 45 63 68         Dusk.Ech
- 2085cc4:	 6f 00 42 6c 6f 6f 6d 00         o.Bloom.
- 2085ccc:	 50 75 6c 73 65 00 4d 69         Pulse.Mi
- 2085cd4:	 73 74 00 49 4e 53 54 52         st.INSTR
- 2085cdc:	 55 4d 45 4e 54 00 50 48         UMENT.PH
- 2085ce4:	 52 41 53 49 4e 47 00 53         RASING.S
- 2085cec:	 43 41 4c 45 53 00 41 4d         CALES.AM
- 2085cf4:	 50 00 45 4e 56 00 43 4f         P.ENV.CO
- 2085cfc:	 4d 50 00 42 4c 45 20 4d         MP.BLE M
- 2085d04:	 49 44 49 00 4f 46 46 2d         IDI.OFF-
- 2085d0c:	 54 41 50 45 00 4b 45 59         TAPE.KEY
- 2085d14:	 53 00 54 41 50 45 20 43         S.TAPE C
- 2085d1c:	 48 41 52 00 45 51 00 48         HAR.EQ.H
- 2085d24:	 45 41 44 20 32 00 41 52         EAD 2.AR
- 2085d2c:	 50 20 50 49 43 4b 00 4e         P PICK.N
- 2085d34:	 4f 54 45 20 46 58 00 4d         OTE FX.M
- 2085d3c:	 4f 54 49 4f 4e 00 53 4f         OTION.SO
- 2085d44:	 55 52 43 45 00 52 4f 55         URCE.ROU
- 2085d4c:	 54 49 4e 47 00 52 49 4e         TING.RIN
- 2085d54:	 47 20 4d 4f 44 00 47 55         G MOD.GU
- 2085d5c:	 49 54 41 52 00 54 41 50         ITAR.TAP
- 2085d64:	 45 20 43 48 41 52 20 32         E CHAR 2
- 2085d6c:	 00 45 4e 4f 00 52 49 4c         .ENO.RIL
- 2085d74:	 45 59 00 52 41 44 49 47         EY.RADIG
- 2085d7c:	 55 45 00 53 54 4f 43 4b         UE.STOCK
- 2085d84:	 48 41 55 53 45 4e 00 50         HAUSEN.P
- 2085d8c:	 48 4f 4e 45 00 55 53 42         HONE.USB
- 2085d94:	 20 4d 49 43 00 44 49 52          MIC.DIR
- 2085d9c:	 45 43 54 00 46 58 20 4f         ECT.FX O
- 2085da4:	 4e 4c 59 00 54 48 52 55         NLY.THRU
- 2085dac:	 00 31 20 48 5a 00 32 20         .1 HZ.2 
- 2085db4:	 48 5a 00 33 20 48 5a 00         HZ.3 HZ.
- 2085dbc:	 34 20 48 5a 00 35 20 48         4 HZ.5 H
- 2085dc4:	 5a 00 36 20 48 5a 00 37         Z.6 HZ.7
- 2085dcc:	 20 48 5a 00 38 20 48 5a          HZ.8 HZ
- 2085dd4:	 00 31 30 20 48 5a 00 52         .10 HZ.R
- 2085ddc:	 45 4c 45 41 53 45 00 46         ELEASE.F
- 2085de4:	 57 44 00 53 69 6e 65 00         WD.Sine.
- 2085dec:	 54 72 69 00 53 71 75 61         Tri.Squa
- 2085df4:	 72 65 00 52 61 6e 64 6f         re.Rando
- 2085dfc:	 6d 00 53 61 77 20 55 70         m.Saw Up
- 2085e04:	 00 53 61 77 20 44 6e 00         .Saw Dn.
- 2085e0c:	 53 26 48 00 53 6d 6f 6f         S&H.Smoo
- 2085e14:	 74 68 00 45 4e 53 20 50         th.ENS P
- 2085e1c:	 52 45 00 43 48 4f 20 50         RE.CHO P
- 2085e24:	 52 45 00 50 48 41 20 50         RE.PHA P
- 2085e2c:	 52 45 00 46 4c 41 20 50         RE.FLA P
- 2085e34:	 52 45 00 45 4e 53 20 50         RE.ENS P
- 2085e3c:	 4f 53 54 00 43 48 4f 20         OST.CHO 
- 2085e44:	 50 4f 53 54 00 50 48 41         POST.PHA
- 2085e4c:	 20 50 4f 53 54 00 46 4c          POST.FL
- 2085e54:	 41 20 50 4f 53 54 00 31         A POST.1
- 2085e5c:	 3a 32 00 33 3a 34 00 31         :2.3:4.1
- 2085e64:	 3a 31 00 35 3a 34 00 33         :1.5:4.3
- 2085e6c:	 3a 32 00 32 3a 31 00 35         :2.2:1.5
- 2085e74:	 3a 32 00 33 3a 31 00 33         :2.3:1.3
- 2085e7c:	 2e 37 31 00 54 52 49 00         .71.TRI.
- 2085e84:	 53 49 4e 45 00 53 74 65         SINE.Ste
- 2085e8c:	 70 73 00 41 75 74 6f 00         ps.Auto.
- 2085e94:	 53 74 72 61 69 67 68 74         Straight
- 2085e9c:	 00 33 2b 33 2b 32 00 32         .3+3+2.2
- 2085ea4:	 2e 35 00 31 2e 35 00 31         .5.1.5.1
- 2085eac:	 2e 32 35 00 2e 33 33 00         .25..33.
- 2085eb4:	 2e 32 00 48 41 4c 46 00         .2.HALF.
- 2085ebc:	 46 55 4c 4c 00 4c 50 00         FULL.LP.
- 2085ec4:	 48 50 00 42 50 00 4f 46         HP.BP.OF
- 2085ecc:	 46 20 50 4f 53 54 00 4c         F POST.L
- 2085ed4:	 50 20 50 4f 53 54 00 48         P POST.H
- 2085edc:	 50 20 50 4f 53 54 00 42         P POST.B
- 2085ee4:	 50 20 50 4f 53 54 00 56         P POST.V
- 2085eec:	 41 52 00 53 54 45 50 00         AR.STEP.
- 2085ef4:	 41 4c 57 41 59 53 00 41         ALWAYS.A
- 2085efc:	 52 4d 45 44 00 52 41 4e         RMED.RAN
- 2085f04:	 47 45 00 41 4c 4c 00 31         GE.ALL.1
- 2085f0c:	 30 30 30 00 4f 4d 4e 49         000.OMNI
- 2085f14:	 00 4c 4f 4f 50 00 30 2e         .LOOP.0.
- 2085f1c:	 30 30 35 00 30 2e 30 31         005.0.01
- 2085f24:	 00 30 2e 30 32 00 30 2e         .0.02.0.
- 2085f2c:	 30 35 00 30 2e 31 00 30         05.0.1.0
- 2085f34:	 2e 32 35 00 30 2e 35 00         .25.0.5.
- 2085f3c:	 32 20 48 7a 00 33 20 48         2 Hz.3 H
- 2085f44:	 7a 00 35 20 48 7a 00 36         z.5 Hz.6
- 2085f4c:	 20 48 7a 00 38 20 48 7a          Hz.8 Hz
- 2085f54:	 00 31 30 20 48 7a 00 31         .10 Hz.1
- 2085f5c:	 34 20 48 7a 00 32 30 20         4 Hz.20 
- 2085f64:	 48 7a 00 46 49 45 4c 44         Hz.FIELD
- 2085f6c:	 00 54 41 4d 2d 54 41 4d         .TAM-TAM
- 2085f74:	 00 42 45 4c 4c 53 00 53         .BELLS.S
- 2085f7c:	 54 55 44 49 45 20 49 49         TUDIE II
- 2085f84:	 00 57 4f 4f 44 00 48 4f         .WOOD.HO
- 2085f8c:	 4c 4c 4f 57 00 48 61 6d         LLOW.Ham
- 2085f94:	 6d 65 72 00 42 6f 64 79         mer.Body
- 2085f9c:	 00 44 61 6d 70 65 72 00         .Damper.
- 2085fa4:	 52 65 73 6f 6e 2e 00 53         Reson..S
- 2085fac:	 74 72 69 6b 65 00 41 6c         trike.Al
- 2085fb4:	 6c 6f 79 00 4f 63 74 61         loy.Octa
- 2085fbc:	 76 65 00 53 79 6d 70 61         ve.Sympa
- 2085fc4:	 74 68 2e 00 57 61 76 65         th..Wave
- 2085fcc:	 00 41 69 72 00 42 6f 77         .Air.Bow
- 2085fd4:	 00 34 20 46 54 00 32 20         .4 FT.2 
- 2085fdc:	 32 2f 33 20 46 54 00 50         2/3 FT.P
- 2085fe4:	 65 72 63 00 45 64 67 65         erc.Edge
- 2085fec:	 00 4d 69 78 74 75 72 65         .Mixture
- 2085ff4:	 00 42 65 6c 6c 6f 77 73         .Bellows
- 2085ffc:	 00 53 68 61 70 65 00 56         .Shape.V
- 2086004:	 6f 77 65 6c 00 42 6c 65         owel.Ble
- 208600c:	 6e 64 00 4e 6f 69 73 65         nd.Noise
- 2086014:	 00 44 61 72 6b 00 53 70         .Dark.Sp
- 208601c:	 72 65 61 64 00 4d 6f 74         read.Mot
- 2086024:	 69 6f 6e 00 52 75 6d 62         ion.Rumb
- 208602c:	 6c 65 00 54 75 6e 65 00         le.Tune.
- 2086034:	 49 6e 65 72 74 69 61 00         Inertia.
- 208603c:	 52 69 6e 67 00 44 65 6c         Ring.Del
- 2086044:	 61 79 00 46 44 42 4b 00         ay.FDBK.
- 208604c:	 53 65 6e 64 00 52 65 74         Send.Ret
- 2086054:	 75 72 6e 00 56 6f 69 63         urn.Voic
- 208605c:	 65 00 44 72 69 76 65 00         e.Drive.
- 2086064:	 45 6e 67 69 6e 65 00 4d         Engine.M
- 208606c:	 6f 64 65 00 42 65 6e 64         ode.Bend
- 2086074:	 00 47 6c 69 64 65 00 42         .Glide.B
- 208607c:	 69 61 73 00 4d 69 78 00         ias.Mix.
- 2086084:	 52 6f 6f 74 00 54 72 61         Root.Tra
- 208608c:	 6e 73 70 2e 00 53 77 65         nsp..Swe
- 2086094:	 65 70 00 52 65 73 00 47         ep.Res.G
- 208609c:	 61 69 6e 00 42 61 73 73         ain.Bass
- 20860a4:	 00 54 72 65 62 6c 65 00         .Treble.
- 20860ac:	 56 6f 6c 00 44 65 63 61         Vol.Deca
- 20860b4:	 79 00 50 72 65 20 6d 73         y.Pre ms
- 20860bc:	 00 41 20 6d 73 00 44 20         .A ms.D 
- 20860c4:	 6d 73 00 53 20 25 00 52         ms.S %.R
- 20860cc:	 20 6d 73 00 54 68 72 65          ms.Thre
- 20860d4:	 73 68 00 52 61 74 69 6f         sh.Ratio
- 20860dc:	 00 52 65 6c 20 6d 73 00         .Rel ms.
- 20860e4:	 43 65 6e 74 00 57 61 69         Cent.Wai
- 20860ec:	 74 20 6d 73 00 52 69 73         t ms.Ris
- 20860f4:	 65 20 6d 73 00 52 58 20         e ms.RX 
- 20860fc:	 43 48 00 43 43 20 49 4e         CH.CC IN
- 2086104:	 00 53 79 6e 63 00 42 65         .Sync.Be
- 208610c:	 61 74 73 00 52 61 64 69         ats.Radi
- 2086114:	 6f 00 44 65 76 69 63 65         o.Device
- 208611c:	 00 4b 65 79 73 20 4f 75         .Keys Ou
- 2086124:	 74 00 54 68 72 75 00 50         t.Thru.P
- 208612c:	 6c 61 79 00 47 61 74 65         lay.Gate
- 2086134:	 20 25 00 41 63 63 65 6e          %.Accen
- 208613c:	 74 00 4c 65 76 65 6c 20         t.Level 
- 2086144:	 25 00 50 61 6e 00 54 69         %.Pan.Ti
- 208614c:	 6d 65 20 6d 73 00 4c 69         me ms.Li
- 2086154:	 67 68 74 00 48 6f 6c 64         ght.Hold
- 208615c:	 20 4b 65 79 00 56 65 6c          Key.Vel
- 2086164:	 6f 63 69 74 79 00 48 6f         ocity.Ho
- 208616c:	 6c 64 20 73 00 48 46 20         ld s.HF 
- 2086174:	 4c 6f 73 73 00 53 61 74         Loss.Sat
- 208617c:	 00 57 6f 77 00 46 6c 75         .Wow.Flu
- 2086184:	 74 74 65 72 00 4c 6f 77         tter.Low
- 208618c:	 00 4d 69 64 00 4d 69 64         .Mid.Mid
- 2086194:	 20 48 7a 00 48 69 67 68          Hz.High
- 208619c:	 00 54 79 70 65 00 43 75         .Type.Cu
- 20861a4:	 74 20 48 7a 00 4d 69 78         t Hz.Mix
- 20861ac:	 20 25 00 48 65 61 64 20          %.Head 
- 20861b4:	 32 00 4c 65 6e 67 74 68         2.Length
- 20861bc:	 00 52 65 76 65 72 73 65         .Reverse
- 20861c4:	 00 4c 65 67 61 74 6f 00         .Legato.
- 20861cc:	 53 65 6d 69 00 41 72 6d         Semi.Arm
- 20861d4:	 00 44 65 70 74 68 20 25         .Depth %
- 20861dc:	 00 53 6f 66 74 00 63 6d         .Soft.cm
- 20861e4:	 2f 73 00 46 69 6e 65 00         /s.Fine.
- 20861ec:	 57 69 2d 46 69 00 53 74         Wi-Fi.St
- 20861f4:	 61 74 69 6f 6e 00 53 6c         ation.Sl
- 20861fc:	 65 77 00 54 61 72 67 65         ew.Targe
- 2086204:	 74 00 41 6d 6f 75 6e 74         t.Amount
- 208620c:	 00 54 61 72 67 65 74 20         .Target 
- 2086214:	 32 00 41 6d 6f 75 6e 74         2.Amount
- 208621c:	 20 32 00 53 77 69 6e 67          2.Swing
- 2086224:	 00 48 75 6d 61 6e 00 52         .Human.R
- 208622c:	 65 70 65 61 74 00 45 78         epeat.Ex
- 2086234:	 63 69 74 65 00 53 6c 6f         cite.Slo
- 208623c:	 74 00 53 6f 75 72 63 65         t.Source
- 2086244:	 00 50 61 74 68 00 56 65         .Path.Ve
- 208624c:	 6c 3e 54 6f 6e 65 00 56         l>Tone.V
- 2086254:	 65 6c 3e 4c 76 6c 00 54         el>Lvl.T
- 208625c:	 72 65 6d 6f 6c 6f 00 54         remolo.T
- 2086264:	 72 65 6d 20 48 7a 00 53         rem Hz.S
- 208626c:	 65 74 74 6c 65 00 57 68         ettle.Wh
- 2086274:	 65 65 6c 00 4c 46 20 4c         eel.LF L
- 208627c:	 6f 73 73 00 42 75 6d 70         oss.Bump
- 2086284:	 00 48 69 73 73 00 44 72         .Hiss.Dr
- 208628c:	 6f 70 6f 75 74 00 53 63         opout.Sc
- 2086294:	 61 6e 6e 69 6e 67 00 43         anning.C
- 208629c:	 6f 6e 6e 65 63 74 69 6e         onnectin
- 20862a4:	 67 00 55 6e 74 69 74 6c         g.Untitl
- 20862ac:	 65 64 00 53 41 56 45 20         ed.SAVE 
- 20862b4:	 46 41 49 4c 45 44 00 50         FAILED.P
- 20862bc:	 52 45 53 45 54 20 44 45         RESET DE
- 20862c4:	 4c 45 54 45 44 00 50 52         LETED.PR
- 20862cc:	 45 53 45 54 20 53 41 56         ESET SAV
- 20862d4:	 45 44 00 4e 65 77 20 54         ED.New T
- 20862dc:	 61 70 65 00                     ape.
+ 2085354:	 53 20 31 2e 32 33 00 43         S 1.23.C
+ 208535c:	 4c 4f 43 4b 20 4c 4f 43         LOCK LOC
+ 2085364:	 4b 45 44 00 4d 49 44 49         KED.MIDI
+ 208536c:	 20 49 4e 50 55 54 00 54          INPUT.T
+ 2085374:	 41 50 45 20 43 48 41 52         APE CHAR
+ 208537c:	 41 43 54 45 52 00 48 4f         ACTER.HO
+ 2085384:	 4c 44 20 4f 4e 00 4b 45         LD ON.KE
+ 208538c:	 59 53 20 41 4e 44 20 48         YS AND H
+ 2085394:	 4f 4c 44 00 53 59 53 54         OLD.SYST
+ 208539c:	 45 4d 20 4d 49 44 49 20         EM MIDI 
+ 20853a4:	 50 4f 52 54 53 00 50 49         PORTS.PI
+ 20853ac:	 54 43 48 20 56 49 42 52         TCH VIBR
+ 20853b4:	 41 54 4f 00 53 45 4c 20         ATO.SEL 
+ 20853bc:	 2f 20 56 49 42 52 41 54         / VIBRAT
+ 20853c4:	 4f 20 4f 4e 00 53 45 4c         O ON.SEL
+ 20853cc:	 20 2f 20 56 49 42 52 41          / VIBRA
+ 20853d4:	 54 4f 20 4f 46 46 00 44         TO OFF.D
+ 20853dc:	 45 4c 45 54 45 20 50 52         ELETE PR
+ 20853e4:	 45 53 45 54 00 53 41 56         ESET.SAV
+ 20853ec:	 45 20 50 52 45 53 45 54         E PRESET
+ 20853f4:	 00 44 65 73 74 69 6e 61         .Destina
+ 20853fc:	 74 69 6f 6e 00 53 41 56         tion.SAV
+ 2085404:	 45 20 74 6f 20 64 65 6c         E to del
+ 208540c:	 65 74 65 20 20 20 48 4f         ete   HO
+ 2085414:	 4d 45 20 74 6f 20 63 61         ME to ca
+ 208541c:	 6e 63 65 6c 00 53 41 56         ncel.SAV
+ 2085424:	 45 20 74 6f 20 77 72 69         E to wri
+ 208542c:	 74 65 20 20 20 48 4f 4d         te   HOM
+ 2085434:	 45 20 74 6f 20 63 61 6e         E to can
+ 208543c:	 63 65 6c 00 50 52 45 53         cel.PRES
+ 2085444:	 45 54 53 20 73 65 6c 65         ETS sele
+ 208544c:	 63 74 73 20 64 65 73 74         cts dest
+ 2085454:	 69 6e 61 74 69 6f 6e 00         ination.
+ 208545c:	 43 55 52 53 4f 52 00 4c         CURSOR.L
+ 2085464:	 45 54 54 45 52 00 44 49         ETTER.DI
+ 208546c:	 43 45 00 44 45 4c 45 54         CE.DELET
+ 2085474:	 45 00 53 45 4c 20 54 4f         E.SEL TO
+ 208547c:	 55 43 48 00 41 52 50 20         UCH.ARP 
+ 2085484:	 52 41 54 45 00 52 45 56         RATE.REV
+ 208548c:	 00 44 69 72 00 44 61 6d         .Dir.Dam
+ 2085494:	 70 00 50 65 64 61 6c 00         p.Pedal.
+ 208549c:	 47 6c 69 73 73 00 4d 53         Gliss.MS
+ 20854a4:	 00 50 69 63 6b 20 25 00         .Pick %.
+ 20854ac:	 43 75 72 76 65 00 42 4f         Curve.BO
+ 20854b4:	 44 59 00 52 45 43 45 49         DY.RECEI
+ 20854bc:	 56 49 4e 47 20 53 41 4d         VING SAM
+ 20854c4:	 50 4c 45 53 00 44 4f 20         PLES.DO 
+ 20854cc:	 4e 4f 54 20 54 4f 55 43         NOT TOUC
+ 20854d4:	 48 20 54 48 45 20 46 4d         H THE FM
+ 20854dc:	 2d 31 00 53 41 4d 50 4c         -1.SAMPL
+ 20854e4:	 45 53 20 49 4e 53 54 41         ES INSTA
+ 20854ec:	 4c 4c 45 44 00 45 52 52         LLED.ERR
+ 20854f4:	 4f 52 20 2d 20 54 52 59         OR - TRY
+ 20854fc:	 20 41 47 41 49 4e 00 56          AGAIN.V
+ 2085504:	 45 52 49 46 49 45 44 00         ERIFIED.
+ 208550c:	 46 41 43 54 4f 52 59 20         FACTORY 
+ 2085514:	 50 49 41 4e 4f 20 49 4e         PIANO IN
+ 208551c:	 20 55 53 45 00 45 58 54          USE.EXT
+ 2085524:	 2e 20 53 49 47 4e 41 4c         . SIGNAL
+ 208552c:	 00 20 20 34 38 20 6b 48         .  48 kH
+ 2085534:	 7a 00 20 20 34 34 2e 31         z.  44.1
+ 208553c:	 20 6b 48 7a 00 70 6f 77          kHz.pow
+ 2085544:	 65 72 65 64 20 68 75 62         ered hub
+ 208554c:	 3a 20 74 68 65 20 46 4d         : the FM
+ 2085554:	 2d 31 20 67 69 76 65 73         -1 gives
+ 208555c:	 20 6e 6f 20 70 6f 77 65          no powe
+ 2085564:	 72 00 48 4f 53 54 20 53         r.HOST S
+ 208556c:	 54 41 52 54 49 4e 47 00         TARTING.
+ 2085574:	 50 4c 55 47 20 48 55 42         PLUG HUB
+ 208557c:	 20 2b 20 4d 49 43 00 52          + MIC.R
+ 2085584:	 45 43 4f 4e 4e 45 43 54         ECONNECT
+ 208558c:	 49 4e 47 00 50 4c 55 47         ING.PLUG
+ 2085594:	 20 50 48 4f 4e 45 20 2f          PHONE /
+ 208559c:	 20 50 43 00 50 4c 41 59          PC.PLAY
+ 20855a4:	 49 4e 47 00 42 55 46 46         ING.BUFF
+ 20855ac:	 45 52 49 4e 47 00 52 45         ERING.RE
+ 20855b4:	 41 44 59 3a 20 50 4c 41         ADY: PLA
+ 20855bc:	 59 20 41 55 44 49 4f 00         Y AUDIO.
+ 20855c4:	 46 4d 2d 31 20 61 75 64         FM-1 aud
+ 20855cc:	 69 6f 20 6f 75 74 70 75         io outpu
+ 20855d4:	 74 00 57 41 49 54 49 4e         t.WAITIN
+ 20855dc:	 47 00 42 55 53 20 52 45         G.BUS RE
+ 20855e4:	 53 45 54 00 44 45 56 49         SET.DEVI
+ 20855ec:	 43 45 20 44 45 53 43 00         CE DESC.
+ 20855f4:	 53 45 54 20 41 44 44 52         SET ADDR
+ 20855fc:	 45 53 53 00 43 4f 4e 46         ESS.CONF
+ 2085604:	 49 47 20 44 45 53 43 00         IG DESC.
+ 208560c:	 53 45 4c 45 43 54 20 50         SELECT P
+ 2085614:	 43 4d 00 53 45 54 20 43         CM.SET C
+ 208561c:	 4f 4e 46 49 47 00 53 45         ONFIG.SE
+ 2085624:	 54 20 41 4c 54 00 53 45         T ALT.SE
+ 208562c:	 54 20 52 41 54 45 00 57         T RATE.W
+ 2085634:	 41 49 54 20 41 55 44 49         AIT AUDI
+ 208563c:	 4f 00 53 54 52 45 41 4d         O.STREAM
+ 2085644:	 49 4e 47 00 55 4e 50 4c         ING.UNPL
+ 208564c:	 55 47 47 45 44 00 4e 4f         UGGED.NO
+ 2085654:	 20 41 55 44 49 4f 20 44          AUDIO D
+ 208565c:	 41 54 41 00 4c 4f 57 20         ATA.LOW 
+ 2085664:	 53 50 45 45 44 00 42 41         SPEED.BA
+ 208566c:	 44 20 44 45 53 43 52 49         D DESCRI
+ 2085674:	 50 54 4f 52 00 43 4f 4e         PTOR.CON
+ 208567c:	 46 49 47 20 54 4f 4f 20         FIG TOO 
+ 2085684:	 4c 4f 4e 47 00 4e 4f 20         LONG.NO 
+ 208568c:	 41 55 44 49 4f 20 49 4e         AUDIO IN
+ 2085694:	 50 55 54 00 55 41 43 32         PUT.UAC2
+ 208569c:	 20 4f 4e 4c 59 00 4e 4f          ONLY.NO
+ 20856a4:	 20 50 43 4d 20 46 4f 52          PCM FOR
+ 20856ac:	 4d 41 54 00 55 53 42 20         MAT.USB 
+ 20856b4:	 45 52 52 4f 52 00 43 4c         ERROR.CL
+ 20856bc:	 4f 43 4b 20 45 52 52 4f         OCK ERRO
+ 20856c4:	 52 00 52 58 20 45 52 52         R.RX ERR
+ 20856cc:	 4f 52 00 48 55 42 3a 20         OR.HUB: 
+ 20856d4:	 50 4c 55 47 20 4d 49 43         PLUG MIC
+ 20856dc:	 00 48 55 42 20 44 45 53         .HUB DES
+ 20856e4:	 43 52 49 50 54 4f 52 00         CRIPTOR.
+ 20856ec:	 48 55 42 20 50 4f 52 54         HUB PORT
+ 20856f4:	 20 50 4f 57 45 52 00 48          POWER.H
+ 20856fc:	 55 42 20 50 4f 52 54 20         UB PORT 
+ 2085704:	 53 54 41 54 55 53 00 48         STATUS.H
+ 208570c:	 55 42 20 50 4f 52 54 20         UB PORT 
+ 2085714:	 52 45 53 45 54 00 48 55         RESET.HU
+ 208571c:	 42 20 44 49 53 41 42 4c         B DISABL
+ 2085724:	 45 00 50 4f 52 54 20 52         E.PORT R
+ 208572c:	 45 53 45 54 20 46 41 49         ESET FAI
+ 2085734:	 4c 00 50 4f 52 54 20 53         L.PORT S
+ 208573c:	 50 45 45 44 00 48 55 42         PEED.HUB
+ 2085744:	 20 49 4e 20 48 55 42 00          IN HUB.
+ 208574c:	 4f 56 45 52 43 55 52 52         OVERCURR
+ 2085754:	 45 4e 54 00 54 4f 55 43         ENT.TOUC
+ 208575c:	 48 20 20 2f 20 20 45 56         H  /  EV
+ 2085764:	 45 52 59 20 45 4e 47 49         ERY ENGI
+ 208576c:	 4e 45 00 56 45 4c 4f 43         NE.VELOC
+ 2085774:	 49 54 59 00 54 52 45 4d         ITY.TREM
+ 208577c:	 4f 4c 4f 00 54 52 45 4d         OLO.TREM
+ 2085784:	 4f 4c 4f 20 4f 46 46 00         OLO OFF.
+ 208578c:	 47 55 49 54 41 52 20 20         GUITAR  
+ 2085794:	 2f 20 20 46 52 49 50 50         /  FRIPP
+ 208579c:	 00 45 56 45 52 59 20 4e         .EVERY N
+ 20857a4:	 4f 54 45 20 41 20 4c 49         OTE A LI
+ 20857ac:	 54 54 4c 45 20 4f 46 46         TTLE OFF
+ 20857b4:	 00 49 4e 20 54 55 4e 45         .IN TUNE
+ 20857bc:	 00 53 45 54 54 4c 45 53         .SETTLES
+ 20857c4:	 20 41 46 54 45 52 20 54          AFTER T
+ 20857cc:	 48 45 20 50 49 43 4b 00         HE PICK.
+ 20857d4:	 4e 4f 20 53 45 54 54 4c         NO SETTL
+ 20857dc:	 45 00 54 41 50 45 20 43         E.TAPE C
+ 20857e4:	 48 41 52 41 43 54 45 52         HARACTER
+ 20857ec:	 20 32 00 4c 4f 57 20 45          2.LOW E
+ 20857f4:	 4e 44 00 48 49 53 53 20         ND.HISS 
+ 20857fc:	 20 44 52 4f 50 4f 55 54          DROPOUT
+ 2085804:	 00 41 52 50 20 46 45 45         .ARP FEE
+ 208580c:	 4c 00 53 57 55 4e 47 20         L.SWUNG 
+ 2085814:	 50 41 49 52 53 00 53 54         PAIRS.ST
+ 208581c:	 52 41 49 47 48 54 00 4c         RAIGHT.L
+ 2085824:	 46 4f 20 32 00 43 6f 6c         FO 2.Col
+ 208582c:	 6f 72 00 4c 65 76 65 6c         or.Level
+ 2085834:	 00 50 6c 61 74 65 00 41         .Plate.A
+ 208583c:	 72 70 20 52 61 74 65 00         rp Rate.
+ 2085844:	 44 65 6e 73 69 74 79 00         Density.
+ 208584c:	 46 58 20 52 61 74 65 00         FX Rate.
+ 2085854:	 46 58 20 44 65 70 74 68         FX Depth
+ 208585c:	 00 47 61 74 65 00 53 63         .Gate.Sc
+ 2085864:	 61 6c 65 20 4e 6f 74 65         ale Note
+ 208586c:	 00 4d 61 74 65 72 69 61         .Materia
+ 2085874:	 6c 00 50 69 63 6b 00 54         l.Pick.T
+ 208587c:	 6f 75 63 68 00 45 4e 53         ouch.ENS
+ 2085884:	 45 4d 42 4c 45 20 4f 46         EMBLE OF
+ 208588c:	 46 00 53 54 52 49 4e 47         F.STRING
+ 2085894:	 20 45 4e 53 45 4d 42 4c          ENSEMBL
+ 208589c:	 45 00 43 48 4f 52 55 53         E.CHORUS
+ 20858a4:	 00 50 48 41 53 45 52 00         .PHASER.
+ 20858ac:	 46 4c 41 4e 47 45 52 00         FLANGER.
+ 20858b4:	 54 55 52 4e 20 4b 31 20         TURN K1 
+ 20858bc:	 54 4f 20 43 48 4f 4f 53         TO CHOOS
+ 20858c4:	 45 00 50 4f 53 54 20 20         E.POST  
+ 20858cc:	 2f 20 20 41 46 54 45 52         /  AFTER
+ 20858d4:	 20 54 48 45 20 54 41 50          THE TAP
+ 20858dc:	 45 00 50 52 45 20 20 2f         E.PRE  /
+ 20858e4:	 20 20 42 45 46 4f 52 45           BEFORE
+ 20858ec:	 20 54 48 45 20 54 41 50          THE TAP
+ 20858f4:	 45 00 53 54 52 49 4b 45         E.STRIKE
+ 20858fc:	 00 42 4f 57 00 53 43 52         .BOW.SCR
+ 2085904:	 41 50 45 00 52 49 4e 47         APE.RING
+ 208590c:	 20 4d 4f 44 55 4c 41 54          MODULAT
+ 2085914:	 4f 52 00 4d 4f 44 55 4c         OR.MODUL
+ 208591c:	 41 54 49 4f 4e 20 4d 41         ATION MA
+ 2085924:	 54 52 49 58 00 2d 00 4c         TRIX.-.L
+ 208592c:	 46 4f 20 41 00 4c 46 4f         FO A.LFO
+ 2085934:	 20 42 00 57 49 2d 46 49          B.WI-FI
+ 208593c:	 00 42 45 41 54 00 43 4f         .BEAT.CO
+ 2085944:	 4c 4f 52 00 53 55 42 00         LOR.SUB.
+ 208594c:	 44 52 49 46 54 00 50 49         DRIFT.PI
+ 2085954:	 54 43 48 00 4c 45 56 45         TCH.LEVE
+ 208595c:	 4c 00 46 49 4c 54 45 52         L.FILTER
+ 2085964:	 00 50 4c 41 54 45 00 54         .PLATE.T
+ 208596c:	 49 4d 42 52 45 00 46 58         IMBRE.FX
+ 2085974:	 20 44 50 54 48 00 46 58          DPTH.FX
+ 208597c:	 20 52 41 54 45 00 4f 46          RATE.OF
+ 2085984:	 46 54 41 50 45 00 41 52         FTAPE.AR
+ 208598c:	 50 00 42 45 4e 44 00 44         P.BEND.D
+ 2085994:	 45 4e 53 49 54 59 00 47         ENSITY.G
+ 208599c:	 41 54 45 00 53 43 41 4c         ATE.SCAL
+ 20859a4:	 45 00 4d 41 54 52 49 58         E.MATRIX
+ 20859ac:	 20 4c 46 4f 00 41 20 20          LFO.A  
+ 20859b4:	 53 49 4e 45 20 2f 20 54         SINE / T
+ 20859bc:	 52 49 20 20 20 20 20 20         RI      
+ 20859c4:	 42 20 20 52 41 4e 44 4f         B  RANDO
+ 20859cc:	 4d 00 53 4f 55 52 43 45         M.SOURCE
+ 20859d4:	 20 4f 46 46 00 54 57 4f          OFF.TWO
+ 20859dc:	 20 52 4f 55 54 45 53 00          ROUTES.
+ 20859e4:	 47 41 54 45 20 4f 46 46         GATE OFF
+ 20859ec:	 00 57 41 49 54 49 4e 47         .WAITING
+ 20859f4:	 20 46 4f 52 20 52 46 00          FOR RF.
+ 20859fc:	 43 23 00 45 62 00 46 23         C#.Eb.F#
+ 2085a04:	 00 41 62 00 42 62 00 46         .Ab.Bb.F
+ 2085a0c:	 49 45 4c 44 20 52 45 43         IELD REC
+ 2085a14:	 45 49 56 45 52 00 48 49         EIVER.HI
+ 2085a1c:	 44 44 45 4e 00 4c 4f 53         DDEN.LOS
+ 2085a24:	 54 00 46 52 4f 5a 45 4e         T.FROZEN
+ 2085a2c:	 00 52 4f 4f 54 00 43 48         .ROOT.CH
+ 2085a34:	 52 4f 4d 00 44 4f 52 49         ROM.DORI
+ 2085a3c:	 41 4e 00 4d 41 4a 4f 52         AN.MAJOR
+ 2085a44:	 00 42 4f 44 59 20 52 45         .BODY RE
+ 2085a4c:	 53 50 4f 4e 53 45 00 53         SPONSE.S
+ 2085a54:	 4f 55 4e 44 42 4f 41 52         OUNDBOAR
+ 2085a5c:	 44 00 53 48 49 4d 4d 45         D.SHIMME
+ 2085a64:	 52 00 52 4f 54 41 52 59         R.ROTARY
+ 2085a6c:	 00 41 49 52 20 50 55 4c         .AIR PUL
+ 2085a74:	 53 45 00 42 45 4c 4c 4f         SE.BELLO
+ 2085a7c:	 57 53 00 53 4c 4f 57 20         WS.SLOW 
+ 2085a84:	 46 41 44 45 00 41 49 52         FADE.AIR
+ 2085a8c:	 20 46 4c 4f 57 00 53 45          FLOW.SE
+ 2085a94:	 43 4f 4e 44 20 50 4c 41         COND PLA
+ 2085a9c:	 59 42 41 43 4b 20 48 45         YBACK HE
+ 2085aa4:	 41 44 00 52 45 56 45 52         AD.REVER
+ 2085aac:	 53 45 20 4e 4f 54 45 00         SE NOTE.
+ 2085ab4:	 46 4f 52 57 41 52 44 20         FORWARD 
+ 2085abc:	 4e 4f 54 45 00 41 42 59         NOTE.ABY
+ 2085ac4:	 53 53 00 4e 4f 43 54 55         SS.NOCTU
+ 2085acc:	 52 4e 45 00 55 4d 42 52         RNE.UMBR
+ 2085ad4:	 41 00 41 43 4f 55 53 54         A.ACOUST
+ 2085adc:	 49 43 20 50 49 41 4e 4f         IC PIANO
+ 2085ae4:	 00 45 56 45 4e 49 4e 47         .EVENING
+ 2085aec:	 20 47 4c 41 53 53 00 44          GLASS.D
+ 2085af4:	 55 53 4b 20 43 48 4f 49         USK CHOI
+ 2085afc:	 52 00 54 49 44 41 4c 20         R.TIDAL 
+ 2085b04:	 48 41 5a 45 00 42 52 49         HAZE.BRI
+ 2085b0c:	 47 48 54 20 50 49 41 4e         GHT PIAN
+ 2085b14:	 4f 00 42 45 41 54 49 4e         O.BEATIN
+ 2085b1c:	 47 00 56 45 49 4c 00 46         G.VEIL.F
+ 2085b24:	 49 46 54 48 00 4f 52 47         IFTH.ORG
+ 2085b2c:	 41 4e 00 52 45 45 44 00         AN.REED.
+ 2085b34:	 52 45 45 44 20 4f 52 47         REED ORG
+ 2085b3c:	 00 48 41 52 4d 4f 4e 2e         .HARMON.
+ 2085b44:	 00 53 41 4d 50 4c 45 44         .SAMPLED
+ 2085b4c:	 00 42 4f 57 20 47 4c 2e         .BOW GL.
+ 2085b54:	 00 45 2e 47 4c 41 53 53         .E.GLASS
+ 2085b5c:	 00 44 2e 43 48 4f 49 52         .D.CHOIR
+ 2085b64:	 00 54 2e 48 41 5a 45 00         .T.HAZE.
+ 2085b6c:	 43 4c 49 4d 42 00 46 4f         CLIMB.FO
+ 2085b74:	 4c 44 00 50 48 41 53 45         LD.PHASE
+ 2085b7c:	 00 4f 52 42 49 54 00 34         .ORBIT.4
+ 2085b84:	 2e 37 35 00 39 2e 35 00         .75.9.5.
+ 2085b8c:	 31 39 00 33 38 00 54 41         19.38.TA
+ 2085b94:	 50 45 20 53 50 45 45 44         PE SPEED
+ 2085b9c:	 00 56 4f 49 43 45 20 2f         .VOICE /
+ 2085ba4:	 20 53 43 4f 50 45 00 50          SCOPE.P
+ 2085bac:	 31 00 6d 32 00 4d 32 00         1.m2.M2.
+ 2085bb4:	 6d 33 00 4d 33 00 50 34         m3.M3.P4
+ 2085bbc:	 00 54 54 00 50 35 00 6d         .TT.P5.m
+ 2085bc4:	 36 00 4d 36 00 6d 37 00         6.M6.m7.
+ 2085bcc:	 4d 37 00 50 38 00 49 4e         M7.P8.IN
+ 2085bd4:	 54 45 52 56 41 4c 00 57         TERVAL.W
+ 2085bdc:	 41 49 54 00 50 49 43 4b         AIT.PICK
+ 2085be4:	 20 2b 20 4c 45 47 41 54          + LEGAT
+ 2085bec:	 4f 00 45 4e 56 45 4c 4f         O.ENVELO
+ 2085bf4:	 50 45 00 53 54 45 52 45         PE.STERE
+ 2085bfc:	 4f 20 20 2f 20 20 50 4f         O  /  PO
+ 2085c04:	 53 54 20 54 41 50 45 00         ST TAPE.
+ 2085c0c:	 49 4e 53 54 52 55 4d 45         INSTRUME
+ 2085c14:	 4e 54 20 20 2f 20 20 50         NT  /  P
+ 2085c1c:	 52 45 20 54 41 50 45 00         RE TAPE.
+ 2085c24:	 41 4d 50 20 2f 20 43 41         AMP / CA
+ 2085c2c:	 42 00 57 41 48 00 41 20         B.WAH.A 
+ 2085c34:	 20 20 20 44 20 20 20 20            D    
+ 2085c3c:	 53 20 20 20 20 52 00 43         S    R.C
+ 2085c44:	 4f 4d 50 52 45 53 53 4f         OMPRESSO
+ 2085c4c:	 52 00 46 55 5a 5a 00 53         R.FUZZ.S
+ 2085c54:	 63 61 6e 20 66 6f 72 20         can for 
+ 2085c5c:	 64 65 76 69 63 65 73 00         devices.
+ 2085c64:	 45 6d 70 74 79 00 55 6e         Empty.Un
+ 2085c6c:	 6e 61 6d 65 64 20 64 65         named de
+ 2085c74:	 76 69 63 65 00 52 61 64         vice.Rad
+ 2085c7c:	 69 6f 20 6f 66 66 00 41         io off.A
+ 2085c84:	 52 50 20 32 35 30 30 00         RP 2500.
+ 2085c8c:	 53 69 6e 67 69 6e 67 00         Singing.
+ 2085c94:	 48 6f 6c 6c 6f 77 00 56         Hollow.V
+ 2085c9c:	 65 6c 76 65 74 00 46 75         elvet.Fu
+ 2085ca4:	 7a 7a 00 43 6f 70 70 65         zz.Coppe
+ 2085cac:	 72 00 57 69 72 65 00 53         r.Wire.S
+ 2085cb4:	 77 65 6c 6c 00 44 75 73         well.Dus
+ 2085cbc:	 6b 00 45 63 68 6f 00 42         k.Echo.B
+ 2085cc4:	 6c 6f 6f 6d 00 50 75 6c         loom.Pul
+ 2085ccc:	 73 65 00 4d 69 73 74 00         se.Mist.
+ 2085cd4:	 49 4e 53 54 52 55 4d 45         INSTRUME
+ 2085cdc:	 4e 54 00 50 48 52 41 53         NT.PHRAS
+ 2085ce4:	 49 4e 47 00 53 43 41 4c         ING.SCAL
+ 2085cec:	 45 53 00 41 4d 50 00 45         ES.AMP.E
+ 2085cf4:	 4e 56 00 43 4f 4d 50 00         NV.COMP.
+ 2085cfc:	 42 4c 45 20 4d 49 44 49         BLE MIDI
+ 2085d04:	 00 4f 46 46 2d 54 41 50         .OFF-TAP
+ 2085d0c:	 45 00 4b 45 59 53 00 54         E.KEYS.T
+ 2085d14:	 41 50 45 20 43 48 41 52         APE CHAR
+ 2085d1c:	 00 45 51 00 48 45 41 44         .EQ.HEAD
+ 2085d24:	 20 32 00 41 52 50 20 50          2.ARP P
+ 2085d2c:	 49 43 4b 00 4e 4f 54 45         ICK.NOTE
+ 2085d34:	 20 46 58 00 4d 4f 54 49          FX.MOTI
+ 2085d3c:	 4f 4e 00 53 4f 55 52 43         ON.SOURC
+ 2085d44:	 45 00 52 4f 55 54 49 4e         E.ROUTIN
+ 2085d4c:	 47 00 52 49 4e 47 20 4d         G.RING M
+ 2085d54:	 4f 44 00 47 55 49 54 41         OD.GUITA
+ 2085d5c:	 52 00 54 41 50 45 20 43         R.TAPE C
+ 2085d64:	 48 41 52 20 32 00 45 4e         HAR 2.EN
+ 2085d6c:	 4f 00 52 49 4c 45 59 00         O.RILEY.
+ 2085d74:	 52 41 44 49 47 55 45 00         RADIGUE.
+ 2085d7c:	 53 54 4f 43 4b 48 41 55         STOCKHAU
+ 2085d84:	 53 45 4e 00 50 48 4f 4e         SEN.PHON
+ 2085d8c:	 45 00 55 53 42 20 4d 49         E.USB MI
+ 2085d94:	 43 00 44 49 52 45 43 54         C.DIRECT
+ 2085d9c:	 00 46 58 20 4f 4e 4c 59         .FX ONLY
+ 2085da4:	 00 54 48 52 55 00 31 20         .THRU.1 
+ 2085dac:	 48 5a 00 32 20 48 5a 00         HZ.2 HZ.
+ 2085db4:	 33 20 48 5a 00 34 20 48         3 HZ.4 H
+ 2085dbc:	 5a 00 35 20 48 5a 00 36         Z.5 HZ.6
+ 2085dc4:	 20 48 5a 00 37 20 48 5a          HZ.7 HZ
+ 2085dcc:	 00 38 20 48 5a 00 31 30         .8 HZ.10
+ 2085dd4:	 20 48 5a 00 52 45 4c 45          HZ.RELE
+ 2085ddc:	 41 53 45 00 46 57 44 00         ASE.FWD.
+ 2085de4:	 53 69 6e 65 00 54 72 69         Sine.Tri
+ 2085dec:	 00 53 71 75 61 72 65 00         .Square.
+ 2085df4:	 52 61 6e 64 6f 6d 00 53         Random.S
+ 2085dfc:	 61 77 20 55 70 00 53 61         aw Up.Sa
+ 2085e04:	 77 20 44 6e 00 53 26 48         w Dn.S&H
+ 2085e0c:	 00 53 6d 6f 6f 74 68 00         .Smooth.
+ 2085e14:	 45 4e 53 20 50 52 45 00         ENS PRE.
+ 2085e1c:	 43 48 4f 20 50 52 45 00         CHO PRE.
+ 2085e24:	 50 48 41 20 50 52 45 00         PHA PRE.
+ 2085e2c:	 46 4c 41 20 50 52 45 00         FLA PRE.
+ 2085e34:	 45 4e 53 20 50 4f 53 54         ENS POST
+ 2085e3c:	 00 43 48 4f 20 50 4f 53         .CHO POS
+ 2085e44:	 54 00 50 48 41 20 50 4f         T.PHA PO
+ 2085e4c:	 53 54 00 46 4c 41 20 50         ST.FLA P
+ 2085e54:	 4f 53 54 00 31 3a 32 00         OST.1:2.
+ 2085e5c:	 33 3a 34 00 31 3a 31 00         3:4.1:1.
+ 2085e64:	 35 3a 34 00 33 3a 32 00         5:4.3:2.
+ 2085e6c:	 32 3a 31 00 35 3a 32 00         2:1.5:2.
+ 2085e74:	 33 3a 31 00 33 2e 37 31         3:1.3.71
+ 2085e7c:	 00 54 52 49 00 53 49 4e         .TRI.SIN
+ 2085e84:	 45 00 53 74 65 70 73 00         E.Steps.
+ 2085e8c:	 41 75 74 6f 00 53 74 72         Auto.Str
+ 2085e94:	 61 69 67 68 74 00 33 2b         aight.3+
+ 2085e9c:	 33 2b 32 00 32 2e 35 00         3+2.2.5.
+ 2085ea4:	 31 2e 35 00 31 2e 32 35         1.5.1.25
+ 2085eac:	 00 2e 33 33 00 2e 32 00         ..33..2.
+ 2085eb4:	 48 41 4c 46 00 46 55 4c         HALF.FUL
+ 2085ebc:	 4c 00 4c 50 00 48 50 00         L.LP.HP.
+ 2085ec4:	 42 50 00 4f 46 46 20 50         BP.OFF P
+ 2085ecc:	 4f 53 54 00 4c 50 20 50         OST.LP P
+ 2085ed4:	 4f 53 54 00 48 50 20 50         OST.HP P
+ 2085edc:	 4f 53 54 00 42 50 20 50         OST.BP P
+ 2085ee4:	 4f 53 54 00 56 41 52 00         OST.VAR.
+ 2085eec:	 53 54 45 50 00 41 4c 57         STEP.ALW
+ 2085ef4:	 41 59 53 00 41 52 4d 45         AYS.ARME
+ 2085efc:	 44 00 52 41 4e 47 45 00         D.RANGE.
+ 2085f04:	 41 4c 4c 00 31 30 30 30         ALL.1000
+ 2085f0c:	 00 4f 4d 4e 49 00 4c 4f         .OMNI.LO
+ 2085f14:	 4f 50 00 30 2e 30 30 35         OP.0.005
+ 2085f1c:	 00 30 2e 30 31 00 30 2e         .0.01.0.
+ 2085f24:	 30 32 00 30 2e 30 35 00         02.0.05.
+ 2085f2c:	 30 2e 31 00 30 2e 32 35         0.1.0.25
+ 2085f34:	 00 30 2e 35 00 32 20 48         .0.5.2 H
+ 2085f3c:	 7a 00 33 20 48 7a 00 35         z.3 Hz.5
+ 2085f44:	 20 48 7a 00 36 20 48 7a          Hz.6 Hz
+ 2085f4c:	 00 38 20 48 7a 00 31 30         .8 Hz.10
+ 2085f54:	 20 48 7a 00 31 34 20 48          Hz.14 H
+ 2085f5c:	 7a 00 32 30 20 48 7a 00         z.20 Hz.
+ 2085f64:	 46 49 45 4c 44 00 54 41         FIELD.TA
+ 2085f6c:	 4d 2d 54 41 4d 00 42 45         M-TAM.BE
+ 2085f74:	 4c 4c 53 00 53 54 55 44         LLS.STUD
+ 2085f7c:	 49 45 20 49 49 00 57 4f         IE II.WO
+ 2085f84:	 4f 44 00 48 4f 4c 4c 4f         OD.HOLLO
+ 2085f8c:	 57 00 48 61 6d 6d 65 72         W.Hammer
+ 2085f94:	 00 42 6f 64 79 00 44 61         .Body.Da
+ 2085f9c:	 6d 70 65 72 00 52 65 73         mper.Res
+ 2085fa4:	 6f 6e 2e 00 53 74 72 69         on..Stri
+ 2085fac:	 6b 65 00 41 6c 6c 6f 79         ke.Alloy
+ 2085fb4:	 00 4f 63 74 61 76 65 00         .Octave.
+ 2085fbc:	 53 79 6d 70 61 74 68 2e         Sympath.
+ 2085fc4:	 00 57 61 76 65 00 41 69         .Wave.Ai
+ 2085fcc:	 72 00 42 6f 77 00 34 20         r.Bow.4 
+ 2085fd4:	 46 54 00 32 20 32 2f 33         FT.2 2/3
+ 2085fdc:	 20 46 54 00 50 65 72 63          FT.Perc
+ 2085fe4:	 00 45 64 67 65 00 4d 69         .Edge.Mi
+ 2085fec:	 78 74 75 72 65 00 42 65         xture.Be
+ 2085ff4:	 6c 6c 6f 77 73 00 53 68         llows.Sh
+ 2085ffc:	 61 70 65 00 56 6f 77 65         ape.Vowe
+ 2086004:	 6c 00 42 6c 65 6e 64 00         l.Blend.
+ 208600c:	 4e 6f 69 73 65 00 44 61         Noise.Da
+ 2086014:	 72 6b 00 53 70 72 65 61         rk.Sprea
+ 208601c:	 64 00 4d 6f 74 69 6f 6e         d.Motion
+ 2086024:	 00 52 75 6d 62 6c 65 00         .Rumble.
+ 208602c:	 54 75 6e 65 00 49 6e 65         Tune.Ine
+ 2086034:	 72 74 69 61 00 52 69 6e         rtia.Rin
+ 208603c:	 67 00 44 65 6c 61 79 00         g.Delay.
+ 2086044:	 46 44 42 4b 00 53 65 6e         FDBK.Sen
+ 208604c:	 64 00 52 65 74 75 72 6e         d.Return
+ 2086054:	 00 56 6f 69 63 65 00 44         .Voice.D
+ 208605c:	 72 69 76 65 00 45 6e 67         rive.Eng
+ 2086064:	 69 6e 65 00 4d 6f 64 65         ine.Mode
+ 208606c:	 00 42 65 6e 64 00 47 6c         .Bend.Gl
+ 2086074:	 69 64 65 00 42 69 61 73         ide.Bias
+ 208607c:	 00 4d 69 78 00 52 6f 6f         .Mix.Roo
+ 2086084:	 74 00 54 72 61 6e 73 70         t.Transp
+ 208608c:	 2e 00 53 77 65 65 70 00         ..Sweep.
+ 2086094:	 52 65 73 00 47 61 69 6e         Res.Gain
+ 208609c:	 00 42 61 73 73 00 54 72         .Bass.Tr
+ 20860a4:	 65 62 6c 65 00 56 6f 6c         eble.Vol
+ 20860ac:	 00 44 65 63 61 79 00 50         .Decay.P
+ 20860b4:	 72 65 20 6d 73 00 41 20         re ms.A 
+ 20860bc:	 6d 73 00 44 20 6d 73 00         ms.D ms.
+ 20860c4:	 53 20 25 00 52 20 6d 73         S %.R ms
+ 20860cc:	 00 54 68 72 65 73 68 00         .Thresh.
+ 20860d4:	 52 61 74 69 6f 00 52 65         Ratio.Re
+ 20860dc:	 6c 20 6d 73 00 43 65 6e         l ms.Cen
+ 20860e4:	 74 00 57 61 69 74 20 6d         t.Wait m
+ 20860ec:	 73 00 52 69 73 65 20 6d         s.Rise m
+ 20860f4:	 73 00 52 58 20 43 48 00         s.RX CH.
+ 20860fc:	 43 43 20 49 4e 00 53 79         CC IN.Sy
+ 2086104:	 6e 63 00 42 65 61 74 73         nc.Beats
+ 208610c:	 00 52 61 64 69 6f 00 44         .Radio.D
+ 2086114:	 65 76 69 63 65 00 4b 65         evice.Ke
+ 208611c:	 79 73 20 4f 75 74 00 54         ys Out.T
+ 2086124:	 68 72 75 00 50 6c 61 79         hru.Play
+ 208612c:	 00 47 61 74 65 20 25 00         .Gate %.
+ 2086134:	 41 63 63 65 6e 74 00 4c         Accent.L
+ 208613c:	 65 76 65 6c 20 25 00 50         evel %.P
+ 2086144:	 61 6e 00 54 69 6d 65 20         an.Time 
+ 208614c:	 6d 73 00 4c 69 67 68 74         ms.Light
+ 2086154:	 00 48 6f 6c 64 20 4b 65         .Hold Ke
+ 208615c:	 79 00 56 65 6c 6f 63 69         y.Veloci
+ 2086164:	 74 79 00 48 6f 6c 64 20         ty.Hold 
+ 208616c:	 73 00 48 46 20 4c 6f 73         s.HF Los
+ 2086174:	 73 00 53 61 74 00 57 6f         s.Sat.Wo
+ 208617c:	 77 00 46 6c 75 74 74 65         w.Flutte
+ 2086184:	 72 00 4c 6f 77 00 4d 69         r.Low.Mi
+ 208618c:	 64 00 4d 69 64 20 48 7a         d.Mid Hz
+ 2086194:	 00 48 69 67 68 00 54 79         .High.Ty
+ 208619c:	 70 65 00 43 75 74 20 48         pe.Cut H
+ 20861a4:	 7a 00 4d 69 78 20 25 00         z.Mix %.
+ 20861ac:	 48 65 61 64 20 32 00 4c         Head 2.L
+ 20861b4:	 65 6e 67 74 68 00 52 65         ength.Re
+ 20861bc:	 76 65 72 73 65 00 4c 65         verse.Le
+ 20861c4:	 67 61 74 6f 00 53 65 6d         gato.Sem
+ 20861cc:	 69 00 41 72 6d 00 44 65         i.Arm.De
+ 20861d4:	 70 74 68 20 25 00 53 6f         pth %.So
+ 20861dc:	 66 74 00 63 6d 2f 73 00         ft.cm/s.
+ 20861e4:	 46 69 6e 65 00 57 69 2d         Fine.Wi-
+ 20861ec:	 46 69 00 53 74 61 74 69         Fi.Stati
+ 20861f4:	 6f 6e 00 53 6c 65 77 00         on.Slew.
+ 20861fc:	 54 61 72 67 65 74 00 41         Target.A
+ 2086204:	 6d 6f 75 6e 74 00 54 61         mount.Ta
+ 208620c:	 72 67 65 74 20 32 00 41         rget 2.A
+ 2086214:	 6d 6f 75 6e 74 20 32 00         mount 2.
+ 208621c:	 53 77 69 6e 67 00 48 75         Swing.Hu
+ 2086224:	 6d 61 6e 00 52 65 70 65         man.Repe
+ 208622c:	 61 74 00 45 78 63 69 74         at.Excit
+ 2086234:	 65 00 53 6c 6f 74 00 53         e.Slot.S
+ 208623c:	 6f 75 72 63 65 00 50 61         ource.Pa
+ 2086244:	 74 68 00 56 65 6c 3e 54         th.Vel>T
+ 208624c:	 6f 6e 65 00 56 65 6c 3e         one.Vel>
+ 2086254:	 4c 76 6c 00 54 72 65 6d         Lvl.Trem
+ 208625c:	 6f 6c 6f 00 54 72 65 6d         olo.Trem
+ 2086264:	 20 48 7a 00 53 65 74 74          Hz.Sett
+ 208626c:	 6c 65 00 57 68 65 65 6c         le.Wheel
+ 2086274:	 00 4c 46 20 4c 6f 73 73         .LF Loss
+ 208627c:	 00 42 75 6d 70 00 48 69         .Bump.Hi
+ 2086284:	 73 73 00 44 72 6f 70 6f         ss.Dropo
+ 208628c:	 75 74 00 53 63 61 6e 6e         ut.Scann
+ 2086294:	 69 6e 67 00 43 6f 6e 6e         ing.Conn
+ 208629c:	 65 63 74 69 6e 67 00 55         ecting.U
+ 20862a4:	 6e 74 69 74 6c 65 64 00         ntitled.
+ 20862ac:	 53 41 56 45 20 46 41 49         SAVE FAI
+ 20862b4:	 4c 45 44 00 50 52 45 53         LED.PRES
+ 20862bc:	 45 54 20 44 45 4c 45 54         ET DELET
+ 20862c4:	 45 44 00 50 52 45 53 45         ED.PRESE
+ 20862cc:	 54 20 53 41 56 45 44 00         T SAVED.
+ 20862d4:	 4e 65 77 20 54 61 70 65         New Tape
+ 20862dc:	 00                              .
 
 
 alphabet:
- 20862e0:	 20 41 42 43 44 45 46 47          ABCDEFG
- 20862e8:	 48 49 4a 4b 4c 4d 4e 4f         HIJKLMNO
- 20862f0:	 50 51 52 53 54 55 56 57         PQRSTUVW
- 20862f8:	 58 59 5a 61 62 63 64 65         XYZabcde
- 2086300:	 66 67 68 69 6a 6b 6c 6d         fghijklm
- 2086308:	 6e 6f 70 71 72 73 74 75         nopqrstu
- 2086310:	 76 77 78 79 7a 30 31 32         vwxyz012
- 2086318:	 33 34 35 36 37 38 39 2d         3456789-
- 2086320:	 27 00 41 6d 62 65 72 00         '.Amber.
- 2086328:	 53 69 6c 76 65 72 00 44         Silver.D
- 2086330:	 69 73 74 61 6e 74 00 46         istant.F
- 2086338:	 61 64 65 64 00 4d 69 64         aded.Mid
- 2086340:	 6e 69 67 68 74 00 53 6c         night.Sl
- 2086348:	 6f 77 00 53 70 6f 6f 6c         ow.Spool
- 2086350:	 00 48 65 61 64 00 46 65         .Head.Fe
- 2086358:	 72 72 69 63 00 52 65 65         rric.Ree
- 2086360:	 6c 00 4e 6f 20 52 46 20         l.No RF 
- 2086368:	 63 61 6c 69 62 72 61 74         calibrat
- 2086370:	 69 6f 6e 00 52 61 64 69         ion.Radi
- 2086378:	 6f 20 6f 6e 00                  o on.
+ 20862dd:	 20 41 42 43 44 45 46 47          ABCDEFG
+ 20862e5:	 48 49 4a 4b 4c 4d 4e 4f         HIJKLMNO
+ 20862ed:	 50 51 52 53 54 55 56 57         PQRSTUVW
+ 20862f5:	 58 59 5a 61 62 63 64 65         XYZabcde
+ 20862fd:	 66 67 68 69 6a 6b 6c 6d         fghijklm
+ 2086305:	 6e 6f 70 71 72 73 74 75         nopqrstu
+ 208630d:	 76 77 78 79 7a 30 31 32         vwxyz012
+ 2086315:	 33 34 35 36 37 38 39 2d         3456789-
+ 208631d:	 27 00 41 6d 62 65 72 00         '.Amber.
+ 2086325:	 53 69 6c 76 65 72 00 44         Silver.D
+ 208632d:	 69 73 74 61 6e 74 00 46         istant.F
+ 2086335:	 61 64 65 64 00 4d 69 64         aded.Mid
+ 208633d:	 6e 69 67 68 74 00 53 6c         night.Sl
+ 2086345:	 6f 77 00 53 70 6f 6f 6c         ow.Spool
+ 208634d:	 00 48 65 61 64 00 46 65         .Head.Fe
+ 2086355:	 72 72 69 63 00 52 65 65         rric.Ree
+ 208635d:	 6c 00 4e 6f 20 52 46 20         l.No RF 
+ 2086365:	 63 61 6c 69 62 72 61 74         calibrat
+ 208636d:	 69 6f 6e 00 52 61 64 69         ion.Radi
+ 2086375:	 6f 20 6f 6e 00                  o on.
 
 
 gap_name.HEX:
- 208637d:	 30 31 32 33 34 35 36 37         01234567
- 2086385:	 38 39 41 42 43 44 45 46         89ABCDEF
- 208638d:	 00 53 63 61 6e 20 63 6f         .Scan co
- 2086395:	 6d 70 6c 65 74 65 00 4d         mplete.M
- 208639d:	 49 44 49 20 63 6f 6e 6e         IDI conn
- 20863a5:	 65 63 74 65 64 00 44 69         ected.Di
- 20863ad:	 73 63 6f 6e 6e 65 63 74         sconnect
- 20863b5:	 65 64 00 4f 70 74 69 6d         ed.Optim
- 20863bd:	 69 73 74 20 00 46 4d 2d         ist .FM-
- 20863c5:	 31 20 00                        1 .
+ 208637a:	 30 31 32 33 34 35 36 37         01234567
+ 2086382:	 38 39 41 42 43 44 45 46         89ABCDEF
+ 208638a:	 00 53 63 61 6e 20 63 6f         .Scan co
+ 2086392:	 6d 70 6c 65 74 65 00 4d         mplete.M
+ 208639a:	 49 44 49 20 63 6f 6e 6e         IDI conn
+ 20863a2:	 65 63 74 65 64 00 44 69         ected.Di
+ 20863aa:	 73 63 6f 6e 6e 65 63 74         sconnect
+ 20863b2:	 65 64 00 4f 70 74 69 6d         ed.Optim
+ 20863ba:	 69 73 74 20 00 46 4d 2d         ist .FM-
+ 20863c2:	 31 20 00 00                     1 ..
 
 
 fm1_input_init.LEDP:
- 20863c8:	 07 06 07 09 00 09 00 0a         ........
+ 20863c6:	 07 06 07 09 00 09 00 0a         ........
 
 
 tone_bits:
- 20863d0:	 05 05 04 05 02 07 07 07         ........
+ 20863ce:	 05 05 04 05 02 07 07 07         ........
 
 
 vm_ids:
- 20863d8:	 6a 00 6b 00 6c 00 bb 00         j.k.l...
+ 20863d6:	 6a 00 6b 00 6c 00 bb 00         j.k.l...
 
 
 apply_patch.defaults:
- 20863e0:	 0c 24 01 07                     .$..
+ 20863de:	 0c 24 01 07                     .$..
 
 
 vm_lens:
- 20863e4:	 02 07 14 44                     ...D
+ 20863e2:	 02 07 14 44 00 00               ...D..
 
 Disassembly of section .ram_text:
 fl_jedec_ram:

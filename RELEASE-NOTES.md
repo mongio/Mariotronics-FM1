@@ -1,21 +1,19 @@
 # Mariotronics release notes
 
-## 1.23 beta 2 (FM-1_891, local hardware test)
+## 1.23 (FM-1_892)
 
-* **STOCKHAUSEN has five voices** (INSTRUMENT K1): FIELD as before, TAM-TAM (dense inharmonic partials, very long, scraped; after Mikrophonie I), BELLS (hum, prime, minor third, fifth, nominal; after Kontakte), STUDIE II (pure tone mixtures in steps of the 25th root of 5, one clean onset) and WOOD (free-bar partials, short; after Zyklus). TIMBRE and RING MOD act on all of them; saved programs stay on FIELD.
-* **EDIT always starts on INSTRUMENT.** In STOCKHAUSEN: INSTRUMENT, TIMBRE, RING MOD; its INSTRUMENT page (Drive and loop Mode) is back in EDIT and SELECT.
-* **GUITAR** no longer stays on screen when leaving FRIPP.
+Two test builds (1.23 beta 1–2) lead to this release. FRIPP sounds as before unless you use its new GUITAR page or the modulation wheel.
 
-## 1.23 beta 1 (FM-1_890, local hardware test)
-
-* **TAPE CHARACTER 2** (GLO twice): LF Loss (each pass loses some bass), Head Bump (the playback head's low resonance, ~75 Hz), Hiss and Dropout. All at zero: the tape as before. Kept with the global settings.
-* **FRIPP GUITAR** (EDIT twice in FRIPP): Drift puts every note a little off pitch, a different amount each time (up to ±25 cents), so layered passes beat; Settle starts the note a little sharp and lets it settle; Bend (pitch bend range, FRIPP now follows pitch bend); Wheel (how much vibrato the modulation wheel adds). At zero FRIPP sounds exactly as before.
-* **Modulation wheel** adds vibrato in every engine, also with the vibrato off (it used to set the LFO depth, heard only with the vibrato on).
+* **STOCKHAUSEN has five voices** (INSTRUMENT K1): FIELD as before, TAM-TAM (dense inharmonic partials, very long, scraped; after Mikrophonie I), BELLS (after Kontakte), STUDIE II (pure tone mixtures in steps of the 25th root of 5, one clean onset) and WOOD (free-bar partials, short; after Zyklus). TIMBRE and RING MOD act on all of them; saved programs stay on FIELD. The Wi-Fi receiver keeps listening in STOCKHAUSEN: the traffic plays the voices.
+* **FRIPP GUITAR** (EDIT twice in FRIPP): Drift puts every note a little off pitch, a different amount each time (up to ±25 cents), so layered passes beat; Settle starts the note a little sharp and lets it settle; Bend sets the pitch bend range (FRIPP now follows pitch bend); Wheel sets how much vibrato the modulation wheel adds.
+* **Modulation wheel** adds vibrato in every engine, also with the vibrato off.
+* **TAPE CHARACTER 2** (GLO twice): LF Loss (each pass loses some bass), Head Bump (the playback head's low resonance), Hiss and Dropout. All at zero: the tape as before.
 * **ERASE HEAD:** in ALL, holding REC erases the tape and recording goes on, on the empty tape. In RANGE the arm stays on until K2 turns it off.
 * **FILTER:** Band-pass (BP and BP POST); Resonance narrows the band.
-* **Engine levels:** ENO, RILEY, RADIGUE and STOCKHAUSEN raised (+9.9, +5.9, +3.3, +12.5 dB) with a soft knee above -2.7 dBFS; the factory programs P17–P64 get their own volume (AMP K4) so that their peaks sit near FRIPP's. FRIPP unchanged.
-* **PLAY light:** dark while nothing is recorded on the tape.
-* **MATRIX fixes (1.22):** Timbre now acts on the piano voices at the strike, and Color on STOCKHAUSEN, as the Wi-Fi routes did before they moved into the matrix.
+* **Engine levels:** ENO, RILEY, RADIGUE and STOCKHAUSEN raised (+9.9, +5.9, +3.3, +12.5 dB) with a soft knee above -2.7 dBFS; the factory programs P17–P64 get their own volume so that their peaks sit near FRIPP's. Your own programs in those engines play louder.
+* **EDIT always starts on INSTRUMENT.** STOCKHAUSEN: INSTRUMENT, TIMBRE, RING MOD (its Drive and loop Mode are reachable again). GUITAR does not stay on screen when leaving FRIPP.
+* **PLAY light:** dark while nothing is recorded.
+* **Fixes to 1.22's matrix:** Timbre acts on the piano voices at the strike, and Color on STOCKHAUSEN, as the Wi-Fi routes did.
 
 ## 1.22 (FM-1_889)
 
