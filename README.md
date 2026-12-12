@@ -2,19 +2,21 @@
 
 Mariotronics turns the FM-1 into a playable guitar and tape-delay instrument inspired by Frippertronics. On power-up, the MTXT logo sits inside the left reel while a yellow cursor makes two passes around the feedback loop. The lowercase italic *mariotronics* title fades in beneath it. Two animated Revox A77s show the tape moving between the record and playback heads.
 
+**1.24.** Three more FRIPP voices (Reverse, Dry, Bite); SEQ opens the tape pages (hold it to reverse the tape); LEVELS on HOME (instrument, plate, USB input, off-tape echo); ERASE ALL on a stopped tape leaves it stopped and empty. FRIPP's Sing and Hollow are unchanged.
+
 **1.23.** Five STOCKHAUSEN voices (Field, Tam-tam, Bells, Studie II, Wood); a GUITAR page for FRIPP (drift, settle, pitch bend, modulation wheel); Tape Character 2 (bass loss, head bump, hiss, dropouts); a band-pass filter; balanced engine levels; ERASE ALL keeps recording. FRIPP is unchanged.
 
 **1.22.** SAMPLED, an ENO voice that plays your own samples (a Rhodes, for instance), with the sample bank saved and loaded from the editor; TOUCH (velocity to tone and level, tremolo) in every engine; a six-slot modulation matrix that takes in LFO 2 and the Wi-Fi routes; MIDI pitch bend; the sustain pedal on every ENO voice; a stronger phaser; lighter audio rendering; PLAY's green LED. FRIPP is unchanged. See the [release notes](RELEASE-NOTES.md).
 
 ## Try it
 
-[Download the standalone editor and emulator (ZIP)](https://raw.githubusercontent.com/mongio/Mariotronics-FM1/main/downloads/Mariotronics_FM1_1_23.zip). Extract the ZIP, open **Mariotronics_1_23.html** in desktop Chrome or Edge and click **POWER ON** in the display. The emulator works offline. Hold REC for 1.2 seconds to erase the tape and start recording again. Powering off clears the tape in RAM.
+[Download the standalone editor and emulator (ZIP)](https://raw.githubusercontent.com/mongio/Mariotronics-FM1/main/downloads/Mariotronics_FM1_1_24.zip). Extract the ZIP, open **Mariotronics_1_24.html** in desktop Chrome or Edge and click **POWER ON** in the display. The emulator works offline. Hold REC for 1.2 seconds to erase the tape (a moving tape keeps recording; a stopped one stays stopped). Powering off clears the tape in RAM.
 
 ## Install on FM-1
 
-Connect one powered FM-1 with a USB data cable. Open the downloaded editor, select **Install Mariotronics**, and grant MIDI SysEx access. Installation replaces the existing firmware. Back up your presets first with **Export preset bank**. Leave power and USB connected until the editor reports **FM-1_892**.
+Connect one powered FM-1 with a USB data cable. Open the downloaded editor, select **Install Mariotronics**, and grant MIDI SysEx access. Installation replaces the existing firmware. Back up your presets first with **Export preset bank**. Leave power and USB connected until the editor reports **FM-1_894**.
 
-[Download the firmware package](https://github.com/mongio/Mariotronics-FM1/raw/refs/heads/main/downloads/mariotronics-1.23.fwsc).
+[Download the firmware package](https://github.com/mongio/Mariotronics-FM1/raw/refs/heads/main/downloads/mariotronics-1.24.fwsc).
 
 ## Play
 
@@ -23,7 +25,8 @@ Connect one powered FM-1 with a USB data cable. Open the downloaded editor, sele
 - Hold **HOME** for one second for keyboard HOLD. On KEYS, Hold Key chooses RESTART or RELEASE for a held note pressed again.
 - **REC** records and overdubs. **SEQ** toggles reverse on a recorded loop. **REC** holds or resumes overdubbing on a recorded loop. HOME K1 sets Tape Delay. ALGORITHM selects FRIPP, ENO, RILEY, RADIGUE or STOCKHAUSEN. RILEY layers sustained Organ or Reed voices through the shared tape feedback loop and displays the vintage decks. ENO shows a moving signal diagram.
 - **FX** opens compression, fuzz, wah, amplifier, filter (low-, high- or band-pass), ENSEMBLE (ensemble, chorus, phaser, flanger) and stereo plate. Ensemble and filter can run before (PRE) or after (POST) the tape. The plate follows the tape return, so its tail stays out of the recording.
-- **GLO** opens Tape Character. Press again for Tape Character 2 (bass loss, head bump, hiss, dropouts), Tape Speed, Erase Head, Off-Tape monitor, EXT. SIGNAL (sound from USB), then MIDI (version and CPU load), BLE MIDI and Keys. **SELECT** walks every page in the order of the buttons. The editor includes the CC assignments and transport instructions.
+- **SEQ** opens the tape: Tape Speed, Tape Character, Tape Character 2 (bass loss, head bump, hiss, dropouts), Off-Tape monitor and Erase Head. Hold SEQ to reverse the tape.
+- **GLO** opens EXT. SIGNAL (sound from USB), then MIDI (version and CPU load), BLE MIDI and Keys. **HOME** twice opens LEVELS: instrument, plate, USB input and off-tape echo. **SELECT** walks every page in the order of the buttons. The editor includes the CC assignments and transport instructions.
 
 [Build instructions](MARIOTRONICS.md) · [License](LICENSE) · [Third-party credits](LICENSING.md)
 
@@ -46,6 +49,10 @@ EDIT shows a triggered pre-effects voice scope. TAPE CHARACTER shows output VU a
 In 1.5, EDIT adds Rhodes and Bowed Glass to ENO, and Reed Organ and Harmonium Drone to RILEY. ENO acoustic and bright pianos use two velocity layers rendered from coupled stiff strings and hammer contact. GLO has cream vintage meter faces. Moving HOME K1 during internal tape playback bends the return. From HOME turn SELECT left once to reach ERASE. K1 ALL keeps the 1.2-second whole-tape erase. For RANGE arm K2, then hold REC over the moving tape and release to disarm.
 
 **Tape Speed.** On the second GLOBAL page, K1 changes the transport speed. K2 selects STEP (4.75, 9.5, 19 and 38 cm/s) or VAR for fine adjustment. At 9.5 cm/s a loop recorded at 19 cm/s plays an octave lower and lasts twice as long. The live instrument keeps its tuning.
+
+## Version 1.24
+
+FRIPP gets Reverse, Dry and Bite; SEQ holds the tape pages (hold it to reverse); HOME twice opens LEVELS; ERASE ALL on a stopped tape leaves it stopped, with the PLAY light dark. Details in [RELEASE-NOTES.md](RELEASE-NOTES.md).
 
 ## Version 1.23
 

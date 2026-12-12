@@ -1,6 +1,8 @@
 # Mariotronics release notes
 
-## 1.24 beta 1 (FM-1_893, local hardware test)
+## 1.24 (FM-1_894)
+
+After the test build 1.24 beta 1. FRIPP's Sing and Hollow sound as before.
 
 * **FRIPP has five voices** (INSTRUMENT K1): SING and HOLLOW as before, REVERSE (grows from silence, no pick at the start, a short bright pick and a fast close at the end, like a reversed tape), DRY (the picked string, little drive, no singing sustain) and BITE (short, brighter, with grit). GUITAR acts on all of them.
 * **SEQ is the tape button:** a short press opens TAPE SPEED, then TAPE CHARACTER, TAPE CHARACTER 2, OFF-TAPE and ERASE HEAD (the pages that were on GLO); hold SEQ for half a second to reverse the tape. TAPE SPEED shows FWD or REV and the reminder. GLO keeps EXT. SIGNAL, MIDI, BLE MIDI and KEYS.
