@@ -8,7 +8,7 @@ async function boot(saved){
   w.init();let n=0;
   const tick=()=>{w.step(Math.floor(n*1000/44100));n+=256;return new Int32Array(w.memory.buffer,w.audio(),512);};
   const press=id=>{w.button(id,1);tick();w.button(id,0);tick();};
-  const go=(button,target)=>{for(let i=0;i<9 && w.page()!==target;i++)press(button);assert.equal(w.page(),target,'reach page '+target);};
+  const go=(button,target)=>{if(button===7&&[14,16,21,22,37].includes(target))button=11;   /* 1.24: the tape pages are on SEQ */for(let i=0;i<9 && w.page()!==target;i++)press(button);assert.equal(w.page(),target,'reach page '+target);};
   const save=()=>{w.button(9,1);tick();for(let i=0;i<180;i++)tick();w.button(9,0);tick();w.button(9,1);tick();w.button(9,0);tick();};
   const listen=(notes,blocks=300)=>{let h=0,diff=0;for(const x of notes)w.midi(144,x,100);
     for(let i=0;i<blocks;i++){const a=tick();for(let j=0;j<a.length;j+=2){h=Math.imul(h,31)+a[j]|0;h=Math.imul(h,31)+a[j+1]|0;diff+=Math.abs(a[j]-a[j+1]);}}

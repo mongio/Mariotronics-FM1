@@ -7,7 +7,7 @@ async function boot(saved){
   w.init();let ms=0;
   const tick=(n=1)=>{let h=0;while(n--){w.step(ms+=6);for(const x of new Int32Array(w.memory.buffer,w.audio(),512))h=Math.imul(h,31)+x|0;}return h;};
   const press=k=>{w.button(k,1);tick();w.button(k,0);tick();};
-  const go=(b,p)=>{for(let i=0;i<14&&w.page()!==p;i++)press(b);assert.equal(w.page(),p);};
+  const go=(b,p)=>{if(b===7&&[14,16,21,22,37].includes(p))b=11;   /* 1.24: the tape pages are on SEQ */for(let i=0;i<14&&w.page()!==p;i++)press(b);assert.equal(w.page(),p);};
   const select=i=>{w.midi(192,i,0);tick();};
   const save=()=>{w.button(9,1);tick();tick(170);w.button(9,0);tick();w.button(9,1);tick();w.button(9,0);tick();};
   return {w,store,tick,press,go,select,save};

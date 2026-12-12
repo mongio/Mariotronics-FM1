@@ -12,7 +12,7 @@ async function check() {
   const leds = new Uint8Array(w.memory.buffer,w.leds(),64);
   step();
   assert.equal(leds[8],3);
-  for (const [button,page] of [[4,8],[3,2],[5,10],[6,1],[2,9],[7,16],[7,37],[7,22],[7,21],[7,14],[7,34],[7,11],[7,12],[7,15]]) {
+  for (const [button,page] of [[4,8],[3,2],[5,10],[6,1],[2,9],[11,22],[11,16],[11,37],[11,14],[11,21],[7,34],[7,11],[7,12],[7,15]]) {
     press(button); assert.equal(w.page(),page); assert.equal(leds[button],3);
     assert.equal(leds[8],0);
   }
@@ -32,7 +32,9 @@ async function check() {
   press(13); step(); assert.equal(w.state()>>4&3,2);
   press(13); step(); assert.equal(leds[13],0); assert.equal(leds[63],3); assert.equal(leds[12],0);
   press(12); step(); assert.equal(leds[12],3); assert.equal(leds[63],3);   // stopped: green + red = yellow
-  w.button(13,1); for(let t=0;t<14;t++)step(100); w.button(13,0); step(); assert.equal(w.state()>>4&3,1);   // 1.23: ERASE ALL keeps recording
-  press(12); step(); press(12); step(); assert.equal(w.state()>>4&3,0); assert.equal(leds[63],3);   // a new loop: lit
+  w.button(13,1); for(let t=0;t<14;t++)step(100); w.button(13,0); step(); assert.equal(w.state()>>4&3,0);   // 1.24: stopped: erased and still stopped,
+  assert.equal(leds[63],0); assert.equal(leds[12],0);                                                         // PLAY dark: the looper is empty
+  press(13); for(let t=0;t<30;t++)step(); press(13); step(); assert.notEqual(w.state()>>4&3,0);   // a new loop, moving
+  w.button(13,1); for(let t=0;t<14;t++)step(100); w.button(13,0); step(); assert.equal(w.state()>>4&3,1);   // moving: erased, recording goes on
 }
 check().catch(e=>{console.error(e);process.exitCode=1});

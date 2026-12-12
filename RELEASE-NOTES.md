@@ -1,5 +1,12 @@
 # Mariotronics release notes
 
+## 1.24 beta 1 (FM-1_893, local hardware test)
+
+* **FRIPP has five voices** (INSTRUMENT K1): SING and HOLLOW as before, REVERSE (grows from silence, no pick at the start, a short bright pick and a fast close at the end, like a reversed tape), DRY (the picked string, little drive, no singing sustain) and BITE (short, brighter, with grit). GUITAR acts on all of them.
+* **SEQ is the tape button:** a short press opens TAPE SPEED, then TAPE CHARACTER, TAPE CHARACTER 2, OFF-TAPE and ERASE HEAD (the pages that were on GLO); hold SEQ for half a second to reverse the tape. TAPE SPEED shows FWD or REV and the reminder. GLO keeps EXT. SIGNAL, MIDI, BLE MIDI and KEYS.
+* **LEVELS** (HOME twice): the instrument (AMP Vol), the plate, EXT. SIGNAL's gain and the OFF-TAPE echo on one page.
+* **ERASE ALL:** with the tape stopped, holding REC erases it and the tape stays stopped (PLAY goes dark: the looper is empty). With the tape moving, recording goes on, on the empty tape.
+
 ## 1.23 (FM-1_892)
 
 Two test builds (1.23 beta 1–2) lead to this release. FRIPP sounds as before unless you use its new GUITAR page or the modulation wheel.

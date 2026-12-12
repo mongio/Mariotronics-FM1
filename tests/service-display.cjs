@@ -33,8 +33,8 @@ async function boot(saved){
   const e=await boot();e.press(6);
   const quiet=e.image();e.w.midi(144,60,110);e.tick(80);
   assert(!quiet.equals(e.image()),'EDIT follows the live oscillator');
-  e.press(7);e.tick(80);const loud=e.image();e.w.master(0);e.tick(140);
-  assert(!loud.equals(e.image()),'GLO follows master output level');
+  e.press(11);e.press(11);e.tick(80);const loud=e.image();e.w.master(0);e.tick(140);   // 1.24: TAPE CHARACTER is on SEQ
+  assert(!loud.equals(e.image()),'TAPE CHARACTER follows master output level');
   e.press(10);assert.equal(e.w.page(),13);e.press(10);assert.equal(e.w.page(),20);
   e.w.set_param(3,11);e.press(8);e.press(3);e.press(3);e.press(3);
   assert.equal(e.w.page(),2);assert.equal(e.w.param(3),9);e.w.set_param(3,3);e.press(10);e.press(10);assert.equal(e.w.param(3),11);

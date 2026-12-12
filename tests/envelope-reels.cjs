@@ -8,7 +8,8 @@ async function boot() {
  function press(id){w.button(id,1);tick();w.button(id,0);tick()}
  function page(p){for(let i=0;i<80&&w.page()!==p;i++){w.enc(0,1);w.step(ms)}tick()}  // turn without moving the clock
  function render(n){return Buffer.concat(Array.from({length:n},()=>Buffer.from(tick().buffer)))}
- return {w,tick,press,page,render}
+ function hold(id,t){w.button(id,1);w.step(ms);w.step(ms+=t);w.button(id,0);w.step(ms)}   // 1.24: long press without moving the tape
+ return {w,tick,press,page,render,hold}
 }
 function energy(buf) { let n=0;for(let i=0;i<buf.length;i+=2)n+=buf.readInt16LE(i)**2;return Math.sqrt(n/(buf.length/2)) }
 async function sound(engine,voice,adsr) {
@@ -22,15 +23,17 @@ async function sound(engine,voice,adsr) {
  assert(base[0]>a[0]*1.4);assert(d[1]>base[1]*1.15);assert(s[2]>base[2]*1.2);assert(r[3]>base[3]+4);
  }
  for(const eng of [0,1,2,3]){
- const {w,tick,render,page,press}=await boot();w.enc(1,eng);tick();
+ const {w,tick,render,page,press,hold}=await boot();w.enc(1,eng);tick();
  const img=()=>{w.idle_preview();return Buffer.from(new Uint8Array(w.memory.buffer,w.fb(),240*146*2))};
  const stopped=img();press(10);assert.equal(w.page(),13);assert(!stopped.equals(img()));
  if(eng===1){press(6);press(6);press(6);assert.equal(w.page(),25);press(6);assert.equal(w.page(),24);press(6);assert.equal(w.page(),19)}
  press(8);press(13);render(710);press(13);page(0);
  const start=img();render(30);const end=img();assert(!start.equals(end));page(8);
- w.button(11,1);w.button(11,0);tick();render(30);assert.equal(w.page(),0);assert(w.state()&1024);
- assert(start.equals(img()),'Reversed reels must retrace frames'); 
- w.button(11,1);w.button(11,0);tick();render(29);assert(!(w.state()&1024));assert(end.equals(img()));
+ w.button(11,1);let k=0;while(!(w.state()&1024)&&k<200){tick();k++;}w.button(11,0);page(0);   // 1.24: hold SEQ (half a second) to reverse
+ assert(k>=80&&k<=90);render(k+28);assert(w.state()&1024);
+ assert(start.equals(img()),'Reversed reels must retrace frames');page(8);
+ w.button(11,1);let k2=0;while((w.state()&1024)&&k2<200){tick();k2++;}w.button(11,0);page(0);
+ render(k2+28);assert(!(w.state()&1024));assert(end.equals(img()));
  }
  console.log('ADSR measured on sixteen voices; ARP and SEQ deck views and both reel directions verified on all four engines.');
 })().catch(e=>{console.error(e);process.exitCode=1})

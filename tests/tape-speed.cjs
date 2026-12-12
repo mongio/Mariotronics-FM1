@@ -31,7 +31,7 @@ function pitch(samples, expected) {
   w.enc(1,2); tick(); w.enc(0,7); tick(); w.set_param(0,0); press(8);
   w.set_param(1,100); w.set_param(2,90); w.set_param(3,100);
   press(13); w.midi(144,60,110); run(700); press(13); w.midi(128,60,0); run(140);
-  press(7); press(7); press(7); assert.equal(w.page(),22); assert.equal(w.param(0),2);   // 1.23: TAPE CHAR 2 comes before SPEED
+  press(11); assert.equal(w.page(),22); assert.equal(w.param(0),2);   // 1.24: SEQ opens TAPE SPEED
   function checkRate(v, hz) {
     w.set_param(0,v); run(14);
     const samples = [];

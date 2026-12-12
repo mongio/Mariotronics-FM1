@@ -39,11 +39,11 @@ static void test_navigation(void){
       assert(seen[p]==expected);
     }
     for(int i=n-1;i>=0;i--){turn(-1);assert(screen()==cycle[i]);}
-    turn(12*n-1);assert(screen()==LIGHTS);           /* anticlockwise from HOME: GLO's last page */
+    turn(12*n-1);assert(screen()==ERASE);            /* anticlockwise from HOME: SEQ's last page (1.24: the tape pages) */
     turn(1);assert(screen()==HOME);
     /* clockwise follows the buttons: bottom row HOME SAVE ARP, then top row FX SEL ENV LFO EDIT GLO */
-    assert(cycle[0]==HOME && cycle[1]==PAGE_COUNT && cycle[2]==(e==4?COMP:ARP));
-    static const int firsts[]={COMP,ART,ENV,TOUCH,LFO,SOUND,CHARACTER};
+    assert(cycle[0]==HOME && cycle[1]==LEVELS && cycle[2]==PAGE_COUNT && cycle[3]==(e==4?COMP:ARP));   /* 1.24: LEVELS after HOME */
+    static const int firsts[]={COMP,ART,ENV,TOUCH,LFO,SOUND,EXT_SIGNAL,SPEED};
     int last=0;
     for(unsigned f=0;f<sizeof firsts/sizeof*firsts;f++){
       int at=-1;
@@ -312,8 +312,31 @@ static void test_123b2(void){
   char t[16];assert(!strcmp(value_text(0,t),"WOOD"));
   set_control(0,0);switch_engine(0);page=HOME;
 }
+/* 1.24: five FRIPP voices sound and differ; REVERSE starts quiet and grows */
+static void test_124_fripp(void){
+  static int32_t audio[512];
+  switch_engine(0);page=SOUND;unsigned hashes[5];long early[5],late[5];
+  for(int v=0;v<5;v++){
+    for(int i=0;i<4;i++)strings[i].active=0;
+    set_control(0,v);assert(knob[SOUND][0]==v);
+    post(EV_NOTE,52,110);unsigned h=0;early[v]=late[v]=0;
+    for(int b=0;b<160;b++){app_audio(audio,256);for(int i=0;i<512;i++){h=h*31u+(unsigned)audio[i];long a=audio[i]<0?-audio[i]:audio[i];if(b<8)early[v]+=a;else if(b>=60&&b<68)late[v]+=a;}}
+    post(EV_OFF,52,0);for(int b=0;b<200;b++)app_audio(audio,256);
+    hashes[v]=h;for(int w=0;w<v;w++)assert(hashes[w]!=h);
+  }
+  assert(early[2]*3<late[2]);                         /* REVERSE: grows from silence */
+  assert(late[3]<late[0]);                            /* DRY: no singing sustain */
+  for(int i=0;i<4;i++)assert(!strings[i].active || !strings[i].gate);
+  set_control(0,0);
+  /* 1.24 LEVELS: four controls from AMP, PLATE, EXT. SIGNAL and OFF-TAPE */
+  page=LEVELS;set_control(0,40);set_control(1,33);set_control(2,70);set_control(3,12);
+  assert(knob[AMP][3]==40 && knob[PLATE][0]==33 && knob[EXT_SIGNAL][1]==70 && knob[OFF_TAPE][0]==12);
+  knob[AMP][3]=85;levels_sync();assert(knob[LEVELS][0]==85);
+  assert(knob_hi(LEVELS,0)==knob_hi(AMP,3));
+  page=HOME;
+}
 int main(void){
-  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();test_touch();test_b5();test_123();test_123b2();
+  web_init();test_navigation();test_safety();test_wifi();test_ext_signal();test_matrix();test_touch();test_b5();test_123();test_123b2();test_124_fripp();
   puts("EXT. SIGNAL source, gain, paths and gate; encoder cycles, Wi-Fi gates, quantized pitches, ownership, presets and 90/95% load thresholds passed.");
   return 0;
 }

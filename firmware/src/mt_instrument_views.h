@@ -430,3 +430,16 @@ static void char2_view(void){
   for(int x=0;x<94;x++){int g=drop && ((x*7+(int)(fm1_ms/40))%97)<drop/3+1?6:0;cv_rect(132+x,114+g,1,2,drop?gold:metal);}
   lettering(178,120,"HISS  DROPOUT",metal,0);
 }
+
+/* 1.24 LEVELS: four faders, the instrument, the plate, the USB input and the OFF-TAPE echo */
+static void levels_view(void){
+  static const char *const name[4]={"INSTR","PLATE","EXT","OFF-TAPE"};
+  lettering(120,4,"LEVELS",silver,0);
+  for(int k=0;k<4;k++){
+    int x=30+k*60,v=knob[LEVELS][k],h=v*80/100;
+    cv_rect(x-3,30,6,82,RGB(28,30,28));
+    cv_rect(x-3,112-h,6,h,k?RGB(150,128,90):gold);
+    cv_rect(x-12,108-h,24,5,silver);
+    lettering(x,116,name[k],metal,0);
+  }
+}
